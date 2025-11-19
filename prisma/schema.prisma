@@ -17,5 +17,5 @@ model User {
   userId String @id @default(uuid())
   userName String
   passwordHash String
-  permissionLevel int
+  permissionLevel Int
 }
