@@ -13,3 +13,9 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+model User {
+  userId String @id @default(uuid())
+  userName String
+  passwordHash String
+  permissionLevel int
+}
