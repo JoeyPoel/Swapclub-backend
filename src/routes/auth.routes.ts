@@ -4,6 +4,6 @@ import { authMiddleware } from "../middlewares/auth";
 
 const router = Router();
 
-router.post("/loginAdmin", authMiddleware, loginAdminHandler);
+router.post("/loginAdmin", loginAdminHandler);
 
 export default router;
