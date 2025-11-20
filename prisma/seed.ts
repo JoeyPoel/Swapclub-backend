@@ -3,7 +3,11 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
-
+/**
+ * function used for creating a single admin account to test with
+ * @author Joris Mioulet
+ * @returns 
+ */
 async function main() {
   const email = "admin@swapclub.local";
   const password = "theSwapClub!@#";
