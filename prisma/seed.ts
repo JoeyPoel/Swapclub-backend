@@ -15,22 +15,43 @@ async function main() {
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
     console.log("Admin already exists, skipping seed");
-    return;
+    
+  }
+  else
+  {
+    const passwordHash = await bcrypt.hash(password, 10);
+    const admin = await prisma.user.create({
+      data: {
+        email,
+        userName: "Swapclub Admin",
+        passwordHash,
+        permissionLevel: 1
+      },
+    });
+    console.log("Admin user created:");
+    console.log({ email: admin.email });
   }
 
-  const passwordHash = await bcrypt.hash(password, 10);
+  const customerEmail = "JohnDoe@email.com"
+  const customerPassword = "John@Doe1"
 
-  const admin = await prisma.user.create({
-    data: {
-      email,
-      userName: "Swapclub Admin",
-      passwordHash,
-      permissionLevel: 1
-    },
-  });
-
-  console.log("Admin user created:");
-  console.log({ email: admin.email });
+  const existingCustomer = await prisma.customer.findUnique({where: { email }});
+  if (existingCustomer) {
+    console.log("Customer already exists, skipping seed");
+  }
+  else
+  {
+    const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
+    const user = await prisma.customer.create({
+      data: {
+        email,
+        userName: "JohnDoe",
+        passwordHash: customerPasswordHash,
+        wallet: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+        tokens: 100
+      }
+    })
+  }
 }
 
 main()
@@ -41,3 +62,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+

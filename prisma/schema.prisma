@@ -19,3 +19,12 @@ model User {
   passwordHash String
   permissionLevel Int
 }
+
+model Customer {
+  customerId String @id @default(uuid())
+  userName String
+  passwordHash String
+  email String @unique
+  wallet String
+  tokens Int
+}
