@@ -19,3 +19,19 @@ model User {
   passwordHash String
   permissionLevel Int
 }
+
+model Customer {
+  customerId String @id @default(uuid())
+  userName String
+  passwordHash String
+  email String @unique
+  walletNumber String @unique 
+  wallet Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
+  tokens Int
+}
+
+model Wallet {
+  walletNumber String @id @default(uuid())
+  points Int
+  customer Customer?
+}
