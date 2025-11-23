@@ -25,6 +25,13 @@ model Customer {
   userName String
   passwordHash String
   email String @unique
-  wallet String @unique
+  walletNumber String @unique 
+  wallet Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
   tokens Int
+}
+
+model Wallet {
+  walletNumber String @id @default(uuid())
+  points Int
+  customer Customer?
 }

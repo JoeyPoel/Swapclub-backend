@@ -10,7 +10,10 @@ export async function GetCustomerByWallet(input: CustomerLookupByWalletInput) {
     console.log("Input: ");
     console.log(input.wallet);
     const customer = await prisma.customer.findUnique({
-        where: {wallet: input.wallet}
+        where: {walletNumber: input.wallet},
+        include: {
+            wallet: true,
+        }
     });
     
     if(!customer)

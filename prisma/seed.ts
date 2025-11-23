@@ -32,6 +32,29 @@ async function main() {
     console.log({ email: admin.email });
   }
 
+
+  const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+  const points = 10;
+  let existingWallet = await prisma.customer.findUnique({ where: {walletNumber}});
+  if(existingWallet)
+  {
+    console.log("Wallet already exists, skipping seed");
+  }
+  else
+  {
+     const wallet = await prisma.wallet.create(
+      {
+        data: {
+          walletNumber: walletNumber,
+          points: points,
+        }
+      }
+     );
+     
+     console.log("Wallet created");
+     console.log({WalletNumber: walletNumber, Points: points});
+  }
+
   const customerEmail = "JohnDoe@email.com"
   const customerPassword = "John@Doe1"
   const customerWallet = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
@@ -48,7 +71,7 @@ async function main() {
         email: customerEmail,
         userName: "JohnDoe",
         passwordHash: customerPasswordHash,
-        wallet: customerWallet,
+        walletNumber: customerWallet,
         tokens: 100
       }
     });
