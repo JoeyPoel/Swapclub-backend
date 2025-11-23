@@ -13,7 +13,7 @@ export async function CustomerLookupByWalletHandler(
             return res.status(400).json({error: "The wallet is required"});
         }
         
-        const result = await GetCustomerByWallet(wallet);
+        const result = await GetCustomerByWallet({wallet});
         res.json(result);
     } catch (err)
     {

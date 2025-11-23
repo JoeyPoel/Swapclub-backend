@@ -25,6 +25,6 @@ model Customer {
   userName String
   passwordHash String
   email String @unique
-  wallet String
+  wallet String @unique
   tokens Int
 }

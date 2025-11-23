@@ -34,6 +34,7 @@ async function main() {
 
   const customerEmail = "JohnDoe@email.com"
   const customerPassword = "John@Doe1"
+  const customerWallet = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
 
   const existingCustomer = await prisma.customer.findUnique({where: { email }});
   if (existingCustomer) {
@@ -44,13 +45,16 @@ async function main() {
     const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
     const user = await prisma.customer.create({
       data: {
-        email,
+        email: customerEmail,
         userName: "JohnDoe",
         passwordHash: customerPasswordHash,
-        wallet: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+        wallet: customerWallet,
         tokens: 100
       }
-    })
+    });
+
+    console.log('Customer created');
+    console.log({email: customerEmail, password: customerPassword, wallet: customerWallet });
   }
 }
 
