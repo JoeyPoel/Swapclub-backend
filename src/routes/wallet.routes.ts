@@ -1,8 +1,18 @@
-import { Router } from "express"
-import {pointActivityController} from "../controllers/pointActivity.controller";
+import { Router } from "express";
 
-const router: Router = Router();
+import {PointActivityController} from "../controllers/pointActivity.controller";
 
-router.get("/pointActivity", pointActivityController)
+export class WalletRoutes {
+    public router: Router = Router();
 
-export default router;
+    public constructor(private pointActivityController: PointActivityController) {
+        this.setRoutes();
+    }
+
+    private setRoutes(): void {
+        this.router.get(
+            "/pointActivity",
+            this.pointActivityController.getPointActivity.bind(this.pointActivityController)
+        );
+    }
+}

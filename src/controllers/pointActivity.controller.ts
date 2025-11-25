@@ -1,15 +1,22 @@
 import { Request, Response, NextFunction } from "express";
+import {PointActivityService} from "../services/pointActivity.service";
+import { PointActivity } from "@prisma/client"
 
-export async function pointActivityController(req: Request, res: Response, next: NextFunction) {
-    try {
-        const { wallet } = req.body;
-        if(!wallet)
-        {
-            return res.status(400).json({error: "The wallet is required"});
+export class PointActivityController {
+    constructor(private pointActivityService: PointActivityService) {}
+
+    public async getPointActivity(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const { wallet } = req.body;
+
+            const activities: PointActivity[] = await this.pointActivityService.getActivitiesByWalletId(wallet);
+
+            res.status(200).json(activities);
+        } catch(err) {
+            if (err instanceof Error) {
+                res.status(404).json({ message: err.message });
+            }
+            next(err);
         }
-
-        return res.status(200).json({message: "Endpoint is working."})
-    } catch(err) {
-        next(err);
     }
 }
