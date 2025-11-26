@@ -1,6 +1,6 @@
 // prisma/seed.ts
 import { PointActivityType, ProductState } from "@prisma/client";
-import { bcrypt } from "bcryptjs";
+import bcrypt from "bcryptjs";
 import prisma from "../src/config/prisma";
 
 /**
@@ -92,7 +92,7 @@ async function seedCustomer(): Promise<void> {
             data: {
                 customerId: "1",
                 email: customerEmail,
-                userName: "JohnDoe",
+                customerName: "JohnDoe",
                 passwordHash: customerPasswordHash,
                 walletNumber: customerWallet,
             }
@@ -124,6 +124,9 @@ async function seedProduct(): Promise<void> {
                 price: 100,
                 state: ProductState.GRADED,
                 pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
+                brand: "Test Brand",
+                gender: "Male",
+                size: "M",
             }
         });
 
