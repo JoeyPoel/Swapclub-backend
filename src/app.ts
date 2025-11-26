@@ -2,15 +2,13 @@ import express from "express";
 import cors from "cors";
 import { RouteHandler } from "./routes";
 import { errorHandler } from "./middlewares/errorHandler";
-import { PrismaClient } from "@prisma/client";
 import { PointActivityRepository } from "./repositories/pointActivity.repository";
 import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
 
 const app = express();
-const prisma: PrismaClient = new PrismaClient();
 
-const pointActivityRepo = new PointActivityRepository(prisma);
+const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 

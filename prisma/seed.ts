@@ -1,8 +1,8 @@
 // prisma/seed.ts
-import { PrismaClient, PointActivityType } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { PointActivityType } from "@prisma/client";
+import { bcrypt } from "bcryptjs";
+import prisma from "../src/config/prisma";
 
-const prisma = new PrismaClient();
 /**
  * function used for creating a single admin account to test with
  * @author Joris Mioulet
