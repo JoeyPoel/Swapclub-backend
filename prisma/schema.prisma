@@ -35,3 +35,62 @@ model Wallet {
   points Int
   customer Customer?
 }
+
+model CatalogItem {
+  catalogItemId String @id @default(uuid())
+  name String
+  category String
+  description String
+  price Int
+  brand String
+  size String
+  gender String
+  points Int
+  image String
+  grade String
+  licensePlate String
+  address String
+  broughtBy String
+  gradedOn String
+  status Status
+  condition Condition
+  defectLevel DefectLevel
+  buildQuality BuildQuality
+  fabricTier FabricTier
+  brandTier BrandTier
+}
+
+enum Condition {
+  LIKE_NEW
+  NEW
+  USED
+}
+
+enum Status {
+  IN_STOCK
+  SOLD
+}
+
+enum DefectLevel {
+  NONE
+  MINOR
+  MAJOR
+}
+
+enum BuildQuality {
+  EXCELLENT
+  GOOD
+  FAIR
+}
+
+enum FabricTier {
+  TIER_1
+  TIER_2
+  TIER_3
+}
+
+enum BrandTier {
+  A
+  B
+  C
+}
