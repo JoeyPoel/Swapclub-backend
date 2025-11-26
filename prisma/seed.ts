@@ -1,5 +1,5 @@
 // prisma/seed.ts
-import { PointActivityType } from "@prisma/client";
+import { PointActivityType, ProductState } from "@prisma/client";
 import { bcrypt } from "bcryptjs";
 import prisma from "../src/config/prisma";
 
@@ -12,6 +12,8 @@ async function main() {
     await seedUser();
     await seedWallet();
     await seedCustomer();
+    await seedProduct();
+    await seedSwap();
     await seedPointActivities();
 }
 
@@ -38,6 +40,7 @@ async function seedUser(): Promise<void> {
         const passwordHash = await bcrypt.hash(password, 10);
         const admin = await prisma.user.create({
             data: {
+                userId: "1",
                 email,
                 userName: "Swapclub Admin",
                 passwordHash,
@@ -74,11 +77,11 @@ async function seedWallet(): Promise<void> {
 }
 
 async function seedCustomer(): Promise<void> {
-    const email = "JohnDoe@email.com"
+    const customerEmail = "JohnDoe@email.com"
     const customerPassword = "John@Doe1"
     const customerWallet = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
 
-    const existingCustomer = await prisma.customer.findUnique({where: { email }});
+    const existingCustomer = await prisma.customer.findUnique({where: { email: customerEmail }});
     if (existingCustomer) {
         console.log("Customer already exists, skipping seed");
     }
@@ -87,16 +90,67 @@ async function seedCustomer(): Promise<void> {
         const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
         const user = await prisma.customer.create({
             data: {
-                email: email,
+                customerId: "1",
+                email: customerEmail,
                 userName: "JohnDoe",
                 passwordHash: customerPasswordHash,
                 walletNumber: customerWallet,
-                tokens: 100
             }
         });
 
         console.log('Customer created');
-        console.log({email: email, password: customerPassword, wallet: customerWallet });
+        console.log({email: customerEmail, password: customerPassword, wallet: customerWallet });
+    }
+}
+
+async function seedProduct(): Promise<void> {
+    const productCode = "pr01"
+    const productName = "Test Product"
+    const existingProduct = await prisma.product.findUnique({where: { licensePlate: productCode }});
+
+    if(existingProduct)
+    {
+        console.log("Product already exists, skipping seed");
+    }
+    else
+    {
+        const product = await prisma.product.create({
+            data: {
+                licensePlate: productCode,
+                name: productName,
+                description: "This is a test product",
+                gradeDate: new Date(),
+                gradedBy: "1",
+                price: 100,
+                state: ProductState.GRADED,
+                pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
+            }
+        });
+
+        console.log("Product created");
+        console.log({licensePlate: product.licensePlate, name: product.name });
+    }
+}
+
+async function seedSwap(): Promise<void> {
+    const productCode = "pr01"
+    const existingSwap = await prisma.swap.findFirst({where: { productLicensePlate: productCode }});
+
+    if(existingSwap)
+    {
+        console.log("Swap already exists, skipping seed");
+    }
+    else
+    {
+        const swap = await prisma.swap.create({
+            data: {
+                productLicensePlate: productCode,
+                buyerId: "1",
+                swapTime: new Date(),
+            }
+        });
+        console.log("Swap created");
+        console.log({swapId: swap.swapId, productLicensePlate: swap.productLicensePlate });
     }
 }
 
