@@ -24,12 +24,11 @@ model User {
 
 model Customer {
   customerId   String @id @default(uuid())
-  userName     String
+  customerName     String
   passwordHash String
   email        String @unique
   walletNumber String @unique
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
-  tokens       Int
   swaps        Swap[]
 }
 
@@ -43,6 +42,9 @@ model Product {
   licensePlate String       @id
   name         String
   description  String
+  brand        String
+  gender       String
+  size         String
   gradeDate    DateTime
   grader       User         @relation(fields: [gradedBy], references: [userId])
   gradedBy     String

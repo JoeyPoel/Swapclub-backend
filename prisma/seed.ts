@@ -74,7 +74,6 @@ async function main() {
         userName: "JohnDoe",
         passwordHash: customerPasswordHash,
         walletNumber: customerWallet,
-        tokens: 100
       }
     });
 
