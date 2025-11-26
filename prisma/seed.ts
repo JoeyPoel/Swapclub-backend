@@ -1,4 +1,3 @@
-// prisma/seed.ts
 import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, BuildQuality, FabricTier, BrandTier } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
