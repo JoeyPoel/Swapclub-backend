@@ -1,10 +1,24 @@
 import { Router } from "express";
 import authRoutes  from "./auth.routes"
 import customerRoutes from "./customer.routes"
+import {WalletRoutes} from "./wallet.routes"
+import {PointActivityController} from "../controllers/pointActivity.controller";
 
-const router = Router();
+// TODO: Expand this interface, add all controller classes.
+export interface ServerDependencies {
+    pointActivityController: PointActivityController
+}
 
-router.use("/auth", authRoutes);
-router.use('/customer', customerRoutes);
+export class RouteHandler {
+    public constructor() {}
 
-export default router;
+    public static handleRoutes(serverDependencies: ServerDependencies): Router {
+        const router: Router = Router();
+        router.use("/wallet", new WalletRoutes(serverDependencies.pointActivityController).router)
+
+        router.use("/auth", authRoutes);
+        router.use('/customer', customerRoutes);
+
+        return router;
+    }
+}
