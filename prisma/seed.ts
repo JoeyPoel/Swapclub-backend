@@ -1,5 +1,5 @@
 // prisma/seed.ts
-import { PrismaClient, ProductState } from "@prisma/client";
+import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, BuildQuality, FabricTier, BrandTier } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -9,32 +9,31 @@ const prisma = new PrismaClient();
  * @returns 
  */
 async function main() {
-    await seedUser();
-    await seedWallet();
-    await seedCustomer();
-    await seedPointActivities();
+  await seedUser();
+  await seedWallet();
+  await seedCustomer();
+  await seedPointActivities();
 }
 
 main()
-    .catch((e) => {
-        console.error(e);
-        process.exit(1);
-    })
-    .finally(async () => {
-        await prisma.$disconnect();
-    });
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
 
 async function seedUser(): Promise<void> {
-    const email = "admin@swapclub.local";
-    const password = "theSwapClub!@#";
+  const email = "admin@swapclub.local";
+  const password = "theSwapClub!@#";
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
     console.log("Admin already exists, skipping seed");
-    
+
   }
-  else
-  {
+  else {
     const passwordHash = await bcrypt.hash(password, 10);
     const admin = await prisma.user.create({
       data: {
@@ -48,67 +47,68 @@ async function seedUser(): Promise<void> {
     console.log("Admin user created:");
     console.log({ email: admin.email });
   }
-
-async function seedWallet(): Promise<void> {
-    const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
-    const points = 10;
-    let existingWallet = await prisma.customer.findUnique({ where: {walletNumber}});
-    if(existingWallet)
-    {
-        console.log("Wallet already exists, skipping seed");
-    }
-    else
-    {
-        const wallet = await prisma.wallet.create(
-            {
-                data: {
-                    walletNumber: walletNumber,
-                    points: points,
-                }
-            }
-        );
-
-        console.log("Wallet created");
-        console.log({WalletNumber: walletNumber, Points: points});
-    }
 }
 
-async function seedCustomer(): Promise<void> {
-    const email = "JohnDoe@email.com"
-    const customerPassword = "John@Doe1"
-    const customerWallet = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+async function seedWallet(): Promise<void> {
+  const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+  const points = 10;
+  let existingWallet = await prisma.customer.findUnique({ where: { walletNumber } });
+  if (existingWallet) {
+    console.log("Wallet already exists, skipping seed");
+  }
+  else {
+    const wallet = await prisma.wallet.create(
+      {
+        data: {
+          walletNumber: walletNumber,
+          points: points,
+        }
+      }
+    );
 
-  const existingCustomer = await prisma.customer.findUnique({where: { email: customerEmail }});
+    console.log("Wallet created");
+    console.log({ WalletNumber: walletNumber, Points: points });
+  }
+}
+/**
+ * Creates 3 item and customer data.
+ * @author Batuhan Arslan & Joey van der Poel
+ */
+async function seedCustomer(): Promise<void> {
+  const email = "JohnDoe@email.com"
+  const customerPassword = "John@Doe1"
+  const customerWallet = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+
+  const existingCustomer = await prisma.customer.findUnique({ where: { email: email } });
   if (existingCustomer) {
     console.log("Customer already exists, skipping seed");
   }
-  else
-  {
+  else {
     const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
     const user = await prisma.customer.create({
       data: {
         customerId: "1",
-        email: customerEmail,
+        email: email,
+        customerName: "John Doe",
         userName: "JohnDoe",
         passwordHash: customerPasswordHash,
         walletNumber: customerWallet,
+        tokens: 0,
       }
     });
 
     console.log('Customer created');
-    console.log({email: customerEmail, password: customerPassword, wallet: customerWallet });
+    console.log({ email: email, password: customerPassword, wallet: customerWallet });
   }
 
   const productCode = "pr01"
   const productName = "Test Product"
-  const existingProduct = await prisma.product.findUnique({where: { licensePlate: productCode }});
+  const existingProduct = await prisma.product.findUnique({ where: { licensePlate: productCode } });
 
-  if(existingProduct)
-  {
+  if (existingProduct) {
     console.log("Product already exists, skipping seed");
   }
-  else
-  {
+  else {
     const product = await prisma.product.create({
       data: {
         licensePlate: productCode,
@@ -119,21 +119,36 @@ async function seedCustomer(): Promise<void> {
         price: 100,
         state: ProductState.GRADED,
         pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
+        brand: "The North Face",
+        gender: "Unisex",
+        size: "M",
+        category: "Jackets",
+        color: "Black",
+        points: 50,
+        grade: "A",
+        address: "123 Swap St",
+        broughtBy: "JohnDoe",
+        gradedOn: new Date().toISOString(),
+        status: Status.IN_STOCK,
+        condition: Condition.USED,
+        defectLevel: DefectLevel.NONE,
+        buildQuality: BuildQuality.EXCELLENT,
+        fabricTier: FabricTier.TIER_1,
+        brandTier: BrandTier.A,
+        productState: ProductState.GRADED,
       }
     });
 
     console.log("Product created");
-    console.log({licensePlate: product.licensePlate, name: product.name });
+    console.log({ licensePlate: product.licensePlate, name: product.name });
   }
 
-  const existingSwap = await prisma.swap.findFirst({where: { productLicensePlate: productCode }});
-  
-  if(existingSwap)
-  {
+  const existingSwap = await prisma.swap.findFirst({ where: { productLicensePlate: productCode } });
+
+  if (existingSwap) {
     console.log("Swap already exists, skipping seed");
   }
-  else
-  {
+  else {
     const swap = await prisma.swap.create({
       data: {
         productLicensePlate: productCode,
@@ -142,7 +157,7 @@ async function seedCustomer(): Promise<void> {
       }
     });
     console.log("Swap created");
-    console.log({swapId: swap.swapId, productLicensePlate: swap.productLicensePlate });
+    console.log({ swapId: swap.swapId, productLicensePlate: swap.productLicensePlate });
   }
 
 }
@@ -152,51 +167,51 @@ async function seedCustomer(): Promise<void> {
  * @author Rowen Zaal.
  */
 async function seedPointActivities(): Promise<void> {
-    const walletNumber: string = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+  const walletNumber: string = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
 
-    const now: Date = new Date();
-    const monthAgo: Date = new Date();
-    monthAgo.setMonth(now.getMonth() - 1);
+  const now: Date = new Date();
+  const monthAgo: Date = new Date();
+  monthAgo.setMonth(now.getMonth() - 1);
 
-    const weekAgo: Date = new Date();
-    weekAgo.setDate(now.getDate() - 7);
+  const weekAgo: Date = new Date();
+  weekAgo.setDate(now.getDate() - 7);
 
-    const dayAgo: Date = new Date();
-    dayAgo.setDate(now.getDate() - 1);
+  const dayAgo: Date = new Date();
+  dayAgo.setDate(now.getDate() - 1);
 
-    const activities = [
-        {
-            points: 120,
-            title: "Items contributed at Downtown Swap",
-            type: PointActivityType.CONTRIBUTION,
-            timestamp: monthAgo,
-        },
-        {
-            points: -80,
-            title: "Claimed Floral Summer Dress",
-            type: PointActivityType.CLAIM,
-            timestamp: weekAgo,
-        },
-        {
-            points: 50,
-            title: "Attendance bonus - Sustainable Fashion Meetup",
-            type: PointActivityType.BONUS,
-            timestamp: dayAgo,
-        },
-    ];
+  const activities = [
+    {
+      points: 120,
+      title: "Items contributed at Downtown Swap",
+      type: PointActivityType.CONTRIBUTION,
+      timestamp: monthAgo,
+    },
+    {
+      points: -80,
+      title: "Claimed Floral Summer Dress",
+      type: PointActivityType.CLAIM,
+      timestamp: weekAgo,
+    },
+    {
+      points: 50,
+      title: "Attendance bonus - Sustainable Fashion Meetup",
+      type: PointActivityType.BONUS,
+      timestamp: dayAgo,
+    },
+  ];
 
-    for (const activity of activities) {
-        await prisma.pointActivity.create({
-            data: {
-                walletNumber: walletNumber,
-                points: activity.points,
-                title: activity.title,
-                type: activity.type,
-                timestamp: activity.timestamp
-            },
-        });
-    }
+  for (const activity of activities) {
+    await prisma.pointActivity.create({
+      data: {
+        walletNumber: walletNumber,
+        points: activity.points,
+        title: activity.title,
+        type: activity.type,
+        timestamp: activity.timestamp
+      },
+    });
+  }
 
-    console.log("PointActivities created.");
+  console.log("PointActivities created.");
 }
 
