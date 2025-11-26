@@ -16,8 +16,6 @@ const serverDependencies = { pointActivityController };
 
 app.use(cors());
 app.use(express.json());
-//use error handler
-app.use(errorHandler)
 
 //Simple health check endpoint to check if server is running
 app.get("/health", (req, res) => {
@@ -26,5 +24,8 @@ app.get("/health", (req, res) => {
 
 // API routes
 app.use("/api", RouteHandler.handleRoutes(serverDependencies));
+
+//use error handler
+app.use(errorHandler)
 
 export default app;

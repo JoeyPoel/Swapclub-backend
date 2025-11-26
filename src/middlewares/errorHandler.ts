@@ -1,9 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-
-export interface AppError extends Error {
-  status?: number;
-}
-
+import { AppError } from "../errors/AppError";
 
 //@author Joris Mioulet
 // @param err The error past to the handler
@@ -19,10 +15,13 @@ export function errorHandler(
 ) {
   console.error(err);
 
-  const status = err.status ?? 500;
-  const message = err.message || "Internal server error";
+  if (err instanceof AppError) {
+      return res.status(err.status).json({
+          error: err.message,
+      });
+  }
 
-  res.status(status).json({
-    error: message,
+  return res.status(500).json({
+    error: "Internal server error",
   });
 }

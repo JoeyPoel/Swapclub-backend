@@ -1,6 +1,7 @@
 import { PointActivity } from "@prisma/client";
 import { PointActivityRepositoryInterface } from "../repositories/interfaces/pointActivity.repository.interface"
 import { PointActivityServiceInterface } from "./interfaces/pointActivity.service.interface"
+import { BadRequestError } from "../errors/AppError";
 
 export class PointActivityService implements PointActivityServiceInterface {
     public constructor(
@@ -9,7 +10,7 @@ export class PointActivityService implements PointActivityServiceInterface {
 
     public async getActivitiesByWalletId(walletNumber: string): Promise<PointActivity[]> {
         if (!walletNumber) {
-            throw new Error("Wallet number is required");
+            throw new BadRequestError("Wallet number is required");
         }
 
         return await this.pointActivityRepository.getActivitiesByWalletId(walletNumber);
