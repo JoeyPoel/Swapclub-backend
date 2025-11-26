@@ -1,13 +1,13 @@
 import { Request, Response, NextFunction } from "express";
-import {PointActivityService} from "../services/pointActivity.service";
 import { PointActivity } from "@prisma/client"
+import { PointActivityServiceInterface } from "../services/interfaces/pointActivity.service.interface";
 
 export class PointActivityController {
-    constructor(private pointActivityService: PointActivityService) {}
+    constructor(private pointActivityService: PointActivityServiceInterface) {}
 
     public async getPointActivity(req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
-            const { wallet } = req.body;
+            const wallet: string = req.body.wallet;
 
             const activities: PointActivity[] = await this.pointActivityService.getActivitiesByWalletId(wallet);
 
