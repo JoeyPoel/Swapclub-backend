@@ -3,13 +3,13 @@ import authRoutes from "./auth.routes"
 import customerRoutes from "./customer.routes"
 import { WalletRoutes } from "./wallet.routes"
 import { PointActivityController } from "../controllers/pointActivity.controller";
-import { CatalogItemController } from "../controllers/catalogItem.controller";
-import { CatalogItemRoutes } from "./catalogItem.routes";
+import { ProductController } from "../controllers/product.controller";
+import { ProductRoutes } from "./product.routes";
 
 // TODO: Expand this interface, add all controller classes.
 export interface ServerDependencies {
     pointActivityController: PointActivityController;
-    catalogItemController: CatalogItemController;
+    productController: ProductController;
 }
 
 export class RouteHandler {
@@ -21,7 +21,7 @@ export class RouteHandler {
 
         router.use("/auth", authRoutes);
         router.use('/customer', customerRoutes);
-        router.use("/catalog-items", new CatalogItemRoutes(serverDependencies.catalogItemController).router);
+        router.use("/products", new ProductRoutes(serverDependencies.productController).router);
 
         return router;
     }

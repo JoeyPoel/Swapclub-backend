@@ -1,0 +1,35 @@
+import { Request, Response } from "express";
+import { ProductService } from "../services/product.service";
+
+export class ProductController {
+    private productService: ProductService;
+
+    constructor(productService: ProductService) {
+        this.productService = productService;
+    }
+
+    public getAll = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const items = await this.productService.getAllProducts();
+            res.status(200).json(items);
+        } catch (error) {
+            console.error("Error fetching products:", error);
+            res.status(500).json({ message: "Internal server error" });
+        }
+    }
+
+    public getById = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const { id } = req.params;
+            const item = await this.productService.getProductById(id);
+            if (!item) {
+                res.status(404).json({ message: "Product not found" });
+                return;
+            }
+            res.status(200).json(item);
+        } catch (error) {
+            console.error("Error fetching product:", error);
+            res.status(500).json({ message: "Internal server error" });
+        }
+    }
+}
