@@ -12,26 +12,61 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 model User {
-  userId String @id @default(uuid())
-  userName String
-  email String @unique
-  passwordHash String
+  userId          String    @id @default(uuid())
+  userName        String
+  email           String    @unique
+  passwordHash    String
   permissionLevel Int
+  products        Product[]
 }
 
 model Customer {
-  customerId String @id @default(uuid())
-  userName String
+  customerId   String @id @default(uuid())
+  customerName     String
   passwordHash String
-  email String @unique
-  walletNumber String @unique 
-  wallet Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
-  tokens Int
+  email        String @unique
+  walletNumber String @unique
+  wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
+  swaps        Swap[]
 }
 
 model Wallet {
-  walletNumber String @id @default(uuid())
-  points Int
-  customer Customer?
+  walletNumber String    @id @default(uuid())
+  points       Int
+  customer     Customer?
+}
+
+model Product {
+  licensePlate String       @id
+  name         String
+  description  String
+  brand        String
+  gender       String
+  size         String
+  gradeDate    DateTime
+  grader       User         @relation(fields: [gradedBy], references: [userId])
+  gradedBy     String
+  price        Int
+  state        ProductState
+  swaps        Swap[]
+  pictures     String[]
+}
+
+model Swap {
+  swapId              Int      @id @default(autoincrement())
+  productLicensePlate String
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+  buyer               Customer @relation(fields: [buyerId], references: [customerId])
+  buyerId             String
+  swapTime            DateTime
+}
+
+enum ProductState {
+  UNGRADED
+  GRADED
+  SWAPPED
+  INSTORAGE
+  LISTEDFORSALE
 }
