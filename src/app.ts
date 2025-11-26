@@ -6,6 +6,8 @@ import { PrismaClient } from "@prisma/client";
 import { PointActivityRepository } from "./repositories/pointActivity.repository";
 import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
+import { CatalogItemService } from "./services/catalogItem.service";
+import { CatalogItemController } from "./controllers/catalogItem.controller";
 
 const app = express();
 const prisma: PrismaClient = new PrismaClient();
@@ -14,7 +16,10 @@ const pointActivityRepo = new PointActivityRepository(prisma);
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
-const serverDependencies = { pointActivityController };
+const catalogItemService = new CatalogItemService(prisma);
+const catalogItemController = new CatalogItemController(catalogItemService);
+
+const serverDependencies = { pointActivityController, catalogItemController };
 
 app.use(cors());
 app.use(express.json());
