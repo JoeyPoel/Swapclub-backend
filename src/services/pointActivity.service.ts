@@ -8,6 +8,13 @@ export class PointActivityService implements PointActivityServiceInterface {
         private pointActivityRepository: PointActivityRepositoryInterface
     ) {}
 
+    /**
+     * Retrieves all point activities from the repository.
+     * @param walletNumber is a unique id.
+     * @throws BadRequestError if no walletNumber is found.
+     * @returns a Promise with an array of point activities.
+     * @author Rowen Zaal.
+     */
     public async getActivitiesByWalletId(walletNumber: string): Promise<PointActivity[]> {
         if (!walletNumber) {
             throw new BadRequestError("Wallet number is required");
