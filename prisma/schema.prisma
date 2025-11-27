@@ -12,10 +12,24 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-model User {
-  userId String @id @default(uuid())
-  userName String
-  email String @unique
-  passwordHash String
+
+model Employee {
+  employeeId      String @id @default(uuid())
+  employeeName    String
+  email           String @unique
+  passwordHash    String
+  salt            String
   permissionLevel Int
+}
+
+// need to add phonenumber
+model Customer {
+  customerId     String   @id @default(uuid())
+  customerName   String
+  email          String   @unique
+  passwordHash   String
+  salt           String
+  profilePicture String
+  dateCreated    DateTime @default(now())
+  wallet         Float    @default(0)
 }

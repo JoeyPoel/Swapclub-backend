@@ -9,28 +9,54 @@ const prisma = new PrismaClient();
  * @returns 
  */
 async function main() {
-  const email = "admin@swapclub.local";
-  const password = "theSwapClub!@#";
+  let emails = [
+    "Alice@example.com", "Bob@example.com", "Charlie@example.com", "David@example.com", "Eve@example.com", 
+    "Lars@example.com", "Juup@example.com", "Bastiaan@example.com", "Joris@example.com", "Koen@example.com", "Marko@example.com"
+  ];
+  let names = ["Alice", "Bob", "Charlie", "David", "Eve", "Lars", "Juup", "Bastiaan", "Joris", "Koen", "Marko"];
+  let passwords = ["password1", "password2", "password3", "password4", "password5", "password6", "password7", "password8", "password9", "password10"];
 
-  const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) {
-    console.log("Admin already exists, skipping seed");
-    return;
+  for (let i = 0; i < names.length; i++) {
+    const existing = await prisma.employee.findUnique({ where: { email: emails[i] } });
+    if (existing) {
+      console.log("Admin already exists, skipping seed");
+      continue;
+    }
+    let salt = bcrypt.genSaltSync(10);
+    const passwordHash = bcrypt.hashSync(passwords[i] + salt);
+    const admin = await prisma.employee.create({
+      data: {
+        email: emails[i],
+        employeeName: names[i],
+        passwordHash,
+        salt: salt,
+        permissionLevel: 1
+      },
+    });
+    console.log("Admin employee created:");
+    console.log({ email: admin.email });
   }
-
-  const passwordHash = await bcrypt.hash(password, 10);
-
-  const admin = await prisma.user.create({
-    data: {
-      email,
-      userName: "Swapclub Admin",
-      passwordHash,
-      permissionLevel: 1
-    },
-  });
-
-  console.log("Admin user created:");
-  console.log({ email: admin.email });
+  for (let i = 0; i < names.length; i++) {
+    const existing = await prisma.customer.findUnique({ where: { email: emails[i] } });
+    if (existing) {
+      console.log("Customer already exists, skipping seed");
+      continue;
+    }
+    let salt = bcrypt.genSaltSync(10);
+    const passwordHash = bcrypt.hashSync(passwords[i] + salt);
+    const customer = await prisma.customer.create({
+      data: {
+        email: emails[i],
+        customerName: names[i],
+        passwordHash,
+        salt: salt,
+        profilePicture: "",
+        wallet: 0
+      },
+    });
+    console.log("Customer created:");
+    console.log({ email: customer.email });
+  }
 }
 
 main()
