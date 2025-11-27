@@ -5,6 +5,8 @@ import { errorHandler } from "./middlewares/errorHandler";
 import { PointActivityRepository } from "./repositories/pointActivity.repository";
 import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
+import { ProductService } from "./services/product.service";
+import { ProductController } from "./controllers/product.controller";
 
 const app = express();
 
@@ -12,7 +14,10 @@ const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
-const serverDependencies = { pointActivityController };
+const productService = new ProductService(prisma);
+const productController = new ProductController(productService);
+
+const serverDependencies = { pointActivityController, productController };
 
 app.use(cors());
 app.use(express.json());
