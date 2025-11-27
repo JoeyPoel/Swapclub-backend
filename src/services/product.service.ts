@@ -6,6 +6,13 @@ export class ProductService {
     constructor(prisma: PrismaClient) {
         this.prisma = prisma;
     }
+    public async postProduct(data: Product): Promise<Product> {
+        return await this.prisma.product.create({
+            data:{
+                ...data,
+            }
+        })
+    }
 
     public async getAllProducts(): Promise<Product[]> {
         return await this.prisma.product.findMany();

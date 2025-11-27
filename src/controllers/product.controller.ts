@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ProductService } from "../services/product.service";
+import { Product } from "@prisma/client";
 
 export class ProductController {
     private productService: ProductService;
@@ -32,4 +33,20 @@ export class ProductController {
             res.status(500).json({ message: "Internal server error" });
         }
     }
+  public postProduct = async (req: Request, res: Response) => {
+    try {
+      const data = req.body;
+
+      const product = await this.productService.postProduct(data);
+
+      return res.status(201).json(product);
+
+    } catch (error: any) {
+      console.error(error);
+      return res.status(500).json({
+        message: "Failed to create product",
+        error: error.message,
+      });
+    }
+  };
 }
