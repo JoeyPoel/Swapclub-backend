@@ -7,6 +7,8 @@ import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
 import { ProductService } from "./services/product.service";
 import { ProductController } from "./controllers/product.controller";
+import prisma from "./config/prisma";
+
 
 const app = express();
 
