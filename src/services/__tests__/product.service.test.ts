@@ -19,7 +19,6 @@ describe("ProductService", () => {
   describe("createProduct", () => {
     it("should call prisma.product.create with the right data and return the product", async () => {
       const input = {
-        licensePlate: "test123",
         name: "Test Product",
         description: "A test product",
         brand: "Nike",

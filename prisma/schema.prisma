@@ -41,7 +41,7 @@ model Wallet {
 }
 
 model Product {
-  licensePlate String       @id
+  licensePlate String       @id @default(uuid());
   name         String
   description  String
   brand        String
