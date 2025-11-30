@@ -14,8 +14,6 @@ build_and_push:
     entrypoint: [""]
   script:
     - mkdir -p /kaniko/.docker
-
-    # Create Docker auth file using GitLab registry variables
     - |
       echo "{
         \"auths\": {
@@ -26,7 +24,6 @@ build_and_push:
         }
       }" > /kaniko/.docker/config.json
 
-    # Build & push image
     - /kaniko/executor \
         --context "$CI_PROJECT_DIR" \
         --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
