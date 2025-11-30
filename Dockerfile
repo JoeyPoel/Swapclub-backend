@@ -10,6 +10,10 @@ COPY package*.json ./
 COPY tsconfig.json ./
 RUN npm install
 
+# Copy Prisma schema and generate client
+COPY prisma ./prisma
+RUN npx prisma generate
+
 # Copy source code and build
 COPY src ./src
 RUN npm run build
@@ -28,6 +32,7 @@ RUN npm install --only=production
 
 # Copy compiled JS from build stage
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/prisma ./prisma
 
 EXPOSE 3000
 
