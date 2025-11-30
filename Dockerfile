@@ -37,4 +37,4 @@ COPY --from=builder /app/prisma ./prisma
 EXPOSE 3000
 
 # Start the backend
-CMD ["node", "dist/index.js"]
+CMD ["node", "dist/app.js"]
