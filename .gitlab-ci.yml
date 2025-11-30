@@ -6,13 +6,12 @@ variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
   DOCKER_TAG: "$CI_COMMIT_SHA"
 
-build_image:
+build_and_push:
   stage: build
   tags:
-    - custom            # your custom runner tag
+    - custom         # your custom runner tag
   image: docker:25.0.3
-  services:
-    - docker:25.0.3-dind
+  # Remove the docker:dind service
   script:
     - echo "Logging into GitLab Container Registry..."
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
