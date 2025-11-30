@@ -1,31 +1,25 @@
 stages:
   - build
+  - push
 
 variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
   DOCKER_TAG: "$CI_COMMIT_SHA"
 
-build_and_push:
+build_image:
   stage: build
   tags:
-    - hva
-  image:
-    name: gcr.io/kaniko-project/executor:latest
-    entrypoint: [""]
+    - custom            # your custom runner tag
+  image: docker:25.0.3
+  services:
+    - docker:25.0.3-dind
   script:
-    - mkdir -p /kaniko/.docker
-    - |
-      echo "{
-        \"auths\": {
-          \"https://$CI_REGISTRY\": {
-            \"username\": \"$CI_REGISTRY_USER\",
-            \"password\": \"$CI_REGISTRY_PASSWORD\"
-          }
-        }
-      }" > /kaniko/.docker/config.json
-
-    - /kaniko/executor \
-        --context "$CI_PROJECT_DIR" \
-        --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
-        --destination "$DOCKER_IMAGE:$DOCKER_TAG" \
-        --destination "$DOCKER_IMAGE:latest"
+    - echo "Logging into GitLab Container Registry..."
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - echo "Building Docker image..."
+    - docker build -t "$DOCKER_IMAGE:$DOCKER_TAG" .
+    - echo "Pushing Docker image..."
+    - docker push "$DOCKER_IMAGE:$DOCKER_TAG"
+    - echo "Also tagging as latest..."
+    - docker tag "$DOCKER_IMAGE:$DOCKER_TAG" "$DOCKER_IMAGE:latest"
+    - docker push "$DOCKER_IMAGE:latest"
