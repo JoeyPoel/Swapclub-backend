@@ -1,14 +1,21 @@
 import express from "express";
 import cors from "cors";
-import routes from "./routes";
+import { RouteHandler } from "./routes";
 import { errorHandler } from "./middlewares/errorHandler";
+import { PointActivityRepository } from "./repositories/pointActivity.repository";
+import { PointActivityService } from "./services/pointActivity.service";
+import { PointActivityController } from "./controllers/pointActivity.controller";
 
 const app = express();
 
+const pointActivityRepo = new PointActivityRepository();
+const pointActivityService = new PointActivityService(pointActivityRepo);
+const pointActivityController = new PointActivityController(pointActivityService);
+
+const serverDependencies = { pointActivityController };
+
 app.use(cors());
 app.use(express.json());
-//use error handler
-app.use(errorHandler)
 
 //Simple health check endpoint to check if server is running
 app.get("/health", (req, res) => {
@@ -16,6 +23,9 @@ app.get("/health", (req, res) => {
 });
 
 // API routes
-app.use("/api", routes);
+app.use("/api", RouteHandler.handleRoutes(serverDependencies));
+
+//use error handler
+app.use(errorHandler)
 
 export default app;
