@@ -9,7 +9,7 @@ variables:
 build_image:
   stage: build
   tags:
-    - hva
+    - custom
   image: docker:25.0.3
   script:
     - echo "Building Docker image..."
