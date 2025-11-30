@@ -95,24 +95,6 @@ model Swap {
   swapTime            DateTime
 }
 
-
-enum PointActivityType {
-  CONTRIBUTION
-  CLAIM
-  BONUS
-}
-
-model PointActivity {
-  id           String        @id @default(uuid())
-  wallet       Wallet        @relation(fields: [walletNumber], references: [walletNumber])
-  walletNumber String
-  points       Int
-  title        String
-  type         PointActivityType
-  timestamp    DateTime      @default(now())
-  // TODO: add optional Item relation when Item model exists.
-}
-
 enum Condition {
   LIKE_NEW
   NEW
