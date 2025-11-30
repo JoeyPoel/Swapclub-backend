@@ -6,7 +6,7 @@ import { PointActivityController } from "../controllers/pointActivity.controller
 import { ProductController } from "../controllers/product.controller";
 import { ProductRoutes } from "./product.routes";
 
-// TODO: Expand this interface, add all controller classes.
+// TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
     pointActivityController: PointActivityController;
     productController: ProductController;
@@ -15,6 +15,12 @@ export interface ServerDependencies {
 export class RouteHandler {
     public constructor() { }
 
+    /**
+     * Registers all route modules for the API.
+     * Each module receives its required controller class via ServerDependencies.
+     * @returns a configured Express router.
+     * @author Rowen Zaal.
+     */
     public static handleRoutes(serverDependencies: ServerDependencies): Router {
         const router: Router = Router();
         router.use("/wallet", new WalletRoutes(serverDependencies.pointActivityController).router)

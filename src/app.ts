@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import { RouteHandler } from "./routes";
 import { errorHandler } from "./middlewares/errorHandler";
-import { PrismaClient } from "@prisma/client";
 import { PointActivityRepository } from "./repositories/pointActivity.repository";
 import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
@@ -10,9 +9,8 @@ import { ProductService } from "./services/product.service";
 import { ProductController } from "./controllers/product.controller";
 
 const app = express();
-const prisma: PrismaClient = new PrismaClient();
 
-const pointActivityRepo = new PointActivityRepository(prisma);
+const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
@@ -23,8 +21,6 @@ const serverDependencies = { pointActivityController, productController };
 
 app.use(cors());
 app.use(express.json());
-//use error handler
-app.use(errorHandler)
 
 //Simple health check endpoint to check if server is running
 app.get("/health", (req, res) => {
@@ -33,5 +29,8 @@ app.get("/health", (req, res) => {
 
 // API routes
 app.use("/api", RouteHandler.handleRoutes(serverDependencies));
+
+//use error handler
+app.use(errorHandler)
 
 export default app;
