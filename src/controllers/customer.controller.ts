@@ -1,12 +1,27 @@
 import { Request, Response, NextFunction } from "express";
+import {GetCustomerByWallet } from "../services/customer.service"
 import {getCustomers} from "../services/customers.service";
-/**
- * @author Lars Visser
- * @param req request data
- * @param res response
- * @param next Function express uses to move from one middleware handler to the next, here it passes the error to the errorhandler
- * @returns 
- */
+
+export async function CustomerLookupByWalletHandler(
+    req: Request,
+    res: Response,
+    next: NextFunction
+) {
+    try{
+        const {wallet } = req.body;
+        if(!wallet)
+        {
+            return res.status(400).json({error: "The wallet is required"});
+        }
+        
+        const result = await GetCustomerByWallet({wallet});
+        res.json(result);
+    } catch (err)
+    {
+        next(err)
+    }
+}
+
 export async function getCustomersHandler(
   req: Request,
   res: Response,
