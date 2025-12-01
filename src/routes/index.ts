@@ -1,16 +1,19 @@
 import { Router } from "express";
-import authRoutes  from "./auth.routes"
+import authRoutes from "./auth.routes"
 import customerRoutes from "./customer.routes"
-import {WalletRoutes} from "./wallet.routes"
-import {PointActivityController} from "../controllers/pointActivity.controller";
+import { WalletRoutes } from "./wallet.routes"
+import { PointActivityController } from "../controllers/pointActivity.controller";
+import { ProductController } from "../controllers/product.controller";
+import { ProductRoutes } from "./product.routes";
 
 // TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
-    pointActivityController: PointActivityController
+    pointActivityController: PointActivityController;
+    productController: ProductController;
 }
 
 export class RouteHandler {
-    public constructor() {}
+    public constructor() { }
 
     /**
      * Registers all route modules for the API.
@@ -24,6 +27,7 @@ export class RouteHandler {
 
         router.use("/auth", authRoutes);
         router.use('/customer', customerRoutes);
+        router.use("/products", new ProductRoutes(serverDependencies.productController).router);
 
         return router;
     }

@@ -5,6 +5,9 @@ import { errorHandler } from "./middlewares/errorHandler";
 import { PointActivityRepository } from "./repositories/pointActivity.repository";
 import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
+import { ProductService } from "./services/product.service";
+import { ProductController } from "./controllers/product.controller";
+import { ProductRepository } from "./repositories/product.repository";
 import morgan from "morgan";
 import { VERBOSE_LOGGING } from "./config/env";
 
@@ -16,7 +19,11 @@ const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
-const serverDependencies = { pointActivityController };
+const productRepository = new ProductRepository();
+const productService = new ProductService(productRepository);
+const productController = new ProductController(productService);
+
+const serverDependencies = { pointActivityController, productController };
 
 app.use(cors());
 app.use(express.json());
