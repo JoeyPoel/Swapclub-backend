@@ -15,8 +15,8 @@ build_image:
   script:
     - echo "Building Docker image..."
     - docker build -t "$DOCKER_IMAGE:$DOCKER_TAG" .
-  # only:
-  #   - master
+  only:
+    - master
 
 push_image:
   stage: push
@@ -28,8 +28,8 @@ push_image:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - echo "Pushing image to Docker Hub..."
     - docker push "$DOCKER_IMAGE:$DOCKER_TAG"
-  # only:
-  #   - master
+  only:
+    - master
 
 deploy_image:
   stage: deploy
