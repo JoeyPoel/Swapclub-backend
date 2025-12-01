@@ -18,7 +18,8 @@ export class PointActivityRepository implements PointActivityRepositoryInterface
                 orderBy: { timestamp: "desc"}
             });
         } catch (error) {
-            throw new InternalServerError("Failed to retrieve point activities.")
+            console.error(error);
+            throw new InternalServerError("Failed to retrieve point activities." + error);
         }
     }
 }
