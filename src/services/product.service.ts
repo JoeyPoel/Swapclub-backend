@@ -1,19 +1,18 @@
-import { PrismaClient, Product } from "@prisma/client";
+import { Product } from "@prisma/client";
+import { ProductRepositoryInterface } from "../repositories/interfaces/product.repository.interface";
 
 export class ProductService {
-    private prisma: PrismaClient;
+    private productRepository: ProductRepositoryInterface;
 
-    constructor(prisma: PrismaClient) {
-        this.prisma = prisma;
+    constructor(productRepository: ProductRepositoryInterface) {
+        this.productRepository = productRepository;
     }
 
     public async getAllProducts(): Promise<Product[]> {
-        return await this.prisma.product.findMany();
+        return await this.productRepository.getAllProducts();
     }
 
     public async getProductById(id: string): Promise<Product | null> {
-        return await this.prisma.product.findUnique({
-            where: { licensePlate: id }
-        });
+        return await this.productRepository.getProductById(id);
     }
 }

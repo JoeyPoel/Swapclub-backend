@@ -7,6 +7,7 @@ import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
 import { ProductService } from "./services/product.service";
 import { ProductController } from "./controllers/product.controller";
+import { ProductRepository } from "./repositories/product.repository";
 
 const app = express();
 
@@ -14,7 +15,8 @@ const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
-const productService = new ProductService(prisma);
+const productRepository = new ProductRepository();
+const productService = new ProductService(productRepository);
 const productController = new ProductController(productService);
 
 const serverDependencies = { pointActivityController, productController };

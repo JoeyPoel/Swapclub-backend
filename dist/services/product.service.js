@@ -2,16 +2,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProductService = void 0;
 class ProductService {
-    constructor(prisma) {
-        this.prisma = prisma;
+    constructor(productRepository) {
+        this.productRepository = productRepository;
     }
     async getAllProducts() {
-        return await this.prisma.product.findMany();
+        return await this.productRepository.getAllProducts();
     }
     async getProductById(id) {
-        return await this.prisma.product.findUnique({
-            where: { licensePlate: id }
-        });
+        return await this.productRepository.getProductById(id);
     }
 }
 exports.ProductService = ProductService;

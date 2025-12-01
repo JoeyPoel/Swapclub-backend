@@ -89,10 +89,10 @@ async function seedCustomer(): Promise<void> {
         customerId: "1",
         email: email,
         customerName: "John Doe",
-        userName: "JohnDoe",
+
         passwordHash: customerPasswordHash,
         walletNumber: customerWallet,
-        tokens: 0,
+
       }
     });
 

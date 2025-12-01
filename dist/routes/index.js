@@ -11,6 +11,12 @@ const wallet_routes_1 = require("./wallet.routes");
 const product_routes_1 = require("./product.routes");
 class RouteHandler {
     constructor() { }
+    /**
+     * Registers all route modules for the API.
+     * Each module receives its required controller class via ServerDependencies.
+     * @returns a configured Express router.
+     * @author Rowen Zaal.
+     */
     static handleRoutes(serverDependencies) {
         const router = (0, express_1.Router)();
         router.use("/wallet", new wallet_routes_1.WalletRoutes(serverDependencies.pointActivityController).router);

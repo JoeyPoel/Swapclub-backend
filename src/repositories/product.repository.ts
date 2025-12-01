@@ -13,6 +13,7 @@ export class ProductRepository implements ProductRepositoryInterface {
         try {
             return await prisma.product.findMany();
         } catch (error) {
+            console.error("Error fetching products:", error);
             throw new InternalServerError("Failed to retrieve products.");
         }
     }
