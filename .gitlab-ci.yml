@@ -38,5 +38,5 @@ deploy_image:
   image: curlimages/curl:latest
   script:
     - curl "https://api.render.com/deploy/srv-d4m3202li9vc73ej3dc0?key=134y8-dE2FU"
-  # only:
-  #   - master
+  only:
+    - master
