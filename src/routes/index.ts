@@ -5,11 +5,14 @@ import { WalletRoutes } from "./wallet.routes"
 import { PointActivityController } from "../controllers/pointActivity.controller";
 import { ProductController } from "../controllers/product.controller";
 import { ProductRoutes } from "./product.routes";
+import { LikeController } from "../controllers/like.controller";
+import { LikeRoutes } from "./like.routes";
 
 // TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
     pointActivityController: PointActivityController;
     productController: ProductController;
+    likeController: LikeController;
 }
 
 export class RouteHandler {
@@ -28,6 +31,7 @@ export class RouteHandler {
         router.use("/auth", authRoutes);
         router.use('/customer', customerRoutes);
         router.use("/products", new ProductRoutes(serverDependencies.productController).router);
+        router.use("/likes", new LikeRoutes(serverDependencies.likeController).router);
 
         return router;
     }

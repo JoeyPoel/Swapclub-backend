@@ -13,19 +13,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
 model User {
-  userId String @id @default(uuid())
-  userName String
-  email String @unique
-  passwordHash String
+  userId          String    @id @default(uuid())
+  userName        String
+  email           String    @unique
+  passwordHash    String
   permissionLevel Int
   products        Product[]
+  likes           Like[]
 }
 
 model Customer {
   customerId   String @id @default(uuid())
-  customerName     String
+  customerName String
   passwordHash String
   email        String @unique
   walletNumber String @unique
@@ -47,13 +47,13 @@ enum PointActivityType {
 }
 
 model PointActivity {
-  id           String        @id @default(uuid())
-  wallet       Wallet        @relation(fields: [walletNumber], references: [walletNumber])
+  id           String            @id @default(uuid())
+  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
   walletNumber String
   points       Int
   title        String
   type         PointActivityType
-  timestamp    DateTime      @default(now())
+  timestamp    DateTime          @default(now())
 }
 
 model Product {
@@ -84,6 +84,7 @@ model Product {
   fabricTier   FabricTier
   brandTier    BrandTier
   productState ProductState
+  likes        Like[]
 }
 
 model Swap {
@@ -136,4 +137,14 @@ enum ProductState {
   SWAPPED
   INSTORAGE
   LISTEDFORSALE
+}
+
+model Like {
+  user                User     @relation(fields: [userId], references: [userId])
+  userId              String
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+  productLicensePlate String
+  createdAt           DateTime @default(now())
+
+  @@id([userId, productLicensePlate])
 }
