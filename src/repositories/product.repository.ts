@@ -11,13 +11,20 @@ export class ProductRepository implements ProductRepositoryInterface {
      */
     public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]> {
         try {
+            const where: any = {
+                category: category || undefined,
+                condition: condition || undefined,
+                size: size || undefined
+            };
+
+            if (gender === Gender.FEMALE || gender === Gender.MALE) {
+                where.gender = { in: [gender, Gender.UNISEX] };
+            } else if (gender) {
+                where.gender = gender;
+            }
+
             return await prisma.product.findMany({
-                where: {
-                    category: category || undefined,
-                    condition: condition || undefined,
-                    gender: gender || undefined,
-                    size: size || undefined
-                }
+                where
             });
         } catch (error) {
             console.error("Error fetching products:", error);
