@@ -1,4 +1,4 @@
-import { Product } from "@prisma/client";
+import { Product, Category, Condition, Gender, Size } from "@prisma/client";
 import { ProductRepositoryInterface } from "../repositories/interfaces/product.repository.interface";
 
 export class ProductService {
@@ -8,8 +8,8 @@ export class ProductService {
         this.productRepository = productRepository;
     }
 
-    public async getAllProducts(): Promise<Product[]> {
-        return await this.productRepository.getAllProducts();
+    public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]> {
+        return await this.productRepository.getAllProducts(category || undefined, gender || undefined, size || undefined, condition || undefined);
     }
 
     public async getProductById(id: string): Promise<Product | null> {
