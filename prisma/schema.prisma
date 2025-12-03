@@ -14,17 +14,18 @@ datasource db {
 }
 
 model User {
-  userId String @id @default(uuid())
-  userName String
-  email String @unique
-  passwordHash String
+  userId          String    @id @default(uuid())
+  userName        String
+  email           String    @unique
+  passwordHash    String
   permissionLevel Int
   products        Product[]
+  likes           Like[]
 }
 
 model Customer {
   customerId   String @id @default(uuid())
-  customerName     String
+  customerName String
   passwordHash String
   email        String @unique
   walletNumber String @unique
@@ -33,9 +34,9 @@ model Customer {
 }
 
 model Wallet {
-  walletNumber String      @id @default(uuid())
-  points       Int
-  customer     Customer?
+  walletNumber    String          @id @default(uuid())
+  points          Int
+  customer        Customer?
   pointActivities PointActivity[]
 }
 
@@ -46,13 +47,13 @@ enum PointActivityType {
 }
 
 model PointActivity {
-  id           String        @id @default(uuid())
-  wallet       Wallet        @relation(fields: [walletNumber], references: [walletNumber])
+  id           String            @id @default(uuid())
+  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
   walletNumber String
   points       Int
   title        String
   type         PointActivityType
-  timestamp    DateTime      @default(now())
+  timestamp    DateTime          @default(now())
 }
 
 model Product {
@@ -69,6 +70,21 @@ model Product {
   state        ProductState
   swaps        Swap[]
   pictures     String[]
+  category     String
+  color        String
+  points       Int
+  grade        String
+  address      String
+  broughtBy    String
+  gradedOn     String
+  status       Status
+  condition    Condition
+  defectLevel  DefectLevel
+  buildQuality BuildQuality
+  fabricTier   FabricTier
+  brandTier    BrandTier
+  productState ProductState
+  likes        Like[]
 }
 
 model Swap {
@@ -80,10 +96,55 @@ model Swap {
   swapTime            DateTime
 }
 
+enum Condition {
+  LIKE_NEW
+  NEW
+  USED
+}
+
+enum Status {
+  IN_STOCK
+  SOLD
+}
+
+enum DefectLevel {
+  NONE
+  MINOR
+  MAJOR
+}
+
+enum BuildQuality {
+  EXCELLENT
+  GOOD
+  FAIR
+}
+
+enum FabricTier {
+  TIER_1
+  TIER_2
+  TIER_3
+}
+
+enum BrandTier {
+  A
+  B
+  C
+}
+
 enum ProductState {
   UNGRADED
   GRADED
   SWAPPED
   INSTORAGE
   LISTEDFORSALE
+}
+
+model Like {
+  user                User     @relation(fields: [userId], references: [userId])
+  userId              String
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+  productLicensePlate String
+  createdAt           DateTime @default(now())
+
+  @@id([userId, productLicensePlate])
 }
