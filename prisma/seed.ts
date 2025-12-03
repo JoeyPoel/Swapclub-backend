@@ -1,4 +1,4 @@
-import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, BuildQuality, FabricTier, BrandTier } from "@prisma/client";
+import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, BuildQuality, FabricTier, BrandTier, Gender, Category, Size } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import prisma from "../src/config/prisma";
 
@@ -116,12 +116,12 @@ async function seedCustomer(): Promise<void> {
         gradeDate: new Date(),
         gradedBy: "1",
         price: 100,
-        state: ProductState.GRADED,
+        productState: ProductState.GRADED,
         pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
         brand: "The North Face",
-        gender: "Unisex",
-        size: "M",
-        category: "Jackets",
+        gender: Gender.UNISEX,
+        size: Size.M,
+        category: Category.JACKETS,
         color: "Black",
         points: 50,
         grade: "A",
@@ -134,7 +134,6 @@ async function seedCustomer(): Promise<void> {
         buildQuality: BuildQuality.EXCELLENT,
         fabricTier: FabricTier.TIER_1,
         brandTier: BrandTier.A,
-        productState: ProductState.GRADED,
       }
     });
 
