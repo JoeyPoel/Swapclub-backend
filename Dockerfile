@@ -36,7 +36,7 @@ COPY --from=builder /app/prisma ./prisma
 
 # Generate Prisma client in production node_modules
 RUN npm install --only=production
-RUN npx prisma generate
+RUN npx prisma generate --no-engine
 
 EXPOSE 3000
 CMD ["node", "dist/app.js"]
