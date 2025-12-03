@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ProductService } from "../services/product.service";
+import { Category, Condition, Gender, Size } from "@prisma/client";
 
 export class ProductController {
     private productService: ProductService;
@@ -10,7 +11,12 @@ export class ProductController {
 
     public getAll = async (req: Request, res: Response): Promise<void> => {
         try {
-            const items = await this.productService.getAllProducts();
+            const category: Category = req.query.category as Category;
+            const gender: Gender = req.query.gender as Gender;
+            const size: Size = req.query.size as Size;
+            const condition: Condition = req.query.condition as Condition;
+
+            const items = await this.productService.getAllProducts(category, gender, size, condition);
             res.status(200).json(items);
         } catch (error) {
             console.error("Error fetching products:", error);

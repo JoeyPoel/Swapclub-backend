@@ -3,6 +3,9 @@ import { Category, Condition, Gender, Size } from '@prisma/client';
 import prisma from '../../config/prisma';
 
 // Mock the prisma client
+// D - Dependency Inversion Principle: The ProductRepository depends on the Prisma client.
+// In this test, we invert the control by injecting a mock implementation of the Prisma client,
+// allowing us to test the repository in isolation from the actual database.
 jest.mock('../../config/prisma', () => ({
     __esModule: true,
     default: {
@@ -12,16 +15,24 @@ jest.mock('../../config/prisma', () => ({
     },
 }));
 
+// S - Single Responsibility Principle: This test file is solely responsible for testing the ProductRepository.
+// It verifies the interaction with the Prisma client and the repository logic.
 describe('ProductRepository', () => {
     let repository: ProductRepository;
     const mockFindMany = prisma.product.findMany as jest.Mock;
 
+    // O - Open/Closed Principle: The setup is designed to be open for extension (adding new tests)
+    // but closed for modification (we don't need to change the setup for every new test).
     beforeEach(() => {
+        // L - Liskov Substitution Principle: The mocked Prisma client substitutes the real one,
+        // fulfilling the contract expected by the ProductRepository.
         repository = new ProductRepository();
         jest.clearAllMocks();
     });
 
     describe('getAllProducts', () => {
+        // I - Interface Segregation Principle: We are testing the specific method 'getAllProducts'
+        // and its interaction with the database, without needing to mock unrelated parts of the Prisma client.
         it('should return all products when no filters are provided', async () => {
             const mockProducts = [{ id: '1', name: 'Product 1' }];
             mockFindMany.mockResolvedValue(mockProducts);
