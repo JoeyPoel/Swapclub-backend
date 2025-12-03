@@ -123,8 +123,12 @@ describe('ProductRepository', () => {
         it('should throw InternalServerError if prisma fails', async () => {
             const error = new Error('Database error');
             mockFindMany.mockRejectedValue(error);
+            const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
 
             await expect(repository.getAllProducts()).rejects.toThrow('Failed to retrieve products.');
+
+            expect(consoleSpy).toHaveBeenCalledWith("Error fetching products:", error);
+            consoleSpy.mockRestore();
         });
     });
 });
