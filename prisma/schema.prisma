@@ -20,6 +20,7 @@ model User {
   passwordHash    String
   permissionLevel Int
   products        Product[]
+  grades          Grade[]
 }
 
 model Customer {
@@ -38,36 +39,62 @@ model Wallet {
   points          Int
   customer        Customer?
   pointActivities PointActivity[]
+  grades          Grade[]
+  products        Product[]
 }
 
 model Product {
-  licensePlate String       @id @default(uuid());
+  licensePlate String  @id @default(uuid())
   name         String
-  description  String
-  brand        String
+  description  String?
+  brand        String?
   gender       String
   size         String
-  gradeDate    DateTime
-  grader       User         @relation(fields: [gradedBy], references: [userId])
-  gradedBy     String
-  price        Int
-  state        ProductState
-  swaps        Swap[]
-  pictures     String[]
-  category     String
-  color        String
-  points       Int
-  grade        String
-  address      String
-  broughtBy    String
-  gradedOn     String
-  status       Status
+
+  category String
+  color    String?
+  pictures String[]
+  price    Int
+  status   Status
+
+  address String
+
+  walletNumber String
+  wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber])
+
+  gradedBy String?
+  grader   User?   @relation(fields: [gradedBy], references: [userId])
+
+  swaps Swap[]
+  grade Grade?
+}
+
+model Grade {
+  gradeId String @id @default(uuid())
+
+  product             Product @relation(fields: [productLicensePlate], references: [licensePlate])
+  productLicensePlate String  @unique
+
+  gradedByUser   User   @relation(fields: [gradedByUserId], references: [userId])
+  gradedByUserId String
+
+  gradeDate    DateTime     @default(now())
   condition    Condition
   defectLevel  DefectLevel
-  buildQuality BuildQuality
   fabricTier   FabricTier
   brandTier    BrandTier
   productState ProductState
+
+  basePoints      Int
+  totalMultiplier Float
+  finalScore      Float
+  formula         String
+  answers         Json
+  selections      Json
+
+  createdAt          DateTime @default(now())
+  wallet             Wallet?  @relation(fields: [walletWalletNumber], references: [walletNumber])
+  walletWalletNumber String?
 }
 
 model Swap {
@@ -99,6 +126,7 @@ model PointActivity {
 enum Condition {
   LIKE_NEW
   NEW
+  WORN
   USED
 }
 
@@ -113,22 +141,20 @@ enum DefectLevel {
   MAJOR
 }
 
-enum BuildQuality {
-  EXCELLENT
-  GOOD
-  FAIR
-}
-
 enum FabricTier {
   TIER_1
   TIER_2
   TIER_3
+  TIER_4
 }
 
 enum BrandTier {
-  A
-  B
-  C
+  TIER_0
+  TIER_1
+  TIER_2
+  TIER_3
+  TIER_4
+  TIER_5
 }
 
 enum ProductState {

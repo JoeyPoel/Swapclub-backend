@@ -4,7 +4,6 @@ import {
   Status,
   Condition,
   DefectLevel,
-  BuildQuality,
   FabricTier,
   BrandTier,
 } from "@prisma/client";
@@ -21,6 +20,7 @@ async function main() {
   await seedCustomer();
   await seedProduct();
   await seedSwap();
+  await seedGrade();
   await seedPointActivities();
 }
 
@@ -117,6 +117,7 @@ async function seedCustomer(): Promise<void> {
 async function seedProduct(): Promise<void> {
   const productCode = "pr01";
   const productName = "Test Product";
+  const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e"; // zelfde als in seedWallet
 
   const existingProduct = await prisma.product.findUnique({
     where: { licensePlate: productCode },
@@ -132,35 +133,59 @@ async function seedProduct(): Promise<void> {
       licensePlate: productCode,
       name: productName,
       description: "This is a test product",
-      gradeDate: new Date(),
-      gradedBy: "1", // koppelt aan userId "1"
-      price: 100,
-      state: ProductState.GRADED,
-      pictures: [
-        "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg",
-      ],
       brand: "The North Face",
       gender: "Unisex",
       size: "M",
       category: "Jackets",
       color: "Black",
-      points: 50,
-      grade: "A",
-      address: "123 Swap St",
-      broughtBy: "JohnDoe",
-      gradedOn: new Date().toISOString(),
+      pictures: [
+        "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg",
+      ],
+      price: 100,
       status: Status.IN_STOCK,
-      condition: Condition.USED,
-      defectLevel: DefectLevel.NONE,
-      buildQuality: BuildQuality.EXCELLENT,
-      fabricTier: FabricTier.TIER_1,
-      brandTier: BrandTier.A,
-      productState: ProductState.GRADED,
+      address: "123 Swap St",
+      walletNumber,
+      gradedBy: "1",
     },
   });
 
   console.log("Product created");
   console.log({ licensePlate: product.licensePlate, name: product.name });
+}
+
+async function seedGrade(): Promise<void> {
+  const productCode = "pr01";
+
+  const existingGrade = await prisma.grade.findFirst({
+    where: { productLicensePlate: productCode },
+  });
+
+  if (existingGrade) {
+    console.log("Grade already exists, skipping seed");
+    return;
+  }
+
+  const grade = await prisma.grade.create({
+    data: {
+      productLicensePlate: productCode,
+      gradedByUserId: "1",
+      gradeDate: new Date(),
+      condition: Condition.USED,
+      defectLevel: DefectLevel.NONE,
+      fabricTier: FabricTier.TIER_1,
+      brandTier: BrandTier.TIER_1,
+      productState: ProductState.GRADED,
+      basePoints: 50,
+      totalMultiplier: 1.0,
+      finalScore: 50,
+      formula: "basePoints(50) * totalMultiplier(1.0)",
+      answers: {},
+      selections: [],
+    },
+  });
+
+  console.log("Grade created");
+  console.log({ gradeId: grade.gradeId, productLicensePlate: grade.productLicensePlate });
 }
 
 async function seedSwap(): Promise<void> {
