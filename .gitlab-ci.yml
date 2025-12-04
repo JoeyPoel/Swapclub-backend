@@ -10,7 +10,7 @@ variables:
 build_image:
   stage: build
   tags:
-    - hva
+    - custom
   image: docker:25.0.3
   script:
     - echo "Building Docker image..."
@@ -21,7 +21,7 @@ build_image:
 push_image:
   stage: push
   tags:
-    - hva
+    - custom
   image: docker:25.0.3
   script:
     - echo "Logging in to Docker Hub..."
@@ -34,8 +34,7 @@ push_image:
 deploy_image:
   stage: deploy
   tags:
-
-    - hva
+    - custom
   image: curlimages/curl:latest
   script:
     - curl "https://api.render.com/deploy/srv-d4m3202li9vc73ej3dc0?key=134y8-dE2FU"
