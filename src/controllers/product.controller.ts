@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { ProductService } from "../services/product.service";
-import { Category, Condition, Gender, Size } from "@prisma/client";
+import { Condition, Category, Gender, Size } from "@prisma/client";
 
 export class ProductController {
     private productService: ProductService;

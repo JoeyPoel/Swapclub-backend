@@ -67,6 +67,7 @@ model Product {
   grader       User         @relation(fields: [gradedBy], references: [userId])
   gradedBy     String
   price        Int
+  state        ProductState
   swaps        Swap[]
   pictures     String[]
   category     Category
@@ -93,6 +94,29 @@ model Swap {
   buyer               Customer @relation(fields: [buyerId], references: [customerId])
   buyerId             String
   swapTime            DateTime
+}
+
+enum Category {
+  JACKETS
+  SHIRTS
+  PANTS
+  SHOES
+  ACCESSORIES
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  UNISEX
+}
+
+enum Size {
+  XS
+  S
+  M
+  L
+  XL
+  XXL
 }
 
 enum Condition {
@@ -136,29 +160,6 @@ enum ProductState {
   SWAPPED
   INSTORAGE
   LISTEDFORSALE
-}
-
-enum Gender {
-  MALE
-  FEMALE
-  UNISEX
-}
-
-enum Category {
-  JACKETS
-  JEANS
-  SHIRTS
-  SNEAKERS
-  DRESSES
-}
-
-enum Size {
-  XS
-  S
-  M
-  L
-  XL
-  XXL
 }
 
 model Like {

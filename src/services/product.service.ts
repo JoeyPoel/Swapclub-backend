@@ -1,4 +1,4 @@
-import { Product, Category, Condition, Gender, Size } from "@prisma/client";
+import { Product, Condition, Category, Gender, Size } from "@prisma/client";
 import { ProductRepositoryInterface } from "../repositories/interfaces/product.repository.interface";
 import { BadRequestError } from "../errors/AppError";
 
