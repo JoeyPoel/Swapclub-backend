@@ -8,18 +8,24 @@ import { PointActivityController } from "./controllers/pointActivity.controller"
 import { ProductService } from "./services/product.service";
 import { ProductController } from "./controllers/product.controller";
 import prisma from "./config/prisma";
+import { GradeController } from "./controllers/grade.controller";
+import { GradingService } from "./services/grade.service";
+import { GradeRepository } from "./repositories/grade.repository";
 
 
 const app = express();
 
 const pointActivityRepo = new PointActivityRepository();
+const gradeRepository =  new GradeRepository()
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
+const gradeService = new GradingService(gradeRepository);
 
 const productService = new ProductService(prisma);
 const productController = new ProductController(productService);
+const gradeController = new GradeController(gradeService)
 
-const serverDependencies = { pointActivityController, productController };
+const serverDependencies = { pointActivityController, productController, gradeController };
 
 app.use(cors());
 app.use(express.json());
