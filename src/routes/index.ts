@@ -7,17 +7,26 @@ import { ProductController } from "../controllers/product.controller";
 import { ProductRoutes } from "./product.routes";
 import { GradeController } from "../controllers/grade.controller";
 import { GradeRoutes } from "./grade.routes";
+import { LikeController } from "../controllers/like.controller";
+import { LikeRoutes } from "./like.routes";
 
-// TODO: Expand this interface, add all controller classes.
+// TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
     pointActivityController: PointActivityController;
     productController: ProductController;
     gradeController: GradeController;
+    likeController: LikeController;
 }
 
 export class RouteHandler {
     public constructor() { }
 
+    /**
+     * Registers all route modules for the API.
+     * Each module receives its required controller class via ServerDependencies.
+     * @returns a configured Express router.
+     * @author Rowen Zaal.
+     */
     public static handleRoutes(serverDependencies: ServerDependencies): Router {
         const router: Router = Router();
         router.use("/wallet", new WalletRoutes(serverDependencies.pointActivityController).router)
@@ -26,6 +35,7 @@ export class RouteHandler {
         router.use('/customer', customerRoutes);
         router.use("/products", new ProductRoutes(serverDependencies.productController).router);
         router.use("/grades", new GradeRoutes(serverDependencies.gradeController).router);
+        router.use("/likes", new LikeRoutes(serverDependencies.likeController).router);
 
         return router;
     }

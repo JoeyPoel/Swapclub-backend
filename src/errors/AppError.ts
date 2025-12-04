@@ -1,3 +1,8 @@
+/**
+ * Centralized error classes used to throw typed HTTP errors.
+ * The global errorHandler middleware converts these into clean JSON responses.
+ * @author Rowen Zaal.
+ */
 export class AppError extends Error {
     public status: number;
 

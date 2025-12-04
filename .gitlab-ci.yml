@@ -1,0 +1,42 @@
+stages:
+  - build
+  - push
+  - deploy
+
+variables:
+  DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
+  DOCKER_TAG: latest
+
+build_image:
+  stage: build
+  tags:
+    - custom
+  image: docker:25.0.3
+  script:
+    - echo "Building Docker image..."
+    - docker build -t "$DOCKER_IMAGE:$DOCKER_TAG" .
+  only:
+    - master
+
+push_image:
+  stage: push
+  tags:
+    - custom
+  image: docker:25.0.3
+  script:
+    - echo "Logging in to Docker Hub..."
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - echo "Pushing image to Docker Hub..."
+    - docker push "$DOCKER_IMAGE:$DOCKER_TAG"
+  only:
+    - master
+
+deploy_image:
+  stage: deploy
+  tags:
+    - custom
+  image: curlimages/curl:latest
+  script:
+    - curl "https://api.render.com/deploy/srv-d4m3202li9vc73ej3dc0?key=134y8-dE2FU"
+  only:
+    - master

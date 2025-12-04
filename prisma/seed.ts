@@ -1,12 +1,4 @@
-import {
-  ProductState,
-  PointActivityType,
-  Status,
-  Condition,
-  DefectLevel,
-  FabricTier,
-  BrandTier,
-} from "@prisma/client";
+import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import prisma from "../src/config/prisma";
 
@@ -94,21 +86,27 @@ async function seedCustomer(): Promise<void> {
 
   if (existingCustomer) {
     console.log("Customer already exists, skipping seed");
-    return;
+  }
+  else {
+    const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
+    const user = await prisma.customer.create({
+      data: {
+        customerId: "1",
+        email: email,
+        customerName: "John Doe",
+        userName: "JohnDoe",
+        passwordHash: customerPasswordHash,
+        walletNumber: customerWallet,
+
+      }
+    });
+
+    console.log('Customer created');
+    console.log({ email: email, password: customerPassword, wallet: customerWallet });
   }
 
   const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
 
-  const customer = await prisma.customer.create({
-    data: {
-      customerId: "1",
-      email,
-      customerName: "John Doe",
-      userName: "JohnDoe",
-      passwordHash: customerPasswordHash,
-      walletNumber: customerWallet,
-    },
-  });
 
   console.log("Customer created");
   console.log({ email, password: customerPassword, wallet: customerWallet });

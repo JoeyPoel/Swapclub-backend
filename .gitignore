@@ -6,3 +6,6 @@ node_modules
 
 # Ignore generated IntelliJ files.
 .idea
+
+# Ignore dist folder
+dist

@@ -21,6 +21,7 @@ model User {
   permissionLevel Int
   products        Product[]
   grades          Grade[]
+  likes           Like[]
 }
 
 model Customer {
@@ -41,6 +42,22 @@ model Wallet {
   pointActivities PointActivity[]
   grades          Grade[]
   products        Product[]
+}
+
+enum PointActivityType {
+  CONTRIBUTION
+  CLAIM
+  BONUS
+}
+
+model PointActivity {
+  id           String            @id @default(uuid())
+  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
+  walletNumber String
+  points       Int
+  title        String
+  type         PointActivityType
+  timestamp    DateTime          @default(now())
 }
 
 model Product {
@@ -67,6 +84,7 @@ model Product {
 
   swaps Swap[]
   grade Grade?
+  likes Like[]
 }
 
 model Grade {
@@ -104,23 +122,6 @@ model Swap {
   buyer               Customer @relation(fields: [buyerId], references: [customerId])
   buyerId             String
   swapTime            DateTime
-}
-
-enum PointActivityType {
-  CONTRIBUTION
-  CLAIM
-  BONUS
-}
-
-model PointActivity {
-  id           String            @id @default(uuid())
-  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
-  walletNumber String
-  points       Int
-  title        String
-  type         PointActivityType
-  timestamp    DateTime          @default(now())
-  // TODO: add optional Item relation when Item model exists.
 }
 
 enum Condition {
@@ -163,4 +164,14 @@ enum ProductState {
   SWAPPED
   INSTORAGE
   LISTEDFORSALE
+}
+
+model Like {
+  user                User     @relation(fields: [userId], references: [userId])
+  userId              String
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+  productLicensePlate String
+  createdAt           DateTime @default(now())
+
+  @@id([userId, productLicensePlate])
 }
