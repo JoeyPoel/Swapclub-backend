@@ -97,11 +97,13 @@ model Swap {
 }
 
 enum Category {
-  JACKETS
-  SHIRTS
-  PANTS
+  CLOTHING
   SHOES
   ACCESSORIES
+  BOOKS_AND_GAMES
+  COSMETICS
+  HOUSE_ITEMS
+  KIDS
 }
 
 enum Gender {

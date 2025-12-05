@@ -121,7 +121,7 @@ async function seedCustomer(): Promise<void> {
         brand: "The North Face",
         gender: Gender.UNISEX,
         size: Size.M,
-        category: Category.JACKETS,
+        category: Category.CLOTHING,
         color: "Black",
         points: 50,
         grade: "A",
@@ -134,6 +134,7 @@ async function seedCustomer(): Promise<void> {
         buildQuality: BuildQuality.EXCELLENT,
         fabricTier: FabricTier.TIER_1,
         brandTier: BrandTier.A,
+        state: ProductState.GRADED,
       }
     });
 
