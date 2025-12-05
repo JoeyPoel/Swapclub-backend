@@ -175,3 +175,13 @@ model Like {
 
   @@id([userId, productLicensePlate])
 }
+
+model Event {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  startTime   DateTime
+  endTime     DateTime
+  location    String
+  imageUrl    String
+}

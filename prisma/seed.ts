@@ -14,6 +14,7 @@ async function main() {
   await seedSwap();
   await seedGrade();
   await seedPointActivities();
+  await seedEvents();
 }
 
 main()
@@ -260,4 +261,51 @@ async function seedPointActivities(): Promise<void> {
   }
 
   console.log("PointActivities created.");
+}
+
+async function seedEvents(): Promise<void> {
+    const existingEvents = await prisma.event.findMany();
+
+    if (existingEvents.length > 0) {
+        console.log("Events already exist, skipping seed");
+        return;
+    }
+
+    const now = new Date();
+    const nextWeek = new Date();
+    nextWeek.setDate(now.getDate() + 7);
+
+    const twoWeeks = new Date();
+    twoWeeks.setDate(now.getDate() + 14);
+
+    await prisma.event.createMany({
+        data: [
+            {
+                title: "First Saturdays - Gallery Tour",
+                description: "Guided tour through the gallery district with focus on sustainable fashion.",
+                startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
+                endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
+                location: "Gallery District",
+                imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
+            },
+            {
+                title: "Downtown Clothing Swap",
+                description: "Bring your clothes and swap them with others in the community.",
+                startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
+                endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
+                location: "Community Center, Downtown",
+                imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
+            },
+            {
+                title: "Sustainable Fashion Meetup",
+                description: "Meet like-minded people and discuss sustainable fashion trends.",
+                startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
+                endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
+                location: "Swap Club HQ",
+                imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
+            },
+        ],
+    });
+
+    console.log("Events created.");
 }

@@ -26,7 +26,7 @@ export class GradeController {
 
       const body = req.body as CreateGradePayload;
       //pass the id for permissionlevel check in grade service
-      const result = await this.gradeService.createGrade(body, req.user.id);
+      const result = await this.gradeService.createGrade(body, req.user.sub);
       //if no errors occured yet we can safely return the result
       res.status(201).json(result);
     } catch (err) {

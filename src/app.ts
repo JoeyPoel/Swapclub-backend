@@ -16,6 +16,9 @@ import { ProductRepository } from "./repositories/product.repository";
 import { LikeRepository } from "./repositories/like.repository";
 import { LikeService } from "./services/like.service";
 import { LikeController } from "./controllers/like.controller";
+import { EventRepository } from "./repositories/event.repository";
+import { EventService } from "./services/event.service";
+import { EventController } from "./controllers/event.controller";
 import morgan from "morgan";
 import { VERBOSE_LOGGING } from "./config/env";
 
@@ -24,21 +27,26 @@ console.log("DATABASE_URL:", process.env.DATABASE_URL);
 const app = express();
 
 const pointActivityRepo = new PointActivityRepository();
-const gradeRepository =  new GradeRepository()
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
+
+const gradeRepository =  new GradeRepository()
 const gradeService = new GradingService(gradeRepository);
+const gradeController = new GradeController(gradeService)
 
 const productRepository = new ProductRepository();
 const productService = new ProductService(productRepository);
 const productController = new ProductController(productService);
-const gradeController = new GradeController(gradeService)
 
 const likeRepository = new LikeRepository();
 const likeService = new LikeService(likeRepository);
 const likeController = new LikeController(likeService);
 
-const serverDependencies = { pointActivityController, productController, likeController, gradeController };
+const eventRepository = new EventRepository();
+const eventService = new EventService(eventRepository);
+const eventController = new EventController(eventService);
+
+const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController };
 
 app.use(cors());
 app.use(express.json());
