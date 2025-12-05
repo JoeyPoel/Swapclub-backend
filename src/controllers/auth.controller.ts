@@ -1,5 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { loginUser } from "../services/auth.service";
+import { CustomerLogin } from "../services/customer.service";
+import {InternalServerError} from "../errors/AppError";
 
 /**
  * @author Joris Mioulet
@@ -27,3 +29,41 @@ export async function loginAdminHandler(
     next(err);
   }
 }
+
+export const CustomerLoginHandler = {
+    login: async (req: Request, res: Response) => {
+        try {
+            const {email, password} = req.body;
+
+            if (!email || !password) {
+                throw new InternalServerError("Email and password are required");
+            }
+
+            const result = await CustomerLogin.login({email, password});
+
+            return res.json({
+                token: result.token,
+                customer: result.customer
+            });
+
+        } catch (error: any) {
+            return res.status(400).json({error: error.message})
+        }
+    },
+
+    getProfile: async (req: Request, res: Response) => {
+        try {
+            const customerId = req.params.customerId;
+
+            const customer = await CustomerLogin.getProfile(customerId);
+
+            if (!customer) {
+                return res.status(404).json({ error: "Customer not found" });
+            }
+
+            return res.json(customer);
+        } catch (error: any) {
+            return res.status(error.status || 400).json({ error: error.message });
+        }
+    },
+};
