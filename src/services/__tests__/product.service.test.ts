@@ -1,23 +1,31 @@
-import { ProductService } from "../product.service"; 
-import { BrandTier, BuildQuality, Condition, DefectLevel, FabricTier, Product, ProductState, Status } from "@prisma/client";
+// src/services/__tests__/product.service.test.ts
+import { ProductService } from "../product.service";
+import { ProductRepository } from "../../repositories/product.repository";
+import {
+  BrandTier,
+  Condition,
+  DefectLevel,
+  FabricTier,
+  Product,
+  ProductState,
+  Status,
+} from "@prisma/client";
 
 describe("ProductService", () => {
-  let prismaMock: any;
+  let productRepositoryMock: jest.Mocked<ProductRepository>;
   let service: ProductService;
 
   beforeEach(() => {
-    prismaMock = {
-      product: {
-        create: jest.fn(),
-        findUnique: jest.fn(),
-      },
-    };
+    productRepositoryMock = {
+      postProduct: jest.fn(),
+      getProductById: jest.fn(),
+    } as unknown as jest.Mocked<ProductRepository>;
 
-    service = new ProductService(prismaMock); // inject mock prisma
+    service = new ProductService(productRepositoryMock);
   });
 
-  describe("createProduct", () => {
-    it("should call prisma.product.create with the right data and return the product", async () => {
+  describe("postProduct", () => {
+    it("should call repository.postProduct with the right data and return the product", async () => {
       const input = {
         name: "Test Product",
         description: "A test product",
@@ -39,31 +47,30 @@ describe("ProductService", () => {
         status: Status.IN_STOCK,
         condition: Condition.USED,
         defectLevel: DefectLevel.NONE,
-        buildQuality: BuildQuality.GOOD,
         fabricTier: FabricTier.TIER_1,
-        brandTier: BrandTier.A,
+        brandTier: BrandTier.TIER_0,
         productState: ProductState.GRADED,
       };
 
       const createdProduct: Partial<Product> = {
-        licensePlate: input.licensePlate,
         name: input.name,
       };
 
-      prismaMock.product.create.mockResolvedValue(createdProduct);
+      productRepositoryMock.create.mockResolvedValue(
+        createdProduct as Product
+      );
 
-      const result = await service.postProduct(input);
+      const result = await service.postProduct(input as any);
 
-      expect(prismaMock.product.create).toHaveBeenCalledWith({
-        data: { ...input },
-      });
+      expect(productRepositoryMock.create).toHaveBeenCalledTimes(1);
+      expect(productRepositoryMock.create).toHaveBeenCalledWith(input);
 
       expect(result).toEqual(createdProduct);
     });
   });
 
   describe("getProductById", () => {
-    it("should call prisma.product.findUnique with the licensePlate and return the product", async () => {
+    it("should call repository.getProductById with the licensePlate and return the product", async () => {
       const id = "test123";
 
       const product: Partial<Product> = {
@@ -71,13 +78,14 @@ describe("ProductService", () => {
         name: "Existing Product",
       };
 
-      prismaMock.product.findUnique.mockResolvedValue(product);
+      productRepositoryMock.getProductById.mockResolvedValue(
+        product as Product
+      );
 
       const result = await service.getProductById(id);
 
-      expect(prismaMock.product.findUnique).toHaveBeenCalledWith({
-        where: { licensePlate: id },
-      });
+      expect(productRepositoryMock.getProductById).toHaveBeenCalledTimes(1);
+      expect(productRepositoryMock.getProductById).toHaveBeenCalledWith(id);
 
       expect(result).toEqual(product);
     });
@@ -85,13 +93,12 @@ describe("ProductService", () => {
     it("should return null if no product is found", async () => {
       const id = "does-not-exist";
 
-      prismaMock.product.findUnique.mockResolvedValue(null);
+      productRepositoryMock.getProductById.mockResolvedValue(null);
 
       const result = await service.getProductById(id);
 
-      expect(prismaMock.product.findUnique).toHaveBeenCalledWith({
-        where: { licensePlate: id },
-      });
+      expect(productRepositoryMock.getProductById).toHaveBeenCalledTimes(1);
+      expect(productRepositoryMock.getProductById).toHaveBeenCalledWith(id);
 
       expect(result).toBeNull();
     });

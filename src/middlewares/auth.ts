@@ -4,9 +4,9 @@ import { JWT_SECRET } from "../config/env";
 
 export interface AuthRequest extends Request {
   user?: {
-    id: string;
+    sub: string;
     email: string;
-    permissionLevel: string;
+    permissionLevel: number;
   };
 }
 /**
@@ -35,11 +35,11 @@ export function authMiddleware(
     const payload = jwt.verify(token, JWT_SECRET) as unknown as {
       sub: string;
       email: string;
-      permissionLevel: string
+      permissionLevel: number
     };
 
     req.user = {
-      id: payload.sub,
+      sub: payload.sub,
       email: payload.email,
       permissionLevel: payload.permissionLevel
     };

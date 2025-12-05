@@ -8,11 +8,7 @@ export class ProductService {
         this.productRepository = productRepository;
     }
     public async postProduct(data: Product): Promise<Product> {
-        return await this.prisma.product.create({
-            data:{
-                ...data,
-            }
-        })
+        return await this.productRepository.create(data);
     }
 
     public async getAllProducts(): Promise<Product[]> {
