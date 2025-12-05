@@ -50,7 +50,7 @@ describe('ProductRepository', () => {
         });
 
         it('should filter by category', async () => {
-            const category = Category.JACKETS;
+            const category = Category.CLOTHING;
             mockFindMany.mockResolvedValue([]);
 
             await repository.getAllProducts(category);
@@ -113,7 +113,7 @@ describe('ProductRepository', () => {
         });
 
         it('should filter by multiple criteria', async () => {
-            const category = Category.SHIRTS;
+            const category = Category.CLOTHING;
             const gender = Gender.FEMALE;
             const size = Size.M;
             const condition = Condition.NEW;

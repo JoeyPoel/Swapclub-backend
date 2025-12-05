@@ -28,7 +28,7 @@ describe('ProductService', () => {
         // I - Interface Segregation Principle: We are testing the specific method 'getAllProducts' 
         // without needing to interact with or mock unrelated methods of the interface (like 'getProductById' in this specific test scope).
         it('should call repository with valid enum values', async () => {
-            const category = Category.JACKETS;
+            const category = Category.CLOTHING;
             const gender = Gender.MALE;
             const size = Size.M;
             const condition = Condition.NEW;
