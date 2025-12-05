@@ -7,6 +7,9 @@ export class ProductService {
     constructor(productRepository: ProductRepositoryInterface) {
         this.productRepository = productRepository;
     }
+    public async postProduct(data: Product): Promise<Product> {
+        return await this.productRepository.create(data);
+    }
 
     public async getAllProducts(): Promise<Product[]> {
         return await this.productRepository.getAllProducts();

@@ -5,6 +5,8 @@ import { WalletRoutes } from "./wallet.routes"
 import { PointActivityController } from "../controllers/pointActivity.controller";
 import { ProductController } from "../controllers/product.controller";
 import { ProductRoutes } from "./product.routes";
+import { GradeController } from "../controllers/grade.controller";
+import { GradeRoutes } from "./grade.routes";
 import { LikeController } from "../controllers/like.controller";
 import { LikeRoutes } from "./like.routes";
 import { EventController } from "../controllers/event.controller";
@@ -14,6 +16,7 @@ import { EventRoutes } from "./event.routes";
 export interface ServerDependencies {
     pointActivityController: PointActivityController;
     productController: ProductController;
+    gradeController: GradeController;
     likeController: LikeController;
     eventController: EventController;
 }
@@ -34,6 +37,7 @@ export class RouteHandler {
         router.use("/auth", authRoutes);
         router.use('/customer', customerRoutes);
         router.use("/products", new ProductRoutes(serverDependencies.productController).router);
+        router.use("/grades", new GradeRoutes(serverDependencies.gradeController).router);
         router.use("/likes", new LikeRoutes(serverDependencies.likeController).router);
         router.use("/events", new EventRoutes(serverDependencies.eventController).router);
 

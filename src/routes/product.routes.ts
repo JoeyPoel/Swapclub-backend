@@ -14,5 +14,6 @@ export class ProductRoutes {
     private initializeRoutes() {
         this.router.get("/", this.controller.getAll);
         this.router.get("/:id", this.controller.getById);
+        this.router.post("/", this.controller.postProduct)
     }
 }
