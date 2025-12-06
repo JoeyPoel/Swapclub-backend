@@ -8,6 +8,9 @@ export class ProductService {
     constructor(productRepository: ProductRepositoryInterface) {
         this.productRepository = productRepository;
     }
+    public async postProduct(data: Product): Promise<Product> {
+        return await this.productRepository.create(data);
+    }
 
     public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]> {
         if (category && !Object.values(Category).includes(category)) {

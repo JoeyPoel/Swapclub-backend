@@ -4,8 +4,9 @@ import { JWT_SECRET } from "../config/env";
 
 export interface AuthRequest extends Request {
   user?: {
-    id: number;
+    sub: string;
     email: string;
+    permissionLevel: number;
   };
 }
 /**
@@ -32,13 +33,15 @@ export function authMiddleware(
   //verify the token past by tge user
   try {
     const payload = jwt.verify(token, JWT_SECRET) as unknown as {
-      sub: number;
+      sub: string;
       email: string;
+      permissionLevel: number
     };
 
     req.user = {
-      id: Number(payload.sub),
+      sub: payload.sub,
       email: payload.email,
+      permissionLevel: payload.permissionLevel
     };
 
     next();

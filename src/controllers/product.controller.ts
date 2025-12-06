@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import { ProductService } from "../services/product.service";
 import { Condition, Category, Gender, Size } from "@prisma/client";
 
@@ -38,4 +38,25 @@ export class ProductController {
             res.status(500).json({ message: "Internal server error" });
         }
     }
+
+  /**
+   * Create a product
+   * @author Joris Mioulet
+   * @param req 
+   * @param res 
+   * @param next
+   * @returns 
+   */  
+  public postProduct = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const data = req.body;
+        //call the db to post the product from the request body
+      const product = await this.productService.postProduct(data);
+
+      return res.status(201).json(product);
+
+    } catch (error: any) {
+      next(error);
+    }
+  };
 }

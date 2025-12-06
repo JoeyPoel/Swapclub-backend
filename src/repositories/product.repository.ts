@@ -47,4 +47,11 @@ export class ProductRepository implements ProductRepositoryInterface {
             throw new InternalServerError("Failed to retrieve product.");
         }
     }
+    public async create(data: Product){
+        return await prisma.product.create({
+            data:{
+                ...data,
+            }
+        })
+    }
 }
