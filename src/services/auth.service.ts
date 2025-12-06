@@ -15,7 +15,7 @@ export interface LoginInput {
 
 export async function loginEmployee(input: LoginInput) {
   //make a call to postgress db to find the unique employee
-  const employee = await prisma.employee.findUnique({
+  const employee = await prisma.user.findUnique({
     where: { email: input.email },
   });
   //if no employee is found give wrong credentials error
@@ -31,7 +31,7 @@ export async function loginEmployee(input: LoginInput) {
     throw error;
   }
   //use bcrypt to check against passwordhash
-  const isValid = await bcrypt.compare(input.password + employee.salt, employee.passwordHash);
+  const isValid = await bcrypt.compare(input.password, employee.passwordHash);
 
   if (!isValid) {
     const error = new Error("Invalid email or password");
@@ -41,7 +41,7 @@ export async function loginEmployee(input: LoginInput) {
   //sign employee data to the jwt token
   const token = jwt.sign(
     {
-      sub: employee.employeeId,
+      sub: employee.userId,
       email: employee.email,
       permissionLevel: employee.permissionLevel,
     },
@@ -51,9 +51,9 @@ export async function loginEmployee(input: LoginInput) {
   return {
     token,
     employee: {
-      employeeId: employee.employeeId,
+      userId: employee.userId,
       email: employee.email,
-      employeeName: employee.employeeName,
+      userName: employee.userName,
     },
   };
 }
