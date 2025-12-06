@@ -6,6 +6,6 @@ const router = Router();
 //Route for logging admin in /api/auth/loginAdmin
 router.post("/loginAdmin", loginAdminHandler);
 router.post("/loginCustomer", CustomerLoginHandler.login);
-router.get("/me", CustomerLoginHandler.getProfile);
+router.get("/customer", CustomerLoginHandler.getProfile);
 
 export default router;
