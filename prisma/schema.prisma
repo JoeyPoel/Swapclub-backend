@@ -124,6 +124,31 @@ model Swap {
   swapTime            DateTime
 }
 
+enum Category {
+  CLOTHING
+  SHOES
+  ACCESSORIES
+  BOOKS_AND_GAMES
+  COSMETICS
+  HOUSE_ITEMS
+  KIDS
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  UNISEX
+}
+
+enum Size {
+  XS
+  S
+  M
+  L
+  XL
+  XXL
+}
+
 enum Condition {
   LIKE_NEW
   NEW
