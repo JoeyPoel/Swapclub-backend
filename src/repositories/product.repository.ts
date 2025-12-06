@@ -1,7 +1,7 @@
 import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
-import { Category, Condition, Gender, Product, Size } from "@prisma/client";
+import { Category, Condition, Gender, Product, Size, Grade } from "@prisma/client";
 
 export class ProductRepository implements ProductRepositoryInterface {
     /**
@@ -14,7 +14,7 @@ export class ProductRepository implements ProductRepositoryInterface {
             const where: any = {
                 category: category || undefined,
                 condition: condition || undefined,
-                size: size || undefined
+                size: size || undefined,
             };
 
             if (gender === Gender.FEMALE || gender === Gender.MALE) {
@@ -24,7 +24,8 @@ export class ProductRepository implements ProductRepositoryInterface {
             }
 
             return await prisma.product.findMany({
-                where
+                where,
+                include: { grade: true }
             });
         } catch (error) {
             console.error("Error fetching products:", error);
@@ -38,18 +39,19 @@ export class ProductRepository implements ProductRepositoryInterface {
      * @throws InternalServerError if the retrieval fails.
      * @returns a Promise with the product or null.
      */
-    public async getProductById(id: string): Promise<Product | null> {
+    public async getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null> {
         try {
             return await prisma.product.findUnique({
-                where: { licensePlate: id }
+                where: { licensePlate: id },
+                include: { grade: true }
             });
         } catch (error) {
             throw new InternalServerError("Failed to retrieve product.");
         }
     }
-    public async create(data: Product){
+    public async create(data: Product) {
         return await prisma.product.create({
-            data:{
+            data: {
                 ...data,
             }
         })

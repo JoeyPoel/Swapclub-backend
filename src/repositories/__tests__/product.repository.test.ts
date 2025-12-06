@@ -45,6 +45,7 @@ describe('ProductRepository', () => {
                     condition: undefined,
                     size: undefined,
                 },
+                include: { grade: true }
             });
             expect(result).toEqual(mockProducts);
         });
@@ -61,6 +62,7 @@ describe('ProductRepository', () => {
                     condition: undefined,
                     size: undefined,
                 },
+                include: { grade: true }
             });
         });
 
@@ -77,6 +79,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: { in: [Gender.MALE, Gender.UNISEX] },
                 },
+                include: { grade: true }
             });
         });
 
@@ -93,6 +96,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },
+                include: { grade: true }
             });
         });
 
@@ -109,6 +113,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: Gender.UNISEX,
                 },
+                include: { grade: true }
             });
         });
 
@@ -128,6 +133,7 @@ describe('ProductRepository', () => {
                     size: size,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },
+                include: { grade: true }
             });
         });
 

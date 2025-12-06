@@ -51,7 +51,11 @@ export class LikeRepository implements LikeRepositoryInterface {
                 userId,
             },
             include: {
-                product: true,
+                product: {
+                    include: {
+                        grade: true
+                    }
+                },
             },
         });
     }
