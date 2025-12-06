@@ -18,7 +18,6 @@ model User {
   userName String
   email String @unique
   passwordHash String
-  salt String
   permissionLevel Int
   products        Product[]
 }
@@ -27,7 +26,6 @@ model Customer {
   customerId   String @id @default(uuid())
   customerName String
   passwordHash String
-  salt         String
   email        String @unique
   phoneNumber  Int    @unique
   dateCreated  DateTime @default(now())

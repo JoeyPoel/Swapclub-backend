@@ -51,56 +51,61 @@ async function seedUser(): Promise<void> {
         console.log({ email: admin.email });
     }
 }
-
+const walletNumber = [
+    "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e", 
+    "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6", 
+    "z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4", 
+    "q1w2e3r4-t5y6-u7i8-o9p0-a1s2d3f4g5h6", 
+    "j1k2l3m4-n5b6-v7c8-x9z0-a1q2w3e4r5t6"
+];
 async function seedWallet(): Promise<void> {
-    const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
-    const points = 10;
-    let existingWallet = await prisma.customer.findUnique({ where: {walletNumber}});
-    if(existingWallet)
-    {
-        console.log("Wallet already exists, skipping seed");
-    }
-    else
-    {
-        const wallet = await prisma.wallet.create(
-            {
-                data: {
-                    walletNumber: walletNumber,
-                    points: points,
-                }
-            }
-        );
+    const points = [100, 200, 300, 400, 500];
 
-        console.log("Wallet created");
-        console.log({WalletNumber: walletNumber, Points: points});
+    for (let i = 0; i < walletNumber.length; i++) {
+        const walletNum = walletNumber[i];
+        const existingWallet = await prisma.wallet.findUnique({ where: { walletNumber: walletNum } });
+        if (existingWallet) {
+        console.log("Wallet already exists, skipping seed");
+        continue;
+        }
+        await prisma.wallet.create({
+        data: {
+            walletNumber: walletNum,
+            points: points[i],
+        }
+        });
+        console.log("Wallet created:", { walletNumber: walletNum, points: points[i] });
     }
 }
 
-async function seedCustomer(): Promise<void> {
-    const customerEmail = "JohnDoe@email.com"
-    const customerPassword = "John@Doe1"
-    const customerWallet = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
 
-    const existingCustomer = await prisma.customer.findUnique({where: { email: customerEmail }});
+async function seedCustomer(): Promise<void> {
+    const customerName = ["John Doe", "Bob Smith", "Alice Jones", "Simon Baker", "Karen Pots"];
+    const customerEmail = ["JohnDoe@email.com", "BobSmith@email.com", "AliceJones@email.com", "SimonBaker@email.com", "KarenPots@email.com"]
+    const phoneNumber = [1234567890, 1231231231, 1122334455, 1357924680, 1213141516];
+    const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
+
+     for (let i = 0; i < customerEmail.length; i++){
+    const existingCustomer = await prisma.customer.findUnique({where: { email: customerEmail[i] }});
     if (existingCustomer) {
         console.log("Customer already exists, skipping seed");
     }
     else
     {
-        const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
-        const user = await prisma.customer.create({
+        const customerPasswordHash = await bcrypt.hash(customerPassword[i], 10);
+        await prisma.customer.create({
             data: {
-                customerId: "1",
-                email: customerEmail,
-                customerName: "JohnDoe",
+                customerId: (i+1).toString(),
+                email: customerEmail[i],
+                phoneNumber: phoneNumber[i],
+                customerName: customerName[i],
                 passwordHash: customerPasswordHash,
-                walletNumber: customerWallet,
+                walletNumber: walletNumber[i],
             }
         });
-
         console.log('Customer created');
-        console.log({email: customerEmail, password: customerPassword, wallet: customerWallet });
-    }
+        console.log({email: customerEmail[i], password: customerPassword[i], wallet: walletNumber[i] });
+    }}
 }
 
 async function seedProduct(): Promise<void> {
