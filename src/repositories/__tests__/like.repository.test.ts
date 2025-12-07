@@ -15,28 +15,40 @@ jest.mock('../../config/prisma', () => ({
 }));
 
 describe('LikeRepository', () => {
+    // DIP: Dependency Inversion Principle
+    // We mock the dependency (PrismaClient) and inject it, rather than the repository depending on a concrete global instance.
     let repository: LikeRepository;
-    const mockCreate = prisma.like.create as jest.Mock;
-    const mockDelete = prisma.like.delete as jest.Mock;
-    const mockFindMany = prisma.like.findMany as jest.Mock;
-    const mockFindUnique = prisma.like.findUnique as jest.Mock;
+
+    // We create a mock object that satisfies the partial shape of the prisma client we need
+    const mockPrisma = {
+        like: {
+            create: jest.fn(),
+            delete: jest.fn(),
+            findMany: jest.fn(),
+            findUnique: jest.fn(),
+        },
+    } as unknown as typeof prisma;
 
     beforeEach(() => {
-        repository = new LikeRepository();
+        // DIP: Injecting the mock dependency
+        repository = new LikeRepository(mockPrisma);
         jest.clearAllMocks();
     });
 
+    // SRP: Single Responsibility Principle
+    // This test suite is solely responsible for verifying the behavior of the `addLike` method.
     describe('addLike', () => {
         it('should create a new like', async () => {
             const userId = 'user1';
             const productLicensePlate = 'prod1';
             const mockLike = { userId, productLicensePlate, createdAt: new Date() };
 
-            mockCreate.mockResolvedValue(mockLike);
+            // mocking the injected dependency's method
+            (mockPrisma.like.create as jest.Mock).mockResolvedValue(mockLike);
 
             const result = await repository.addLike(userId, productLicensePlate);
 
-            expect(mockCreate).toHaveBeenCalledWith({
+            expect(mockPrisma.like.create).toHaveBeenCalledWith({
                 data: {
                     userId,
                     productLicensePlate,
@@ -46,17 +58,20 @@ describe('LikeRepository', () => {
         });
     });
 
+    // ISP: Interface Segregation Principle
+    // The repository implements `LikeRepositoryInterface`, ensuring it only implements methods it actually needs/exposes.
+    // Clients of this repository (like LikeService) depend on the interface, not this concrete class.
     describe('removeLike', () => {
         it('should remove a like', async () => {
             const userId = 'user1';
             const productLicensePlate = 'prod1';
             const mockLike = { userId, productLicensePlate, createdAt: new Date() };
 
-            mockDelete.mockResolvedValue(mockLike);
+            (mockPrisma.like.delete as jest.Mock).mockResolvedValue(mockLike);
 
             const result = await repository.removeLike(userId, productLicensePlate);
 
-            expect(mockDelete).toHaveBeenCalledWith({
+            expect(mockPrisma.like.delete).toHaveBeenCalledWith({
                 where: {
                     userId_productLicensePlate: {
                         userId,
@@ -68,16 +83,18 @@ describe('LikeRepository', () => {
         });
     });
 
+    // OCP: Open/Closed Principle
+    // The repository design allows for extension (e.g., adding new query methods or using decorators for caching) without modifying the existing, tested source code.
     describe('getLikesByUser', () => {
         it('should return likes for a user with product and grade included', async () => {
             const userId = 'user1';
             const mockLikes = [{ userId, productLicensePlate: 'prod1' }];
 
-            mockFindMany.mockResolvedValue(mockLikes);
+            (mockPrisma.like.findMany as jest.Mock).mockResolvedValue(mockLikes);
 
             const result = await repository.getLikesByUser(userId);
 
-            expect(mockFindMany).toHaveBeenCalledWith({
+            expect(mockPrisma.like.findMany).toHaveBeenCalledWith({
                 where: {
                     userId,
                 },
@@ -94,16 +111,19 @@ describe('LikeRepository', () => {
     });
 
     describe('getLike', () => {
+        // LSP: Liskov Substitution Principle
+        // Derived classes or implementations (if we had specific mock repositories for testing services)
+        // must handle return types consistently
         it('should return a like if found', async () => {
             const userId = 'user1';
             const productLicensePlate = 'prod1';
             const mockLike = { userId, productLicensePlate };
 
-            mockFindUnique.mockResolvedValue(mockLike);
+            (mockPrisma.like.findUnique as jest.Mock).mockResolvedValue(mockLike);
 
             const result = await repository.getLike(userId, productLicensePlate);
 
-            expect(mockFindUnique).toHaveBeenCalledWith({
+            expect(mockPrisma.like.findUnique).toHaveBeenCalledWith({
                 where: {
                     userId_productLicensePlate: {
                         userId,
@@ -118,11 +138,11 @@ describe('LikeRepository', () => {
             const userId = 'user1';
             const productLicensePlate = 'prod1';
 
-            mockFindUnique.mockResolvedValue(null);
+            (mockPrisma.like.findUnique as jest.Mock).mockResolvedValue(null);
 
             const result = await repository.getLike(userId, productLicensePlate);
 
-            expect(mockFindUnique).toHaveBeenCalledWith({
+            expect(mockPrisma.like.findUnique).toHaveBeenCalledWith({
                 where: {
                     userId_productLicensePlate: {
                         userId,
