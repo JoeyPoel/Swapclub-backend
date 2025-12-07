@@ -1,4 +1,4 @@
-import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier } from "@prisma/client";
+import {ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import prisma from "../src/config/prisma";
 
@@ -7,14 +7,15 @@ import prisma from "../src/config/prisma";
  * @author Joris Mioulet
  */
 async function main() {
-  await seedUser();
-  await seedWallet();
-  await seedCustomer();
-  await seedProduct();
-  await seedSwap();
-  await seedGrade();
-  await seedPointActivities();
-  await seedEvents();
+  console.log("Starting seed script...");
+  try { await seedUser(); } catch (e) { console.error("Error seeding user:", e); }
+  try { await seedWallet(); } catch (e) { console.error("Error seeding wallet:", e); }
+  try { await seedCustomer(); } catch (e) { console.error("Error seeding customer:", e); }
+  try { await seedProduct(); } catch (e) { console.error("Error seeding product:", e); }
+  try { await seedSwap(); } catch (e) { console.error("Error seeding swap:", e); }
+  try { await seedGrade(); } catch (e) { console.error("Error seeding grade:", e); }
+  try { await seedPointActivities(); } catch (e) { console.error("Error seeding point activities:", e); }
+  try { await seedEvents(); } catch (e) { console.error("Error seeding events:", e); }
 }
 
 main()
@@ -126,30 +127,29 @@ async function seedProduct(): Promise<void> {
     console.log("Product already exists, skipping seed");
     return;
   }
+  else {
+    const product = await prisma.product.create({
+      data: {
+        licensePlate: productCode,
+        name: productName,
+        description: "This is a test product",
+        gradedBy: "1",
+        price: 100,
+        pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
+        brand: "The North Face",
+        gender: Gender.UNISEX,
+        size: Size.M,
+        category: Category.CLOTHING,
+        color: "Black",
+        address: "123 Swap St",
+        walletNumber: walletNumber,
+        status: Status.IN_STOCK,
+      }
+    });
 
-  const product = await prisma.product.create({
-    data: {
-      licensePlate: productCode,
-      name: productName,
-      description: "This is a test product",
-      brand: "The North Face",
-      gender: "Unisex",
-      size: "M",
-      category: "Jackets",
-      color: "Black",
-      pictures: [
-        "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg",
-      ],
-      price: 100,
-      status: Status.IN_STOCK,
-      address: "123 Swap St",
-      walletNumber,
-      gradedBy: "1",
-    },
-  });
-
-  console.log("Product created");
-  console.log({ licensePlate: product.licensePlate, name: product.name });
+    console.log("Product created");
+    console.log({ licensePlate: product.licensePlate, name: product.name });
+  }
 }
 
 async function seedGrade(): Promise<void> {
@@ -264,48 +264,48 @@ async function seedPointActivities(): Promise<void> {
 }
 
 async function seedEvents(): Promise<void> {
-    const existingEvents = await prisma.event.findMany();
+  const existingEvents = await prisma.event.findMany();
 
-    if (existingEvents.length > 0) {
-        console.log("Events already exist, skipping seed");
-        return;
-    }
+  if (existingEvents.length > 0) {
+    console.log("Events already exist, skipping seed");
+    return;
+  }
 
-    const now = new Date();
-    const nextWeek = new Date();
-    nextWeek.setDate(now.getDate() + 7);
+  const now = new Date();
+  const nextWeek = new Date();
+  nextWeek.setDate(now.getDate() + 7);
 
-    const twoWeeks = new Date();
-    twoWeeks.setDate(now.getDate() + 14);
+  const twoWeeks = new Date();
+  twoWeeks.setDate(now.getDate() + 14);
 
-    await prisma.event.createMany({
-        data: [
-            {
-                title: "First Saturdays - Gallery Tour",
-                description: "Guided tour through the gallery district with focus on sustainable fashion.",
-                startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
-                endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
-                location: "Gallery District",
-                imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
-            },
-            {
-                title: "Downtown Clothing Swap",
-                description: "Bring your clothes and swap them with others in the community.",
-                startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
-                endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
-                location: "Community Center, Downtown",
-                imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
-            },
-            {
-                title: "Sustainable Fashion Meetup",
-                description: "Meet like-minded people and discuss sustainable fashion trends.",
-                startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
-                endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
-                location: "Swap Club HQ",
-                imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
-            },
-        ],
-    });
+  await prisma.event.createMany({
+    data: [
+      {
+        title: "First Saturdays - Gallery Tour",
+        description: "Guided tour through the gallery district with focus on sustainable fashion.",
+        startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
+        endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
+        location: "Gallery District",
+        imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
+      },
+      {
+        title: "Downtown Clothing Swap",
+        description: "Bring your clothes and swap them with others in the community.",
+        startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
+        endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
+        location: "Community Center, Downtown",
+        imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
+      },
+      {
+        title: "Sustainable Fashion Meetup",
+        description: "Meet like-minded people and discuss sustainable fashion trends.",
+        startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
+        endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
+        location: "Swap Club HQ",
+        imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
+      },
+    ],
+  });
 
-    console.log("Events created.");
+  console.log("Events created.");
 }

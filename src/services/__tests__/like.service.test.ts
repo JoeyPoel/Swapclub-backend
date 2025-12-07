@@ -7,21 +7,30 @@ describe("LikeService", () => {
     let mockLikeRepository: jest.Mocked<LikeRepositoryInterface>;
 
     beforeEach(() => {
+        // ISP: Interface Segregation Principle
+        // The mock conforms to LikeRepositoryInterface, ensuring the service uses only the methods defined in the contract.
         mockLikeRepository = {
             addLike: jest.fn(),
             removeLike: jest.fn(),
             getLikesByUser: jest.fn(),
             getLike: jest.fn(),
         };
+
+        // DIP: Dependency Inversion Principle
+        // We inject the dependency (mock repository) into the service, decoupled from the concrete implementation.
         likeService = new LikeService(mockLikeRepository);
     });
 
+    // SRP: Single Responsibility Principle
+    // The toggleLike method has a single responsibility: deciding whether to add or remove a like based on existence.
     describe("toggleLike", () => {
         it("should add a like if it does not exist", async () => {
             const userId = "user1";
             const productLicensePlate = "prod1";
             const newLike: Like = { userId, productLicensePlate, createdAt: new Date() };
 
+            // LSP: Liskov Substitution Principle
+            // The mock behaves interchangeably with the real repository (e.g. returning null), honoring the contract.
             mockLikeRepository.getLike.mockResolvedValue(null);
             mockLikeRepository.addLike.mockResolvedValue(newLike);
 
@@ -50,6 +59,8 @@ describe("LikeService", () => {
         });
     });
 
+    // OCP: Open/Closed Principle
+    // The service is closed for modification but open for extension; we can swap the repository or add new methods without breaking existing logic.
     describe("getLikesByUser", () => {
         it("should return a list of likes for a user", async () => {
             const userId = "user1";

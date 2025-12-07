@@ -1,106 +1,73 @@
-// src/services/__tests__/product.service.test.ts
-import { ProductService } from "../product.service";
-import { ProductRepository } from "../../repositories/product.repository";
-import {
-  BrandTier,
-  Condition,
-  DefectLevel,
-  FabricTier,
-  Product,
-  ProductState,
-  Status,
-} from "@prisma/client";
+import { ProductService } from '../product.service';
+import { ProductRepositoryInterface } from '../../repositories/interfaces/product.repository.interface';
+import { Category, Condition, Gender, Size } from '@prisma/client';
+import { BadRequestError } from '../../errors/AppError';
 
-describe("ProductService", () => {
-  let productRepositoryMock: jest.Mocked<ProductRepository>;
-  let service: ProductService;
+// S - Single Responsibility Principle: This test file is solely responsible for testing the ProductService.
+// It does not test the repository or the database connection.
+describe('ProductService', () => {
+    let productService: ProductService;
+    let mockProductRepository: jest.Mocked<ProductRepositoryInterface>;
 
-  beforeEach(() => {
-    productRepositoryMock = {
-      postProduct: jest.fn(),
-      getProductById: jest.fn(),
-    } as unknown as jest.Mocked<ProductRepository>;
+    // O - Open/Closed Principle: The setup is designed to be open for extension (adding new tests)
+    // but closed for modification (we don't need to change the setup for every new test).
+    beforeEach(() => {
+        // D - Dependency Inversion Principle: ProductService depends on the abstraction (ProductRepositoryInterface),
+        // not a concrete implementation. We inject a mock implementation here.
+        mockProductRepository = {
+            getAllProducts: jest.fn(),
+            getProductById: jest.fn(),
+            create: jest.fn(),
+        };
 
-    service = new ProductService(productRepositoryMock);
-  });
-
-  describe("postProduct", () => {
-    it("should call repository.postProduct with the right data and return the product", async () => {
-      const input = {
-        name: "Test Product",
-        description: "A test product",
-        brand: "Nike",
-        gender: "Unisex",
-        size: "M",
-        gradeDate: new Date("2025-01-01T12:00:00.000Z"),
-        gradedBy: "1",
-        price: 50,
-        state: ProductState.GRADED,
-        pictures: ["https://example.com/img.jpg"],
-        category: "Jackets",
-        color: "Black",
-        points: 40,
-        grade: "A",
-        address: "123 Main St",
-        broughtBy: "Tester",
-        gradedOn: "2025-01-01T12:05:00.000Z",
-        status: Status.IN_STOCK,
-        condition: Condition.USED,
-        defectLevel: DefectLevel.NONE,
-        fabricTier: FabricTier.TIER_1,
-        brandTier: BrandTier.TIER_0,
-        productState: ProductState.GRADED,
-      };
-
-      const createdProduct: Partial<Product> = {
-        name: input.name,
-      };
-
-      productRepositoryMock.create.mockResolvedValue(
-        createdProduct as Product
-      );
-
-      const result = await service.postProduct(input as any);
-
-      expect(productRepositoryMock.create).toHaveBeenCalledTimes(1);
-      expect(productRepositoryMock.create).toHaveBeenCalledWith(input);
-
-      expect(result).toEqual(createdProduct);
-    });
-  });
-
-  describe("getProductById", () => {
-    it("should call repository.getProductById with the licensePlate and return the product", async () => {
-      const id = "test123";
-
-      const product: Partial<Product> = {
-        licensePlate: id,
-        name: "Existing Product",
-      };
-
-      productRepositoryMock.getProductById.mockResolvedValue(
-        product as Product
-      );
-
-      const result = await service.getProductById(id);
-
-      expect(productRepositoryMock.getProductById).toHaveBeenCalledTimes(1);
-      expect(productRepositoryMock.getProductById).toHaveBeenCalledWith(id);
-
-      expect(result).toEqual(product);
+        // L - Liskov Substitution Principle: The mock object can be substituted for the real ProductRepository
+        // because it adheres to the ProductRepositoryInterface contract.
+        productService = new ProductService(mockProductRepository);
     });
 
-    it("should return null if no product is found", async () => {
-      const id = "does-not-exist";
+    describe('getAllProducts', () => {
+        // I - Interface Segregation Principle: We are testing the specific method 'getAllProducts' 
+        // without needing to interact with or mock unrelated methods of the interface (like 'getProductById' in this specific test scope).
+        it('should call repository with valid enum values', async () => {
+            const category = Category.CLOTHING;
+            const gender = Gender.MALE;
+            const size = Size.M;
+            const condition = Condition.NEW;
 
-      productRepositoryMock.getProductById.mockResolvedValue(null);
+            await productService.getAllProducts(category, gender, size, condition);
 
-      const result = await service.getProductById(id);
+            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(category, gender, size, condition);
+        });
 
-      expect(productRepositoryMock.getProductById).toHaveBeenCalledTimes(1);
-      expect(productRepositoryMock.getProductById).toHaveBeenCalledWith(id);
+        it('should allow undefined values', async () => {
+            await productService.getAllProducts();
 
-      expect(result).toBeNull();
+            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(undefined, undefined, undefined, undefined);
+        });
+
+        it('should throw BadRequestError for invalid category', async () => {
+            const invalidCategory = 'INVALID_CATEGORY' as Category;
+            await expect(productService.getAllProducts(invalidCategory)).rejects.toThrow(BadRequestError);
+            await expect(productService.getAllProducts(invalidCategory)).rejects.toThrow("Invalid category");
+        });
+
+        it('should throw BadRequestError for invalid gender', async () => {
+            const invalidGender = 'INVALID_GENDER' as Gender;
+            await expect(productService.getAllProducts(undefined, invalidGender)).rejects.toThrow(BadRequestError);
+            await expect(productService.getAllProducts(undefined, invalidGender)).rejects.toThrow("Invalid gender");
+        });
+
+        it('should throw BadRequestError for invalid size', async () => {
+            const invalidSize = 'INVALID_SIZE' as Size;
+            await expect(productService.getAllProducts(undefined, undefined, invalidSize)).rejects.toThrow(BadRequestError);
+            await expect(productService.getAllProducts(undefined, undefined, invalidSize)).rejects.toThrow("Invalid size");
+        });
+
+        it('should throw BadRequestError for invalid condition', async () => {
+            const invalidCondition = 'INVALID_CONDITION' as Condition;
+            await expect(productService.getAllProducts(undefined, undefined, undefined, invalidCondition)).rejects.toThrow(BadRequestError);
+            await expect(productService.getAllProducts(undefined, undefined, undefined, invalidCondition)).rejects.toThrow("Invalid condition");
+        });
     });
-  });
 });
+

@@ -8,6 +8,16 @@ import { LikeRepositoryInterface } from "./interfaces/like.repository.interface"
  */
 export class LikeRepository implements LikeRepositoryInterface {
 
+    private prisma: typeof prisma;
+
+    /**
+     * @param prismaClient Optional PrismaClient instance for dependency injection (DIP).
+     * Defaults to the global prisma instance if not provided.
+     */
+    constructor(prismaClient: typeof prisma = prisma) {
+        this.prisma = prismaClient;
+    }
+
     /**
      * Adds a like for a product by a user.
      * @param userId The ID of the user.
@@ -15,7 +25,7 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @returns The created Like record.
      */
     public async addLike(userId: string, productLicensePlate: string): Promise<Like> {
-        return await prisma.like.create({
+        return await this.prisma.like.create({
             data: {
                 userId,
                 productLicensePlate,
@@ -30,7 +40,7 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @returns The deleted Like record.
      */
     public async removeLike(userId: string, productLicensePlate: string): Promise<Like> {
-        return await prisma.like.delete({
+        return await this.prisma.like.delete({
             where: {
                 userId_productLicensePlate: {
                     userId,
@@ -46,12 +56,16 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @returns A list of Like records including the associated products.
      */
     public async getLikesByUser(userId: string): Promise<Like[]> {
-        return await prisma.like.findMany({
+        return await this.prisma.like.findMany({
             where: {
                 userId,
             },
             include: {
-                product: true,
+                product: {
+                    include: {
+                        grade: true
+                    }
+                },
             },
         });
     }
@@ -63,7 +77,7 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @returns The Like record if found, otherwise null.
      */
     public async getLike(userId: string, productLicensePlate: string): Promise<Like | null> {
-        return await prisma.like.findUnique({
+        return await this.prisma.like.findUnique({
             where: {
                 userId_productLicensePlate: {
                     userId,
