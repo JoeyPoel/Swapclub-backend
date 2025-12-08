@@ -3,9 +3,10 @@ import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../config/env";
 
 export interface AuthRequest extends Request {
-  employee?: {
-    id: number;
+  user?: {
+    sub: string;
     email: string;
+    permissionLevel: number;
   };
 }
 /**
@@ -32,13 +33,15 @@ export function authMiddleware(
   //verify the token past by tge employee
   try {
     const payload = jwt.verify(token, JWT_SECRET) as unknown as {
-      sub: number;
+      sub: string;
       email: string;
+      permissionLevel: number
     };
 
-    req.employee = {
-      id: Number(payload.sub),
+    req.user = {
+      sub: payload.sub,
       email: payload.email,
+      permissionLevel: payload.permissionLevel
     };
 
     next();
