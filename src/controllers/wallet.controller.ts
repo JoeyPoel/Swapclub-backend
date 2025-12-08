@@ -15,4 +15,8 @@ export class WalletController {
             next(error);
         }
     }
+
+    public async getWalletPointsByCustomerId(customerId: string) {
+        return await walletService.getWalletPointsById(customerId);
+    }
 }

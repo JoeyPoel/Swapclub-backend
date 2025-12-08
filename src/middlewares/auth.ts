@@ -49,3 +49,35 @@ export function authMiddleware(
     return res.status(401).json({ error: "Invalid or expired token" });
   }
 }
+
+export interface CustomerAuthRequest extends Request {
+    customerId?: string;
+}
+
+export function customerAuthMiddleware(
+    req: CustomerAuthRequest,
+    res: Response,
+    next: NextFunction
+) {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        // return res.status(401).json({ error: "Missing authorization header" });
+        return;
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+        const payload = jwt.verify(token, JWT_SECRET) as { id: string };
+
+        (req as any).user = { id: payload.id}
+        next();
+    } catch (err) {
+        return res.status(401).json({ error: "Invalid or expired token" });
+    }
+}
+
+
+
+

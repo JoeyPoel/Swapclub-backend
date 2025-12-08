@@ -55,7 +55,7 @@ async function seedUser(): Promise<void> {
 
 async function seedWallet(): Promise<void> {
   const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
-  const points = 10;
+  const points = 58;
 
   const existingWallet = await prisma.wallet.findUnique({
     where: { walletNumber },
