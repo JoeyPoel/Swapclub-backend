@@ -30,15 +30,12 @@ export class WalletRoutes {
 
         this.router.get("/me", customerAuthMiddleware, async (req, res) => {
             try {
-                const customerId = req.user?.id; // JWT middleware zet req.user
-                console.log(customerId);
+                const customerId = (req as any).user?.id; // JWT middleware zet req.user
                 if (!customerId) return res.status(401).json({ error: "Unauthorized" });
 
                 const customer = await CustomerLogin.getProfile(customerId);
-                console.log(customer);
 
-                const points = await walletController.getWalletPointsByCustomerId(customer!.walletNumber); // aanroepen met id
-                console.log(points);
+                const points = await walletController.getWalletPointsByCustomerId(customer!.walletNumber);
                 return res.json({ points });
             } catch (error: any) {
                 return res.status(500).json({ error: error.message });

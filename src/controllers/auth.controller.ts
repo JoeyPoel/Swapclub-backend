@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { loginUser } from "../services/auth.service";
 import { CustomerLogin } from "../services/customer.service";
 import {InternalServerError} from "../errors/AppError";
+import {CustomerAuthRequest} from "../middlewares/auth";
 
 /**
  * @author Joris Mioulet
@@ -51,9 +52,14 @@ export const CustomerLoginHandler = {
         }
     },
 
-    getProfile: async (req: Request, res: Response) => {
+    getCustomer: async (req: CustomerAuthRequest, res: Response) => {
         try {
-            const customerId = req.params.customerId;
+            const customerId = (req as any).user?.id;
+
+            if (!customerId) {
+                // return res.status(401).json({ error: "Not authorized" });
+                return
+            }
 
             const customer = await CustomerLogin.getProfile(customerId);
 
@@ -62,8 +68,9 @@ export const CustomerLoginHandler = {
             }
 
             return res.json(customer);
+
         } catch (error: any) {
-            return res.status(error.status || 400).json({ error: error.message });
+            return res.status(400).json({ error: error.message });
         }
     },
 };
