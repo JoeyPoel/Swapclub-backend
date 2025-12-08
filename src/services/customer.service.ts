@@ -1,7 +1,12 @@
 import { response } from "express";
 import prisma from "../config/prisma";
+import {Customer} from "@prisma/client";
+import {CustomerRepository} from "../repositories/customer.repository";
+import {InternalServerError} from "../errors/AppError";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
-
+const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
   walletNumber: string;
 }
@@ -77,3 +82,44 @@ export async function deleteCustomer(customerId: string) {
         where: { customerId }
     });
 }
+
+export const CustomerLogin = {
+    login: async ({
+                      email,
+                      password,
+                  }: {
+        email: string;
+        password: string;
+    }): Promise<{ token: string; customer: Customer }> => {
+        const customer = await customerRepository.getCustomerByEmail(email);
+
+        if (!customer) {
+            throw new InternalServerError("No customer found!");
+        }
+
+        // Compare bcrypt hashed password with plaintext
+        const match = await bcrypt.compare(password, customer.passwordHash);
+
+        if (!match) {
+            throw new InternalServerError(
+                "No customer found by the given password"
+            );
+        }
+
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is not defined in environment variables");
+        }
+
+        const token = jwt.sign(
+            { id: customer.customerId },
+            process.env.JWT_SECRET,
+            { expiresIn: "7d" }
+        );
+
+        return { token, customer };
+    },
+
+    getProfile: async (customerId: string): Promise<Customer | null> => {
+        return await customerRepository.getCustomerById(customerId);
+    },
+};
