@@ -32,4 +32,8 @@ export class ProductService {
     public async getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null> {
         return await this.productRepository.getProductById(id);
     }
+
+    public async publishProduct(productData: Partial<Product>): Promise<boolean> {
+        return await this.productRepository.publishProduct(productData);
+    }
 }
