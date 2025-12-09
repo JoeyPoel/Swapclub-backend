@@ -39,18 +39,18 @@ describe('LikeRepository', () => {
     // This test suite is solely responsible for verifying the behavior of the `addLike` method.
     describe('addLike', () => {
         it('should create a new like', async () => {
-            const userId = 'user1';
+            const customerId = 'customer1';
             const productLicensePlate = 'prod1';
-            const mockLike = { userId, productLicensePlate, createdAt: new Date() };
+            const mockLike = { customerId, productLicensePlate, createdAt: new Date() };
 
             // mocking the injected dependency's method
             (mockPrisma.like.create as jest.Mock).mockResolvedValue(mockLike);
 
-            const result = await repository.addLike(userId, productLicensePlate);
+            const result = await repository.addLike(customerId, productLicensePlate);
 
             expect(mockPrisma.like.create).toHaveBeenCalledWith({
                 data: {
-                    userId,
+                    customerId,
                     productLicensePlate,
                 },
             });
@@ -63,18 +63,18 @@ describe('LikeRepository', () => {
     // Clients of this repository (like LikeService) depend on the interface, not this concrete class.
     describe('removeLike', () => {
         it('should remove a like', async () => {
-            const userId = 'user1';
+            const customerId = 'customer1';
             const productLicensePlate = 'prod1';
-            const mockLike = { userId, productLicensePlate, createdAt: new Date() };
+            const mockLike = { customerId, productLicensePlate, createdAt: new Date() };
 
             (mockPrisma.like.delete as jest.Mock).mockResolvedValue(mockLike);
 
-            const result = await repository.removeLike(userId, productLicensePlate);
+            const result = await repository.removeLike(customerId, productLicensePlate);
 
             expect(mockPrisma.like.delete).toHaveBeenCalledWith({
                 where: {
-                    userId_productLicensePlate: {
-                        userId,
+                    customerId_productLicensePlate: {
+                        customerId,
                         productLicensePlate,
                     },
                 },
@@ -85,18 +85,18 @@ describe('LikeRepository', () => {
 
     // OCP: Open/Closed Principle
     // The repository design allows for extension (e.g., adding new query methods or using decorators for caching) without modifying the existing, tested source code.
-    describe('getLikesByUser', () => {
-        it('should return likes for a user with product and grade included', async () => {
-            const userId = 'user1';
-            const mockLikes = [{ userId, productLicensePlate: 'prod1' }];
+    describe('getLikesByCustomer', () => {
+        it('should return likes for a customer with product and grade included', async () => {
+            const customerId = 'customer1';
+            const mockLikes = [{ customerId, productLicensePlate: 'prod1' }];
 
             (mockPrisma.like.findMany as jest.Mock).mockResolvedValue(mockLikes);
 
-            const result = await repository.getLikesByUser(userId);
+            const result = await repository.getLikesByCustomer(customerId);
 
             expect(mockPrisma.like.findMany).toHaveBeenCalledWith({
                 where: {
-                    userId,
+                    customerId,
                 },
                 include: {
                     product: {
@@ -115,18 +115,18 @@ describe('LikeRepository', () => {
         // Derived classes or implementations (if we had specific mock repositories for testing services)
         // must handle return types consistently
         it('should return a like if found', async () => {
-            const userId = 'user1';
+            const customerId = 'customer1';
             const productLicensePlate = 'prod1';
-            const mockLike = { userId, productLicensePlate };
+            const mockLike = { customerId, productLicensePlate };
 
             (mockPrisma.like.findUnique as jest.Mock).mockResolvedValue(mockLike);
 
-            const result = await repository.getLike(userId, productLicensePlate);
+            const result = await repository.getLike(customerId, productLicensePlate);
 
             expect(mockPrisma.like.findUnique).toHaveBeenCalledWith({
                 where: {
-                    userId_productLicensePlate: {
-                        userId,
+                    customerId_productLicensePlate: {
+                        customerId,
                         productLicensePlate,
                     },
                 },
@@ -135,17 +135,17 @@ describe('LikeRepository', () => {
         });
 
         it('should return null if like not found', async () => {
-            const userId = 'user1';
+            const customerId = 'customer1';
             const productLicensePlate = 'prod1';
 
             (mockPrisma.like.findUnique as jest.Mock).mockResolvedValue(null);
 
-            const result = await repository.getLike(userId, productLicensePlate);
+            const result = await repository.getLike(customerId, productLicensePlate);
 
             expect(mockPrisma.like.findUnique).toHaveBeenCalledWith({
                 where: {
-                    userId_productLicensePlate: {
-                        userId,
+                    customerId_productLicensePlate: {
+                        customerId,
                         productLicensePlate,
                     },
                 },

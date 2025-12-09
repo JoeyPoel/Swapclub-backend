@@ -19,31 +19,31 @@ export class LikeRepository implements LikeRepositoryInterface {
     }
 
     /**
-     * Adds a like for a product by a user.
-     * @param userId The ID of the user.
+     * Adds a like for a product by a customer.
+     * @param customerId The ID of the customer.
      * @param productLicensePlate The license plate of the product.
      * @returns The created Like record.
      */
-    public async addLike(userId: string, productLicensePlate: string): Promise<Like> {
+    public async addLike(customerId: string, productLicensePlate: string): Promise<Like> {
         return await this.prisma.like.create({
             data: {
-                userId,
+                customerId,
                 productLicensePlate,
             },
         });
     }
 
     /**
-     * Removes a like for a product by a user.
-     * @param userId The ID of the user.
+     * Removes a like for a product by a customer.
+     * @param customerId The ID of the customer.
      * @param productLicensePlate The license plate of the product.
      * @returns The deleted Like record.
      */
-    public async removeLike(userId: string, productLicensePlate: string): Promise<Like> {
+    public async removeLike(customerId: string, productLicensePlate: string): Promise<Like> {
         return await this.prisma.like.delete({
             where: {
-                userId_productLicensePlate: {
-                    userId,
+                customerId_productLicensePlate: {
+                    customerId,
                     productLicensePlate,
                 },
             },
@@ -51,14 +51,14 @@ export class LikeRepository implements LikeRepositoryInterface {
     }
 
     /**
-     * Retrieves all likes made by a specific user.
-     * @param userId The ID of the user.
+     * Retrieves all likes made by a specific customer.
+     * @param customerId The ID of the customer.
      * @returns A list of Like records including the associated products.
      */
-    public async getLikesByUser(userId: string): Promise<Like[]> {
+    public async getLikesByCustomer(customerId: string): Promise<Like[]> {
         return await this.prisma.like.findMany({
             where: {
-                userId,
+                customerId,
             },
             include: {
                 product: {
@@ -72,15 +72,15 @@ export class LikeRepository implements LikeRepositoryInterface {
 
     /**
      * Retrieves a specific like record.
-     * @param userId The ID of the user.
+     * @param customerId The ID of the customer.
      * @param productLicensePlate The license plate of the product.
      * @returns The Like record if found, otherwise null.
      */
-    public async getLike(userId: string, productLicensePlate: string): Promise<Like | null> {
+    public async getLike(customerId: string, productLicensePlate: string): Promise<Like | null> {
         return await this.prisma.like.findUnique({
             where: {
-                userId_productLicensePlate: {
-                    userId,
+                customerId_productLicensePlate: {
+                    customerId,
                     productLicensePlate,
                 },
             },

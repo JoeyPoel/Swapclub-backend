@@ -1,8 +1,8 @@
 import { Like } from "@prisma/client";
 
 export interface LikeRepositoryInterface {
-    addLike(userId: string, productLicensePlate: string): Promise<Like>;
-    removeLike(userId: string, productLicensePlate: string): Promise<Like>;
-    getLikesByUser(userId: string): Promise<Like[]>;
-    getLike(userId: string, productLicensePlate: string): Promise<Like | null>;
+    addLike(customerId: string, productLicensePlate: string): Promise<Like>;
+    removeLike(customerId: string, productLicensePlate: string): Promise<Like>;
+    getLikesByCustomer(customerId: string): Promise<Like[]>;
+    getLike(customerId: string, productLicensePlate: string): Promise<Like | null>;
 }

@@ -33,6 +33,7 @@ model Customer {
   walletNumber String @unique
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
   swaps        Swap[]
+  likes        Like[]
 }
 
 model Wallet {
@@ -192,13 +193,15 @@ enum ProductState {
 }
 
 model Like {
-  user                User     @relation(fields: [userId], references: [userId])
-  userId              String
+  customer            Customer @relation(fields: [customerId], references: [customerId])
+  customerId          String
   product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
   productLicensePlate String
   createdAt           DateTime @default(now())
+  user                User?    @relation(fields: [userUserId], references: [userId])
+  userUserId          String?
 
-  @@id([userId, productLicensePlate])
+  @@id([customerId, productLicensePlate])
 }
 
 model Event {
