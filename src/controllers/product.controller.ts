@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { ProductService } from "../services/product.service";
-import { Condition, Category, Gender, Size } from "@prisma/client";
+import { Condition, Category, Gender, Size, Brand, SubCategory, Color } from "@prisma/client";
 
 export class ProductController {
   private productService: ProductService;
@@ -15,12 +15,14 @@ export class ProductController {
       const gender: Gender = req.query.gender as Gender;
       const size: Size = req.query.size as Size;
       const condition: Condition = req.query.condition as Condition;
-      const color: string = req.query.color as string;
       const pointsMin: number | undefined = req.query.pointsMin ? Number(req.query.pointsMin) : undefined;
       const pointsMax: number | undefined = req.query.pointsMax ? Number(req.query.pointsMax) : undefined;
       const keyword: string = req.query.keyword as string;
+      const brand: Brand[] = req.query.brand as Brand[];
+      const subcategory: SubCategory[] = req.query.subcategory as SubCategory[];
+      const color: Color[] = req.query.color as Color[];
 
-      const items = await this.productService.getAllProducts(category, gender, size, condition, color, pointsMin, pointsMax, keyword);
+      const items = await this.productService.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword);
       res.status(200).json(items);
     } catch (error) {
       console.error("Error fetching products:", error);
