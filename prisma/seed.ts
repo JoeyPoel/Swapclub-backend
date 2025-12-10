@@ -1,4 +1,4 @@
-import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size } from "@prisma/client";
+import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size, Brand } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import * as fs from 'fs';
 
@@ -14,6 +14,9 @@ async function main() {
   try { await seedUser(); } catch (e: any) { log(`Error seeding user: ${e.message}`); }
   try { await seedWallet(); } catch (e: any) { log(`Error seeding wallet: ${e.message}`); }
   try { await seedCustomer(); } catch (e: any) { log(`Error seeding customer: ${e.message}`); }
+  try { await seedBrands(); } catch (e: any) { log(`Error seeding brands: ${e.message}`); }
+  try { await seedColors(); } catch (e: any) { log(`Error seeding colors: ${e.message}`); }
+  try { await seedSubCategories(); } catch (e: any) { log(`Error seeding subcategories: ${e.message}`); }
   try { await seedProduct(); } catch (e: any) { log(`Error seeding product: ${e.message}`); }
   try { await seedSwap(); } catch (e: any) { log(`Error seeding swap: ${e.message}`); }
   try { await seedGrade(); } catch (e: any) { log(`Error seeding grade: ${e.message}`); }
@@ -110,13 +113,29 @@ async function seedCustomer(): Promise<void> {
   log(JSON.stringify({ email: email, password: customerPassword, wallet: customerWallet }));
 }
 
-const brands = [
+const brandsList = [
   "The North Face", "Patagonia", "Nike", "Adidas", "Levi's", "Zara", "H&M", "Uniqlo", "Gucci", "Supreme"
 ];
 
-const colors = [
+const colorsList = [
   "Black", "White", "Red", "Blue", "Green", "Yellow", "Purple", "Pink", "Orange", "Grey"
 ];
+
+const colorCodes: Record<string, string> = {
+  "Black": "#000000",
+  "White": "#FFFFFF",
+  "Red": "#FF0000",
+  "Blue": "#0000FF",
+  "Green": "#008000",
+  "Yellow": "#FFFF00",
+  "Purple": "#800080",
+  "Pink": "#FFC0CB",
+  "Orange": "#FFA500",
+  "Grey": "#808080",
+  "Lavender": "#E6E6FA",
+  "Mint": "#98FF98",
+  "GrayBlue": "#8A9EA8"
+};
 
 const locations = [
   "123 Swap St", "456 Exchange Ave", "789 Trade Blvd", "321 Barter Ln", "654 Commerce Rd"
@@ -144,34 +163,50 @@ async function seedProduct(): Promise<void> {
         continue;
       }
 
-      const randomBrand = brands[Math.floor(Math.random() * brands.length)];
-      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      const randomBrandName = brandsList[Math.floor(Math.random() * brandsList.length)];
+      const randomColorName = colorsList[Math.floor(Math.random() * colorsList.length)];
       const randomLocation = locations[Math.floor(Math.random() * locations.length)];
       const randomPrice = Math.floor(Math.random() * 200) + 10;
       const randomSize = Object.values(Size)[Math.floor(Math.random() * Object.values(Size).length)];
       const randomCondition = Object.values(Condition)[Math.floor(Math.random() * Object.values(Condition).length)];
       const randomGender = Object.values(Gender)[Math.floor(Math.random() * Object.values(Gender).length)];
 
-      const productName = `${randomBrand} ${category} ${i}`;
+      const productName = `${randomBrandName} ${category} ${i}`;
+
+      // Find brand ID - brand should exist because seedBrands runs first
+      const brand = await prisma.brand.findFirst({ where: { name: randomBrandName } });
+
+      // Prepare color
+      const colorCode = colorCodes[randomColorName] || "#000000";
 
       try {
-        const product = await prisma.product.create({
-          data: {
-            licensePlate: productCode,
-            name: productName,
-            description: `This is a unique ${randomColor.toLowerCase()} ${category.toLowerCase()} from ${randomBrand}.`,
-            gradedBy: "1",
-            price: randomPrice,
-            pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
-            brand: randomBrand,
-            gender: randomGender,
-            size: randomSize as Size,
-            category: category as Category,
-            color: randomColor,
-            address: randomLocation,
-            walletNumber: walletNumber,
-            status: Status.IN_STOCK,
+        const productData: any = {
+          licensePlate: productCode,
+          name: productName,
+          description: `This is a unique ${randomColorName.toLowerCase()} ${category.toLowerCase()} from ${randomBrandName}.`,
+          gradedBy: "1",
+          price: randomPrice,
+          pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
+          gender: randomGender,
+          size: randomSize as Size,
+          category: category as Category,
+          address: randomLocation,
+          walletNumber: walletNumber,
+          status: Status.IN_STOCK,
+          colors: {
+            create: {
+              name: randomColorName,
+              colorCode: colorCode
+            }
           }
+        };
+
+        if (brand) {
+          productData.brandId = brand.id;
+        }
+
+        const product = await prisma.product.create({
+          data: productData
         });
 
         await prisma.grade.create({
@@ -334,4 +369,129 @@ async function seedEvents(): Promise<void> {
   });
 
   log("Events created.");
+}
+
+async function seedSubCategories(): Promise<void> {
+  const clothing = [
+    "Dresses", "Knitwear & Cardigans", "Sweatshirts & Hoodies", "Trousers", "Jeans",
+    "Jackets & Blazers", "Coats", "T-shirts & Tops", "Shirts & Blouses", "Skirts",
+    "Sportswear", "Jumpsuits", "Swimwear", "Shorts", "Underwear", "Nightwear & Loungewear",
+    "Socks & Tights"
+  ];
+  const shoes = [
+    "Trainers", "Boots", "Sandals", "Loafers", "Slippers"
+  ];
+
+  // Seed clothing
+  for (const name of clothing) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.CLOTHING } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.CLOTHING } });
+    }
+  }
+
+  // Seed shoes
+  for (const name of shoes) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.SHOES } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.SHOES } });
+    }
+  }
+  log("SubCategories seeded.");
+}
+
+async function seedColors(): Promise<void> {
+  // Using the new colorCodes map to keep things consistent
+  const colorsData = [
+    { name: "Lavender", code: "#E6E6FA" },
+    { name: "Blue", code: "#0000FF" },
+    { name: "Pink", code: "#FFC0CB" },
+    { name: "Mint", code: "#98FF98" },
+    { name: "Green", code: "#008000" },
+    { name: "Red", code: "#FF0000" },
+    { name: "Yellow", code: "#FFFF00" },
+    { name: "Gray", code: "#808080" },
+    { name: "GrayBlue", code: "#8A9EA8" },
+  ];
+
+  for (const c of colorsData) {
+    const exists = await prisma.color.findFirst({ where: { name: c.name } });
+    if (!exists) {
+      await prisma.color.create({ data: { name: c.name, colorCode: c.code } });
+    }
+  }
+  log("Colors seeded.");
+}
+
+async function seedBrands(): Promise<void> {
+  // Parsing brand descriptions from stepLibrary.ts to create brands
+  const brandData = [
+    { name: "Chanel", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
+    { name: "Hermès", categories: [Category.CLOTHING, Category.ACCESSORIES] },
+    { name: "Dior", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
+    { name: "Louis Vuitton", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
+    { name: "Gucci", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
+    { name: "Burberry", categories: [Category.CLOTHING] },
+    { name: "Salvatore Ferragamo", categories: [Category.SHOES] },
+    { name: "Oscar de la Renta", categories: [Category.CLOTHING] },
+    { name: "Chloé", categories: [Category.CLOTHING] },
+    { name: "Etro", categories: [Category.CLOTHING] },
+    { name: "Acne Studios", categories: [Category.CLOTHING] },
+    { name: "Sandro", categories: [Category.CLOTHING] },
+    { name: "Hugo Boss", categories: [Category.CLOTHING] },
+    { name: "Floris van Bommel", categories: [Category.SHOES] },
+    { name: "Filling Pieces", categories: [Category.SHOES] },
+    { name: "COS", categories: [Category.CLOTHING] },
+    { name: "Tiger of Sweden", categories: [Category.CLOTHING] },
+    { name: "Samsøe Samsøe", categories: [Category.CLOTHING] },
+    { name: "Suitsupply", categories: [Category.CLOTHING] },
+    { name: "Veja", categories: [Category.SHOES] },
+    { name: "Zara", categories: [Category.CLOTHING, Category.SHOES] },
+    { name: "H&M", categories: [Category.CLOTHING, Category.SHOES] },
+    { name: "Mango", categories: [Category.CLOTHING] },
+    { name: "Uniqlo", categories: [Category.CLOTHING] },
+    { name: "Reserved", categories: [Category.CLOTHING] },
+    { name: "Primark", categories: [Category.CLOTHING] },
+    { name: "Scapino", categories: [Category.SHOES] },
+    { name: "Decathlon", categories: [Category.CLOTHING, Category.SHOES] },
+    { name: "Zeeman", categories: [Category.CLOTHING] },
+    { name: "Shein", categories: [Category.CLOTHING] },
+    { name: "Arc'teryx", categories: [Category.CLOTHING] },
+    { name: "Canada Goose", categories: [Category.CLOTHING] },
+    { name: "Moncler Grenoble", categories: [Category.CLOTHING] },
+    { name: "Schiaparelli", categories: [Category.CLOTHING] },
+    { name: "The North Face", categories: [Category.CLOTHING] },
+    { name: "Fjällräven", categories: [Category.CLOTHING] },
+    { name: "Salomon", categories: [Category.SHOES] },
+    { name: "Lululemon", categories: [Category.CLOTHING] },
+    { name: "Patagonia", categories: [Category.CLOTHING] },
+    { name: "New Balance", categories: [Category.SHOES] },
+    { name: "Theory", categories: [Category.CLOTHING] },
+    { name: "Gymshark", categories: [Category.CLOTHING] },
+    { name: "On Running", categories: [Category.SHOES] },
+    { name: "Girlfriend Collective", categories: [Category.CLOTHING] },
+    { name: "COS Active", categories: [Category.CLOTHING] },
+    { name: "Nike", categories: [Category.CLOTHING, Category.SHOES] },
+    { name: "Adidas", categories: [Category.CLOTHING, Category.SHOES] },
+    { name: "Primark Active", categories: [Category.CLOTHING] },
+    { name: "Decathlon Basic", categories: [Category.CLOTHING] },
+    { name: "Lidl Sport", categories: [Category.CLOTHING] },
+    { name: "KiK", categories: [Category.CLOTHING] },
+    { name: "George Active", categories: [Category.CLOTHING] },
+    { name: "Levi's", categories: [Category.CLOTHING] },
+    { name: "Supreme", categories: [Category.CLOTHING, Category.ACCESSORIES] },
+  ];
+
+  for (const b of brandData) {
+    const exists = await prisma.brand.findFirst({ where: { name: b.name } });
+    if (!exists) {
+      await prisma.brand.create({
+        data: {
+          name: b.name,
+          Category: b.categories
+        }
+      });
+    }
+  }
+  log("Brands seeded.");
 }

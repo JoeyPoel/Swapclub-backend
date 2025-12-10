@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
-import { ISubCategoryRepository } from "../repositories/interfaces/subcategory.repository.interface";
 import { Category } from "@prisma/client";
+import { SubCategoryRepository } from "../repositories/subcategory.repository";
 
 export class SubCategoryController {
-    constructor(private subCategoryRepository: ISubCategoryRepository) { }
+    constructor(private subCategoryRepository: SubCategoryRepository) { }
 
     /**
      * Retrieves all subcategories, optionally filtered by category.
@@ -18,14 +18,6 @@ export class SubCategoryController {
             if (categoryQuery && Object.values(Category).includes(categoryQuery as Category)) {
                 category = categoryQuery as Category;
             } else if (categoryQuery) {
-                // If a category was provided but it's invalid, we might want to return an error or just return all (or empty).
-                // Based on requirements "if undefined return all", implying only valid categories filter.
-                // However, usually invalid filter means empty result or bad request.
-                // Let's treat invalid category string as "no match" strictly if we wanted, but Prisma enum query will fail if we pass invalid string.
-                // So we must validate. If invalid, strictly speaking it's not a valid Category.
-                // Let's decided to return 400 for invalid valid category if present but not matching enum?
-                // Or just ignore it? The prompt says "input is category or undefined".
-                // Let's enforce validation.
                 res.status(400).send({ message: "Invalid category provided" });
                 return;
             }
