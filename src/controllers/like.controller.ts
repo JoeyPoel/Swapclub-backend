@@ -14,7 +14,7 @@ export class LikeController {
     }
 
     /**
-     * Toggles the like status of a product for a user.
+     * Toggles the like status of a product for a customer.
      * @param req Express request object
      * @param res Express response object
      * @param next Express next function
@@ -22,13 +22,13 @@ export class LikeController {
     public toggleLike = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
             const { id } = req.params; // productLicensePlate
-            const userId = req.body.userId;
+            const customerId = (req as any).user?.id;
 
-            if (!userId) {
-                throw new BadRequestError("User ID is required");
+            if (!customerId) {
+                throw new BadRequestError("User not authorized");
             }
 
-            const result = await this.likeService.toggleLike(userId, id);
+            const result = await this.likeService.toggleLike(customerId, id);
             res.status(200).json(result);
         } catch (error) {
             next(error);
@@ -36,15 +36,15 @@ export class LikeController {
     };
 
     /**
-     * Retrieves all likes for a specific user.
+     * Retrieves all likes for a specific customer.
      * @param req Express request object
      * @param res Express response object
      * @param next Express next function
      */
-    public getLikesByUser = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    public getLikesByCustomer = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
-            const { userId } = req.params;
-            const likes = await this.likeService.getLikesByUser(userId);
+            const { customerId } = req.params;
+            const likes = await this.likeService.getLikesByCustomer(customerId);
             res.status(200).json(likes);
         } catch (error) {
             next(error);
