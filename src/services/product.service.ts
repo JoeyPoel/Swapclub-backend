@@ -12,7 +12,7 @@ export class ProductService {
         return await this.productRepository.create(data);
     }
 
-    public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]> {
+    public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition, color?: string, pointsMin?: number, pointsMax?: number, keyword?: string): Promise<Product[]> {
         if (category && !Object.values(Category).includes(category)) {
             throw new BadRequestError("Invalid category");
         }
@@ -26,7 +26,7 @@ export class ProductService {
             throw new BadRequestError("Invalid condition");
         }
 
-        return await this.productRepository.getAllProducts(category, gender, size, condition);
+        return await this.productRepository.getAllProducts(category, gender, size, condition, color, pointsMin, pointsMax, keyword);
     }
 
     public async getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null> {

@@ -1,26 +1,29 @@
-import {ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size } from "@prisma/client";
+import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import prisma from "../src/config/prisma";
+import * as fs from 'fs';
 
-/**
- * function used for creating initial test data
- * @author Joris Mioulet
- */
+const prisma = new PrismaClient();
+
+function log(msg: string) {
+  fs.appendFileSync('seed_log.txt', msg + '\n');
+  console.log(msg);
+}
+
 async function main() {
-  console.log("Starting seed script...");
-  try { await seedUser(); } catch (e) { console.error("Error seeding user:", e); }
-  try { await seedWallet(); } catch (e) { console.error("Error seeding wallet:", e); }
-  try { await seedCustomer(); } catch (e) { console.error("Error seeding customer:", e); }
-  try { await seedProduct(); } catch (e) { console.error("Error seeding product:", e); }
-  try { await seedSwap(); } catch (e) { console.error("Error seeding swap:", e); }
-  try { await seedGrade(); } catch (e) { console.error("Error seeding grade:", e); }
-  try { await seedPointActivities(); } catch (e) { console.error("Error seeding point activities:", e); }
-  try { await seedEvents(); } catch (e) { console.error("Error seeding events:", e); }
+  log("Starting seed script...");
+  try { await seedUser(); } catch (e: any) { log(`Error seeding user: ${e.message}`); }
+  try { await seedWallet(); } catch (e: any) { log(`Error seeding wallet: ${e.message}`); }
+  try { await seedCustomer(); } catch (e: any) { log(`Error seeding customer: ${e.message}`); }
+  try { await seedProduct(); } catch (e: any) { log(`Error seeding product: ${e.message}`); }
+  try { await seedSwap(); } catch (e: any) { log(`Error seeding swap: ${e.message}`); }
+  try { await seedGrade(); } catch (e: any) { log(`Error seeding grade: ${e.message}`); }
+  try { await seedPointActivities(); } catch (e: any) { log(`Error seeding point activities: ${e.message}`); }
+  try { await seedEvents(); } catch (e: any) { log(`Error seeding events: ${e.message}`); }
 }
 
 main()
   .catch((e) => {
-    console.error(e);
+    log(JSON.stringify(e));
     process.exit(1);
   })
   .finally(async () => {
@@ -34,14 +37,14 @@ async function seedUser(): Promise<void> {
   const existing = await prisma.user.findUnique({ where: { email } });
 
   if (existing) {
-    console.log("Admin already exists, skipping seed");
+    log("Admin already exists, skipping seed");
     return;
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
   const admin = await prisma.user.create({
     data: {
-      userId: "1", // als je afhankelijk bent van '1' in gradedBy/buyerId
+      userId: "1",
       email,
       userName: "Swapclub Admin",
       passwordHash,
@@ -49,8 +52,8 @@ async function seedUser(): Promise<void> {
     },
   });
 
-  console.log("Admin user created:");
-  console.log({ email: admin.email });
+  log("Admin user created:");
+  log(JSON.stringify({ email: admin.email }));
 }
 
 async function seedWallet(): Promise<void> {
@@ -62,7 +65,7 @@ async function seedWallet(): Promise<void> {
   });
 
   if (existingWallet) {
-    console.log("Wallet already exists, skipping seed");
+    log("Wallet already exists, skipping seed");
     return;
   }
 
@@ -73,8 +76,8 @@ async function seedWallet(): Promise<void> {
     },
   });
 
-  console.log("Wallet created");
-  console.log({ WalletNumber: wallet.walletNumber, Points: wallet.points });
+  log("Wallet created");
+  log(JSON.stringify({ WalletNumber: wallet.walletNumber, Points: wallet.points }));
 }
 
 async function seedCustomer(): Promise<void> {
@@ -87,131 +90,154 @@ async function seedCustomer(): Promise<void> {
   });
 
   if (existingCustomer) {
-    console.log("Customer already exists, skipping seed");
-  }
-  else {
-    const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
-    const user = await prisma.customer.create({
-      data: {
-        customerId: "1",
-        email: email,
-        customerName: "John Doe",
-        userName: "JohnDoe",
-        passwordHash: customerPasswordHash,
-        walletNumber: customerWallet,
-
-      }
-    });
-
-    console.log('Customer created');
-    console.log({ email: email, password: customerPassword, wallet: customerWallet });
+    log("Customer already exists, skipping seed");
+    return;
   }
 
   const customerPasswordHash = await bcrypt.hash(customerPassword, 10);
-
-
-  console.log("Customer created");
-  console.log({ email, password: customerPassword, wallet: customerWallet });
-}
-
-async function seedProduct(): Promise<void> {
-  const productCode = "pr01";
-  const productName = "Test Product";
-  const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e"; // zelfde als in seedWallet
-
-  const existingProduct = await prisma.product.findUnique({
-    where: { licensePlate: productCode },
+  const user = await prisma.customer.create({
+    data: {
+      customerId: "1",
+      email: email,
+      customerName: "John Doe",
+      userName: "JohnDoe",
+      passwordHash: customerPasswordHash,
+      walletNumber: customerWallet,
+    }
   });
 
-  if (existingProduct) {
-    console.log("Product already exists, skipping seed");
-    return;
-  }
-  else {
-    const product = await prisma.product.create({
-      data: {
-        licensePlate: productCode,
-        name: productName,
-        description: "This is a test product",
-        gradedBy: "1",
-        price: 100,
-        pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
-        brand: "The North Face",
-        gender: Gender.UNISEX,
-        size: Size.M,
-        category: Category.CLOTHING,
-        color: "Black",
-        address: "123 Swap St",
-        walletNumber: walletNumber,
-        status: Status.IN_STOCK,
-      }
-    });
+  log('Customer created');
+  log(JSON.stringify({ email: email, password: customerPassword, wallet: customerWallet }));
+}
 
-    console.log("Product created");
-    console.log({ licensePlate: product.licensePlate, name: product.name });
+const brands = [
+  "The North Face", "Patagonia", "Nike", "Adidas", "Levi's", "Zara", "H&M", "Uniqlo", "Gucci", "Supreme"
+];
+
+const colors = [
+  "Black", "White", "Red", "Blue", "Green", "Yellow", "Purple", "Pink", "Orange", "Grey"
+];
+
+const locations = [
+  "123 Swap St", "456 Exchange Ave", "789 Trade Blvd", "321 Barter Ln", "654 Commerce Rd"
+];
+
+async function seedProduct(): Promise<void> {
+  const walletNumber = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+
+  const categories = Object.values(Category);
+
+  for (const category of categories) {
+    if (typeof category !== 'string') continue;
+
+    log(`Seeding category: ${category}`);
+
+    for (let i = 1; i <= 5; i++) {
+      const productCode = `${category.toLowerCase().replace(/_/g, '-')}-${i}`;
+
+      const existingProduct = await prisma.product.findUnique({
+        where: { licensePlate: productCode },
+      });
+
+      if (existingProduct) {
+        log(`Product ${productCode} already exists, skipping`);
+        continue;
+      }
+
+      const randomBrand = brands[Math.floor(Math.random() * brands.length)];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+      const randomPrice = Math.floor(Math.random() * 200) + 10;
+      const randomSize = Object.values(Size)[Math.floor(Math.random() * Object.values(Size).length)];
+      const randomCondition = Object.values(Condition)[Math.floor(Math.random() * Object.values(Condition).length)];
+      const randomGender = Object.values(Gender)[Math.floor(Math.random() * Object.values(Gender).length)];
+
+      const productName = `${randomBrand} ${category} ${i}`;
+
+      try {
+        const product = await prisma.product.create({
+          data: {
+            licensePlate: productCode,
+            name: productName,
+            description: `This is a unique ${randomColor.toLowerCase()} ${category.toLowerCase()} from ${randomBrand}.`,
+            gradedBy: "1",
+            price: randomPrice,
+            pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
+            brand: randomBrand,
+            gender: randomGender,
+            size: randomSize as Size,
+            category: category as Category,
+            color: randomColor,
+            address: randomLocation,
+            walletNumber: walletNumber,
+            status: Status.IN_STOCK,
+          }
+        });
+
+        await prisma.grade.create({
+          data: {
+            productLicensePlate: productCode,
+            gradedByUserId: "1",
+            gradeDate: new Date(),
+            condition: randomCondition as Condition,
+            defectLevel: DefectLevel.NONE,
+            fabricTier: FabricTier.TIER_1,
+            brandTier: BrandTier.TIER_1,
+            productState: ProductState.GRADED,
+            basePoints: Math.floor(Math.random() * 100),
+            totalMultiplier: 1.0,
+            finalScore: Math.floor(Math.random() * 100),
+            formula: "basePoints * totalMultiplier",
+            answers: {},
+            selections: [],
+          },
+        });
+
+        log(`Created product: ${product.licensePlate}`);
+
+      } catch (error: any) {
+        log(`Failed to seed product ${productCode}: ${error.message}`);
+        log(JSON.stringify(error, null, 2));
+      }
+    }
   }
 }
 
 async function seedGrade(): Promise<void> {
-  const productCode = "pr01";
-
-  const existingGrade = await prisma.grade.findFirst({
-    where: { productLicensePlate: productCode },
-  });
-
-  if (existingGrade) {
-    console.log("Grade already exists, skipping seed");
-    return;
-  }
-
-  const grade = await prisma.grade.create({
-    data: {
-      productLicensePlate: productCode,
-      gradedByUserId: "1",
-      gradeDate: new Date(),
-      condition: Condition.USED,
-      defectLevel: DefectLevel.NONE,
-      fabricTier: FabricTier.TIER_1,
-      brandTier: BrandTier.TIER_1,
-      productState: ProductState.GRADED,
-      basePoints: 50,
-      totalMultiplier: 1.0,
-      finalScore: 50,
-      formula: "basePoints(50) * totalMultiplier(1.0)",
-      answers: {},
-      selections: [],
-    },
-  });
-
-  console.log("Grade created");
-  console.log({ gradeId: grade.gradeId, productLicensePlate: grade.productLicensePlate });
+  log("Grades are now seeded within seedProduct.");
 }
 
 async function seedSwap(): Promise<void> {
-  const productCode = "pr01";
+  const productCode = "clothing-1";
 
   const existingSwap = await prisma.swap.findFirst({
     where: { productLicensePlate: productCode },
   });
 
   if (existingSwap) {
-    console.log("Swap already exists, skipping seed");
+    log("Swap already exists, skipping seed");
+    return;
+  }
+
+  const product = await prisma.product.findUnique({ where: { licensePlate: productCode } });
+  if (!product) {
+    log(`Product ${productCode} not found for swap, skipping seedSwap`);
     return;
   }
 
   const swap = await prisma.swap.create({
     data: {
       productLicensePlate: productCode,
-      buyerId: "1", // koppelt aan customerId "1"
+      buyerId: "1",
       swapTime: new Date(),
     },
   });
 
-  console.log("Swap created");
-  console.log({
+  log("Swap created");
+  log(JSON.stringify({
     swapId: swap.swapId,
     productLicensePlate: swap.productLicensePlate,
-  });
+  }));
 }
 
 async function seedPointActivities(): Promise<void> {
@@ -260,14 +286,14 @@ async function seedPointActivities(): Promise<void> {
     });
   }
 
-  console.log("PointActivities created.");
+  log("PointActivities created.");
 }
 
 async function seedEvents(): Promise<void> {
   const existingEvents = await prisma.event.findMany();
 
   if (existingEvents.length > 0) {
-    console.log("Events already exist, skipping seed");
+    log("Events already exist, skipping seed");
     return;
   }
 
@@ -307,5 +333,5 @@ async function seedEvents(): Promise<void> {
     ],
   });
 
-  console.log("Events created.");
+  log("Events created.");
 }
