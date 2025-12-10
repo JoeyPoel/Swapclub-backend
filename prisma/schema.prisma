@@ -210,3 +210,9 @@ model Event {
   location    String
   imageUrl    String
 }
+
+model SubCategory {
+    id          String   @id @default(uuid())
+    name        String
+    category    Category
+}

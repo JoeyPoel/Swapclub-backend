@@ -19,6 +19,8 @@ import { LikeController } from "./controllers/like.controller";
 import { EventRepository } from "./repositories/event.repository";
 import { EventService } from "./services/event.service";
 import { EventController } from "./controllers/event.controller";
+import { SubCategoryRepository } from "./repositories/subcategory.repository";
+import { SubCategoryController } from "./controllers/subcategory.controller";
 import morgan from "morgan";
 import { VERBOSE_LOGGING } from "./config/env";
 
@@ -30,7 +32,7 @@ const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
-const gradeRepository =  new GradeRepository()
+const gradeRepository = new GradeRepository()
 const gradeService = new GradingService(gradeRepository);
 const gradeController = new GradeController(gradeService)
 
@@ -46,7 +48,10 @@ const eventRepository = new EventRepository();
 const eventService = new EventService(eventRepository);
 const eventController = new EventController(eventService);
 
-const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController };
+const subCategoryRepository = new SubCategoryRepository();
+const subCategoryController = new SubCategoryController(subCategoryRepository);
+
+const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController, subCategoryController };
 
 app.use(cors());
 app.use(express.json());
