@@ -1,4 +1,4 @@
-import { Like } from "@prisma/client";
+import { LikedProduct } from "@prisma/client";
 import prisma from "../config/prisma";
 import { LikeRepositoryInterface } from "./interfaces/like.repository.interface";
 
@@ -24,8 +24,8 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @param productLicensePlate The license plate of the product.
      * @returns The created Like record.
      */
-    public async addLike(customerId: string, productLicensePlate: string): Promise<Like> {
-        return await this.prisma.like.create({
+    public async addLike(customerId: string, productLicensePlate: string): Promise<LikedProduct> {
+        return await this.prisma.likedProduct.create({
             data: {
                 customerId,
                 productLicensePlate,
@@ -39,8 +39,8 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @param productLicensePlate The license plate of the product.
      * @returns The deleted Like record.
      */
-    public async removeLike(customerId: string, productLicensePlate: string): Promise<Like> {
-        return await this.prisma.like.delete({
+    public async removeLike(customerId: string, productLicensePlate: string): Promise<LikedProduct> {
+        return await this.prisma.likedProduct.delete({
             where: {
                 customerId_productLicensePlate: {
                     customerId,
@@ -55,8 +55,8 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @param customerId The ID of the customer.
      * @returns A list of Like records including the associated products.
      */
-    public async getLikesByCustomer(customerId: string): Promise<Like[]> {
-        return await this.prisma.like.findMany({
+    public async getLikesByCustomer(customerId: string): Promise<LikedProduct[]> {
+        return await this.prisma.likedProduct.findMany({
             where: {
                 customerId,
             },
@@ -76,8 +76,8 @@ export class LikeRepository implements LikeRepositoryInterface {
      * @param productLicensePlate The license plate of the product.
      * @returns The Like record if found, otherwise null.
      */
-    public async getLike(customerId: string, productLicensePlate: string): Promise<Like | null> {
-        return await this.prisma.like.findUnique({
+    public async getLike(customerId: string, productLicensePlate: string): Promise<LikedProduct | null> {
+        return await this.prisma.likedProduct.findUnique({
             where: {
                 customerId_productLicensePlate: {
                     customerId,

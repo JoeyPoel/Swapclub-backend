@@ -1,6 +1,6 @@
 import { LikeService } from "../like.service";
 import { LikeRepositoryInterface } from "../../repositories/interfaces/like.repository.interface";
-import { Like } from "@prisma/client";
+import { LikedProduct } from "@prisma/client";
 
 describe("LikeService", () => {
     let likeService: LikeService;
@@ -27,7 +27,7 @@ describe("LikeService", () => {
         it("should add a like if it does not exist", async () => {
             const customerId = "customer1";
             const productLicensePlate = "prod1";
-            const newLike: Like = { customerId, productLicensePlate, createdAt: new Date() } as any; // Cast as any because actual Like type might not be fully updated in test context or missing props
+            const newLike: LikedProduct = { customerId, productLicensePlate, createdAt: new Date() } as any; // Cast as any because actual Like type might not be fully updated in test context or missing props
 
             // LSP: Liskov Substitution Principle
             // The mock behaves interchangeably with the real repository (e.g. returning null), honoring the contract.
@@ -45,7 +45,7 @@ describe("LikeService", () => {
         it("should remove a like if it exists", async () => {
             const customerId = "customer1";
             const productLicensePlate = "prod1";
-            const existingLike: Like = { customerId, productLicensePlate, createdAt: new Date() } as any;
+            const existingLike: LikedProduct = { customerId, productLicensePlate, createdAt: new Date() } as any;
 
             mockLikeRepository.getLike.mockResolvedValue(existingLike);
             mockLikeRepository.removeLike.mockResolvedValue(existingLike);
@@ -64,7 +64,7 @@ describe("LikeService", () => {
     describe("getLikesByCustomer", () => {
         it("should return a list of likes for a customer", async () => {
             const customerId = "customer1";
-            const likes: Like[] = [
+            const likes: LikedProduct[] = [
                 { customerId, productLicensePlate: "prod1", createdAt: new Date() } as any,
                 { customerId, productLicensePlate: "prod2", createdAt: new Date() } as any,
             ];

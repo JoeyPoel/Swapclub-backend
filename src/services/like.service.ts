@@ -1,4 +1,4 @@
-import { Like } from "@prisma/client";
+import { LikedProduct } from "@prisma/client";
 import { LikeRepositoryInterface } from "../repositories/interfaces/like.repository.interface";
 
 /**
@@ -19,7 +19,7 @@ export class LikeService {
      * @param productLicensePlate The license plate of the product.
      * @returns An object indicating the new like status and the Like record if created.
      */
-    public async toggleLike(customerId: string, productLicensePlate: string): Promise<{ liked: boolean; like?: Like }> {
+    public async toggleLike(customerId: string, productLicensePlate: string): Promise<{ liked: boolean; like?: LikedProduct }> {
         const existingLike = await this.likeRepository.getLike(customerId, productLicensePlate);
 
         if (existingLike) {
@@ -36,7 +36,7 @@ export class LikeService {
      * @param customerId The ID of the customer.
      * @returns A list of Like records.
      */
-    public async getLikesByCustomer(customerId: string): Promise<Like[]> {
+    public async getLikesByCustomer(customerId: string): Promise<LikedProduct[]> {
         return await this.likeRepository.getLikesByCustomer(customerId);
     }
 }

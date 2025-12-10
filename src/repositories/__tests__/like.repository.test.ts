@@ -5,7 +5,7 @@ import prisma from '../../config/prisma';
 jest.mock('../../config/prisma', () => ({
     __esModule: true,
     default: {
-        like: {
+        likedProduct: {
             create: jest.fn(),
             delete: jest.fn(),
             findMany: jest.fn(),
@@ -21,7 +21,7 @@ describe('LikeRepository', () => {
 
     // We create a mock object that satisfies the partial shape of the prisma client we need
     const mockPrisma = {
-        like: {
+        likedProduct: {
             create: jest.fn(),
             delete: jest.fn(),
             findMany: jest.fn(),
@@ -44,11 +44,11 @@ describe('LikeRepository', () => {
             const mockLike = { customerId, productLicensePlate, createdAt: new Date() };
 
             // mocking the injected dependency's method
-            (mockPrisma.like.create as jest.Mock).mockResolvedValue(mockLike);
+            (mockPrisma.likedProduct.create as jest.Mock).mockResolvedValue(mockLike);
 
             const result = await repository.addLike(customerId, productLicensePlate);
 
-            expect(mockPrisma.like.create).toHaveBeenCalledWith({
+            expect(mockPrisma.likedProduct.create).toHaveBeenCalledWith({
                 data: {
                     customerId,
                     productLicensePlate,
@@ -67,11 +67,11 @@ describe('LikeRepository', () => {
             const productLicensePlate = 'prod1';
             const mockLike = { customerId, productLicensePlate, createdAt: new Date() };
 
-            (mockPrisma.like.delete as jest.Mock).mockResolvedValue(mockLike);
+            (mockPrisma.likedProduct.delete as jest.Mock).mockResolvedValue(mockLike);
 
             const result = await repository.removeLike(customerId, productLicensePlate);
 
-            expect(mockPrisma.like.delete).toHaveBeenCalledWith({
+            expect(mockPrisma.likedProduct.delete).toHaveBeenCalledWith({
                 where: {
                     customerId_productLicensePlate: {
                         customerId,
@@ -90,11 +90,11 @@ describe('LikeRepository', () => {
             const customerId = 'customer1';
             const mockLikes = [{ customerId, productLicensePlate: 'prod1' }];
 
-            (mockPrisma.like.findMany as jest.Mock).mockResolvedValue(mockLikes);
+            (mockPrisma.likedProduct.findMany as jest.Mock).mockResolvedValue(mockLikes);
 
             const result = await repository.getLikesByCustomer(customerId);
 
-            expect(mockPrisma.like.findMany).toHaveBeenCalledWith({
+            expect(mockPrisma.likedProduct.findMany).toHaveBeenCalledWith({
                 where: {
                     customerId,
                 },
@@ -119,11 +119,11 @@ describe('LikeRepository', () => {
             const productLicensePlate = 'prod1';
             const mockLike = { customerId, productLicensePlate };
 
-            (mockPrisma.like.findUnique as jest.Mock).mockResolvedValue(mockLike);
+            (mockPrisma.likedProduct.findUnique as jest.Mock).mockResolvedValue(mockLike);
 
             const result = await repository.getLike(customerId, productLicensePlate);
 
-            expect(mockPrisma.like.findUnique).toHaveBeenCalledWith({
+            expect(mockPrisma.likedProduct.findUnique).toHaveBeenCalledWith({
                 where: {
                     customerId_productLicensePlate: {
                         customerId,
@@ -138,11 +138,11 @@ describe('LikeRepository', () => {
             const customerId = 'customer1';
             const productLicensePlate = 'prod1';
 
-            (mockPrisma.like.findUnique as jest.Mock).mockResolvedValue(null);
+            (mockPrisma.likedProduct.findUnique as jest.Mock).mockResolvedValue(null);
 
             const result = await repository.getLike(customerId, productLicensePlate);
 
-            expect(mockPrisma.like.findUnique).toHaveBeenCalledWith({
+            expect(mockPrisma.likedProduct.findUnique).toHaveBeenCalledWith({
                 where: {
                     customerId_productLicensePlate: {
                         customerId,
