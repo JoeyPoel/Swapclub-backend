@@ -62,19 +62,19 @@ model PointActivity {
 
 model Product {
   licensePlate String  @id @default(uuid())
-  name         String
+  name         String?
   description  String?
   brand        String?
   gender       String
-  size         String
+  size         String?
 
   category String
   color    String?
   pictures String[]
-  price    Int
+  price    Int?
   status   Status
 
-  address String
+  address String?
 
   walletNumber String
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber])
