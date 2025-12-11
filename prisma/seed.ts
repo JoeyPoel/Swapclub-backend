@@ -83,6 +83,11 @@ async function seedWallet(): Promise<void> {
 async function seedCustomer(): Promise<void> {
     const customerName = ["John Doe", "Bob Smith", "Alice Jones", "Simon Baker", "Karen Pots"];
     const customerEmail = ["JohnDoe@email.com", "BobSmith@email.com", "AliceJones@email.com", "SimonBaker@email.com", "KarenPots@email.com"]
+    const customerId = [
+      "2n3ij4n3-dcm7-32mc-m4k6-23n4k5m6c7v8", "3m4n5b6v-c7d8-e9f0-g1h2-34j5k6l7m8n9", 
+      "4o5p6q7r-s8t9-u0v1-w2x3-45y6z7a8b9c0", "5d6e7f8g-h9i0-j1k2-l3m4-56n7o8p9q0r1", 
+      "6s7t8u9v-w0x1-y2z3-a4b5-67c8d9e0f1g2"
+    ];
     const phoneNumber = [1234567890, 1231231231, 1122334455, 1357924680, 1213141516];
     const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
 
@@ -96,7 +101,7 @@ async function seedCustomer(): Promise<void> {
         const customerPasswordHash = await bcrypt.hash(customerPassword[i], 10);
         await prisma.customer.create({
             data: {
-                customerId: (i+1).toString(),
+                customerId: customerId[i],
                 email: customerEmail[i],
                 phoneNumber: phoneNumber[i],
                 customerName: customerName[i],
