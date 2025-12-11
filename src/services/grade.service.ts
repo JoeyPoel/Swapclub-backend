@@ -8,15 +8,10 @@ import { GradeRepository } from "../repositories/grade.repository";
 import { Status, Condition, DefectLevel, FabricTier, BrandTier, ProductState, Prisma } from "@prisma/client";
 //type that specifies how the product is defined
 type ProductInput = {
-  name: string;
-  description: string;
   brand: string;
   gender: string;
-  size: string;
   category: string;
-  color: string;
   price: number;
-  address: string;
 };
 
 //type that specifies how the grade is defined
@@ -64,17 +59,12 @@ export class GradingService{
     //Create the product
     const createdProduct = await prisma.product.create({
       data: {
-        name: product.name,
-        description: product.description,
         brand: product.brand,
         gender: product.gender,
-        size: product.size,
         category: product.category,
-        color: product.color,
         pictures: [],
         price: product.price,
         status: Status.IN_STOCK,
-        address: product.address,
         walletNumber: wallet.walletNumber,
         gradedBy: gradedByUserId,
       },
