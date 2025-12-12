@@ -163,7 +163,16 @@ async function seedProduct(): Promise<void> {
       });
 
       if (existingProduct) {
-        log(`Product ${productCode} already exists, skipping`);
+        if (!existingProduct.subCategoryId && subCategories.length > 0) {
+          const randomSub = subCategories[Math.floor(Math.random() * subCategories.length)];
+          await prisma.product.update({
+            where: { licensePlate: productCode },
+            data: { subCategoryId: randomSub.id }
+          });
+          log(`Updated existing product ${productCode} with subcategory ${randomSub.name}`);
+        } else {
+          log(`Product ${productCode} already exists, skipping`);
+        }
         continue;
       }
 
@@ -393,6 +402,22 @@ async function seedSubCategories(): Promise<void> {
     "Trainers", "Boots", "Sandals", "Loafers", "Slippers"
   ];
 
+  const accessories = [
+    "Bags", "Belts", "Hats", "Scarves", "Gloves", "Jewelry", "Watches", "Sunglasses"
+  ];
+  const booksAndGames = [
+    "Fiction", "Non-fiction", "Textbooks", "Board Games", "Video Games", "Puzzles"
+  ];
+  const cosmetics = [
+    "Makeup", "Skincare", "Haircare", "Fragrance", "Tools & Brushes"
+  ];
+  const houseItems = [
+    "Decor", "Kitchen", "Bedding", "Bath", "Lighting", "Storage"
+  ];
+  const kids = [
+    "Toys", "Baby Clothes", "School Supplies", "Strollers", "Car Seats"
+  ];
+
   // Seed clothing
   for (const name of clothing) {
     const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.CLOTHING } });
@@ -406,6 +431,46 @@ async function seedSubCategories(): Promise<void> {
     const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.SHOES } });
     if (!exists) {
       await prisma.subCategory.create({ data: { name, category: Category.SHOES } });
+    }
+  }
+
+  // Seed accessories
+  for (const name of accessories) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.ACCESSORIES } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.ACCESSORIES } });
+    }
+  }
+
+  // Seed books and games
+  for (const name of booksAndGames) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.BOOKS_AND_GAMES } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.BOOKS_AND_GAMES } });
+    }
+  }
+
+  // Seed cosmetics
+  for (const name of cosmetics) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.COSMETICS } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.COSMETICS } });
+    }
+  }
+
+  // Seed house items
+  for (const name of houseItems) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.HOUSE_ITEMS } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.HOUSE_ITEMS } });
+    }
+  }
+
+  // Seed kids
+  for (const name of kids) {
+    const exists = await prisma.subCategory.findFirst({ where: { name, category: Category.KIDS } });
+    if (!exists) {
+      await prisma.subCategory.create({ data: { name, category: Category.KIDS } });
     }
   }
   log("SubCategories seeded.");
