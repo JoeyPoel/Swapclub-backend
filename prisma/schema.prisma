@@ -21,18 +21,18 @@ model User {
   permissionLevel Int
   products        Product[]
   grades          Grade[]
-  likes           Like[]
 }
 
 model Customer {
-  customerId   String @id @default(uuid())
+  customerId   String         @id @default(uuid())
   customerName String
   userName     String
   passwordHash String
-  email        String @unique
-  walletNumber String @unique
-  wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
+  email        String         @unique
+  walletNumber String         @unique
+  wallet       Wallet         @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
   swaps        Swap[]
+  likes        LikedProduct[]
 }
 
 model Wallet {
@@ -62,10 +62,10 @@ model PointActivity {
 
 model Product {
   licensePlate String  @id @default(uuid())
-  name         String
+  name         String?
   description  String?
   gender       String
-  size         String
+  size         String?
 
   category      String
   subCategoryId String?
@@ -77,7 +77,7 @@ model Product {
   price         Int
   status        Status
 
-  address String
+  address String?
 
   walletNumber String
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber])
@@ -85,9 +85,9 @@ model Product {
   gradedBy String?
   grader   User?   @relation(fields: [gradedBy], references: [userId])
 
-  swaps Swap[]
-  grade Grade?
-  likes Like[]
+  swaps         Swap[]
+  grade         Grade?
+  likedProducts LikedProduct[]
 }
 
 model Grade {
@@ -194,14 +194,14 @@ enum ProductState {
   LISTEDFORSALE
 }
 
-model Like {
-  user                User     @relation(fields: [userId], references: [userId])
-  userId              String
+model LikedProduct {
+  customer            Customer @relation(fields: [customerId], references: [customerId])
+  customerId          String
   product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
   productLicensePlate String
   createdAt           DateTime @default(now())
 
-  @@id([userId, productLicensePlate])
+  @@id([customerId, productLicensePlate])
 }
 
 model Event {
