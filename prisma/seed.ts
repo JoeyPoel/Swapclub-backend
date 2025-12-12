@@ -151,6 +151,10 @@ async function seedProduct(): Promise<void> {
 
     log(`Seeding category: ${category}`);
 
+    const subCategories = await prisma.subCategory.findMany({
+      where: { category: category as Category },
+    });
+
     for (let i = 1; i <= 5; i++) {
       const productCode = `${category.toLowerCase().replace(/_/g, '-')}-${i}`;
 
@@ -176,6 +180,12 @@ async function seedProduct(): Promise<void> {
       // Find brand ID - brand should exist because seedBrands runs first
       const brand = await prisma.brand.findFirst({ where: { name: randomBrandName } });
 
+      let subCategoryId: string | undefined;
+      if (subCategories.length > 0) {
+        const randomSub = subCategories[Math.floor(Math.random() * subCategories.length)];
+        subCategoryId = randomSub.id;
+      }
+
       // Prepare color
       const colorCode = colorCodes[randomColorName] || "#000000";
 
@@ -190,6 +200,7 @@ async function seedProduct(): Promise<void> {
           gender: randomGender,
           size: randomSize as Size,
           category: category as Category,
+          subCategoryId,
           address: randomLocation,
           walletNumber: walletNumber,
           status: Status.IN_STOCK,
