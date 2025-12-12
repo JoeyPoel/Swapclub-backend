@@ -45,7 +45,7 @@ describe('ProductRepository', () => {
                     condition: undefined,
                     size: undefined,
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
             expect(result).toEqual(mockProducts);
         });
@@ -62,7 +62,7 @@ describe('ProductRepository', () => {
                     condition: undefined,
                     size: undefined,
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -79,7 +79,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: { in: [Gender.MALE, Gender.UNISEX] },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -96,7 +96,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -113,7 +113,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: Gender.UNISEX,
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -133,7 +133,7 @@ describe('ProductRepository', () => {
                     size: size,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -152,7 +152,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     brand: { name: { in: brand } },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -169,7 +169,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     subCategory: { name: { in: subcategory } },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -186,7 +186,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     colors: { some: { name: { in: color } } },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -204,7 +204,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     price: { gte: pointsMin, lte: pointsMax },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -224,7 +224,7 @@ describe('ProductRepository', () => {
                         { brand: { name: { contains: keyword, mode: 'insensitive' } } }
                     ]
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 

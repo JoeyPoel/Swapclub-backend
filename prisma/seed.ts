@@ -114,7 +114,7 @@ async function seedCustomer(): Promise<void> {
 }
 
 const brandsList = [
-  "The North Face", "Patagonia", "Nike", "Adidas", "Levi's", "Zara", "H&M", "Uniqlo", "Gucci", "Supreme"
+  "Chanel", "Gucci", "Prada", "Louis Vuitton", "The North Face", "Patagonia", "Nike", "Adidas", "Zara", "H&M", "Uniqlo", "Primark", "Shein"
 ];
 
 const colorsList = [
@@ -500,72 +500,140 @@ async function seedColors(): Promise<void> {
 }
 
 async function seedBrands(): Promise<void> {
-  // Parsing brand descriptions from stepLibrary.ts to create brands
-  const brandData = [
-    { name: "Chanel", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
-    { name: "Hermès", categories: [Category.CLOTHING, Category.ACCESSORIES] },
-    { name: "Dior", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
-    { name: "Louis Vuitton", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
-    { name: "Gucci", categories: [Category.CLOTHING, Category.SHOES, Category.ACCESSORIES] },
-    { name: "Burberry", categories: [Category.CLOTHING] },
-    { name: "Salvatore Ferragamo", categories: [Category.SHOES] },
-    { name: "Oscar de la Renta", categories: [Category.CLOTHING] },
-    { name: "Chloé", categories: [Category.CLOTHING] },
-    { name: "Etro", categories: [Category.CLOTHING] },
-    { name: "Acne Studios", categories: [Category.CLOTHING] },
-    { name: "Sandro", categories: [Category.CLOTHING] },
-    { name: "Hugo Boss", categories: [Category.CLOTHING] },
-    { name: "Floris van Bommel", categories: [Category.SHOES] },
-    { name: "Filling Pieces", categories: [Category.SHOES] },
-    { name: "COS", categories: [Category.CLOTHING] },
-    { name: "Tiger of Sweden", categories: [Category.CLOTHING] },
-    { name: "Samsøe Samsøe", categories: [Category.CLOTHING] },
-    { name: "Suitsupply", categories: [Category.CLOTHING] },
-    { name: "Veja", categories: [Category.SHOES] },
-    { name: "Zara", categories: [Category.CLOTHING, Category.SHOES] },
-    { name: "H&M", categories: [Category.CLOTHING, Category.SHOES] },
-    { name: "Mango", categories: [Category.CLOTHING] },
-    { name: "Uniqlo", categories: [Category.CLOTHING] },
-    { name: "Reserved", categories: [Category.CLOTHING] },
-    { name: "Primark", categories: [Category.CLOTHING] },
-    { name: "Scapino", categories: [Category.SHOES] },
-    { name: "Decathlon", categories: [Category.CLOTHING, Category.SHOES] },
-    { name: "Zeeman", categories: [Category.CLOTHING] },
-    { name: "Shein", categories: [Category.CLOTHING] },
-    { name: "Arc'teryx", categories: [Category.CLOTHING] },
-    { name: "Canada Goose", categories: [Category.CLOTHING] },
-    { name: "Moncler Grenoble", categories: [Category.CLOTHING] },
-    { name: "Schiaparelli", categories: [Category.CLOTHING] },
-    { name: "The North Face", categories: [Category.CLOTHING] },
-    { name: "Fjällräven", categories: [Category.CLOTHING] },
-    { name: "Salomon", categories: [Category.SHOES] },
-    { name: "Lululemon", categories: [Category.CLOTHING] },
-    { name: "Patagonia", categories: [Category.CLOTHING] },
-    { name: "New Balance", categories: [Category.SHOES] },
-    { name: "Theory", categories: [Category.CLOTHING] },
-    { name: "Gymshark", categories: [Category.CLOTHING] },
-    { name: "On Running", categories: [Category.SHOES] },
-    { name: "Girlfriend Collective", categories: [Category.CLOTHING] },
-    { name: "COS Active", categories: [Category.CLOTHING] },
-    { name: "Nike", categories: [Category.CLOTHING, Category.SHOES] },
-    { name: "Adidas", categories: [Category.CLOTHING, Category.SHOES] },
-    { name: "Primark Active", categories: [Category.CLOTHING] },
-    { name: "Decathlon Basic", categories: [Category.CLOTHING] },
-    { name: "Lidl Sport", categories: [Category.CLOTHING] },
-    { name: "KiK", categories: [Category.CLOTHING] },
-    { name: "George Active", categories: [Category.CLOTHING] },
-    { name: "Levi's", categories: [Category.CLOTHING] },
-    { name: "Supreme", categories: [Category.CLOTHING, Category.ACCESSORIES] },
+  const tier0Brands = [
+    "Chanel", "Dior", "Hermès", "Louis Vuitton", "Gucci", "Prada", "Valentino", "Saint Laurent",
+    "Balenciaga", "Loewe", "Bottega Veneta", "Fendi", "Celine", "Givenchy",
+    "Alexander McQueen", "Tom Ford", "Viktor & Rolf", "Oscar de la Renta",
+    "Dolce & Gabbana", "Christian Louboutin", "Jacquemus",
+    "Schiaparelli", "Elie Saab", "Zuhair Murad", "Maison Rabih Kayrouz",
+    "Jean Paul Gaultier", "Azzedine Alaïa", "Armani Privé",
+    "Giambattista Valli", "Ralph & Russo", "Maison Franck Sorbier",
+    "Atelier Versace", "Giorgio Armani Privé", "Valentino Garavani",
+    "Georges Hobeika", "Alexandre Vauthier", "Brioni", "Tony Ward",
+    "Cartier", "Boucheron", "Van Cleef & Arpels", "Tiffany & Co.",
+    "Valextra", "Moynat",
+    "Arc'teryx", "Mammut", "Norrøna", "Peak Performance", "KJUS",
+    "Houdini Sportswear", "Moncler Grenoble", "Canada Goose",
+    "Black Diamond Equipment", "Salomon Advanced",
+    "Haglöfs High Performance", "Rapha", "On Running High Performance",
+    "Rossignol Premium", "Burton [AK]", "Ortovox",
+    "Helly Hansen Pro", "Y-3 Sport", "The North Face Summit Series"
   ];
 
-  for (const b of brandData) {
+  const tier1Brands = [
+    "Burberry", "Balmain", "Giorgio Armani", "Brunello Cucinelli",
+    "Salvatore Ferragamo", "Max Mara", "Miu Miu", "Jil Sander",
+    "Maison Margiela", "Dries Van Noten", "Stella McCartney",
+    "RVDK Ronald van der Kemp", "Peet Dullaert",
+    "Carolina Herrera", "Moschino", "Lanvin", "Emilio Pucci",
+    "Alberta Ferretti", "Chloé", "Etro", "Marni", "Missoni",
+    "The North Face", "Salomon", "Columbia Titanium", "Icebreaker",
+    "Fjällräven", "Helly Hansen", "Jack Wolfskin", "Millet",
+    "Osprey", "Dynafit", "Scarpa", "La Sportiva",
+    "Merrell", "Lowa", "Berghaus", "Odlo",
+    "Montane", "Deuter", "Vaude", "Lowe Alpine"
+  ];
+
+  const tier2Brands = [
+    "Acne Studios", "Sandro", "Maje", "A.P.C.", "Ganni",
+    "The Kooples", "Isabel Marant", "AllSaints", "Hugo Boss",
+    "Paul Smith", "Ted Baker", "Karl Lagerfeld", "Diesel",
+    "Zadig & Voltaire", "Vivienne Westwood",
+    "Reformation", "Rag & Bone", "Theory", "Vince",
+    "Akris Punto", "Baume", "Sandro Homme", "Mackage",
+    "Reiss Men", "Whistles",
+    "Scotch & Soda", "G-Star RAW", "Denham", "Mr Marvis",
+    "OGER", "Fabienne Chapot", "Stieglitz", "Summum",
+    "Love Stories", "Van Gils", "Floris van Bommel",
+    "Patta", "Daily Paper", "Filling Pieces", "Olaf Hussein",
+    "The New Originals", "Smib", "BALR.", "Applied Art Forms",
+    "Nike ACG", "Adidas TERREX", "Puma SE Premium", "ASICS",
+    "New Balance", "Saucony", "HOKA ONE ONE", "Reebok",
+    "Under Armour", "Gymshark", "Lululemon", "Sweaty Betty",
+    "Castore", "Superdry Sport", "2XU", "Altra",
+    "Mizuno", "Brooks Running", "Karhu", "Odlo Performance", "Patagonia"
+  ];
+
+  const tier3Brands = [
+    "COS", "& Other Stories", "Arket", "Massimo Dutti",
+    "Reiss", "Sézane", "Club Monaco", "Ba&sh",
+    "Filippa K", "Closed",
+    "Tiger of Sweden", "Samsøe Samsøe", "Minimum",
+    "Selected Femme", "Selected Homme", "Part Two",
+    "Marimekko", "Deha", "Lili Sidonio", "COS Mens",
+    "America Today", "Cast Iron", "Chasin'", "Garcia",
+    "PME Legend", "Vanguard", "Claudia Sträter", "By-Bar",
+    "NIKKIE", "King Louie", "State of Art", "Profuomo",
+    "Vanilia", "Suitsupply",
+    "Vintage Stores NL", "Episode", "Marbles Vintage",
+    "Zipper", "Bij Ons Vintage",
+    "Handmade Artisans NL",
+    "MUD Jeans", "Kings of Indigo", "Kuyichi", "Unrecorded",
+    "O My Bag", "Peterson Stoop", "Goat Organic Apparel",
+    "Zazi Vintage", "Alchemist", "Armedangels", "Veja",
+    "People Tree", "Arket Sustainable Line",
+    "Picture Organic Clothing", "Tentree Active",
+    "Girlfriend Collective", "Organic Basics Active",
+    "ARKET Sports", "COS Active", "Decathlon Eco Design",
+    "Röhnisch", "Björn Borg", "Kari Traa",
+    "Odlo Sustainable Lines", "Fabletics", "TALA",
+    "Rab", "Houdini", "Vaude Green Shape", "ARKET Mens",
+    "Peak Performance Lower", "On Running", "Columbia Eco"
+  ];
+
+  const tier4Brands = [
+    "Zara", "Pull&Bear", "Bershka", "Stradivarius", "Oysho",
+    "H&M", "Monki", "Weekday", "New Look", "Mango",
+    "C&A", "WE Fashion", "Shoeby", "Uniqlo", "Gap", "Forever 21",
+    "Reserved", "Cropp", "Mohito", "Sinsay", "New Yorker",
+    "Peacocks", "Terranova", "Takko Fashion", "Camaïeu",
+    "Dorothy Perkins",
+    "Adidas", "Nike", "Puma",
+    "Decathlon Quechua", "Decathlon Domyos", "Decathlon Wedze", "Decathlon Kalenji",
+    "Columbia Sportswear", "Regatta Great Outdoors",
+    "Craghoppers", "Mountain Warehouse", "Trespass",
+    "Slazenger", "Everlast", "Umbro", "Kappa",
+    "Lotto", "Diadora", "Champion", "Joma"
+  ];
+
+  const tier5Brands = [
+    "Primark", "Zeeman", "Wibra", "Scapino", "Bristol",
+    "HEMA", "Lidl Fashion", "Aldi Fashion", "Pepco",
+    "George at ASDA", "F&F Tesco", "Tu at Sainsbury's",
+    "Shein", "Temu", "Wish", "AliExpress",
+    "Primadonna Collection", "Decathlon", "Inextenso",
+    "Lupilu", "Livergy", "Esmara", "Crane", "Tchibo", "KiK", "Pep&Co",
+    "Active Touch", "Esmara Sport", "Livergy Active",
+    "Quechua Cheap Lines", "Dunlop Sport Apparel", "Karrimor",
+    "Everlast Budget", "Lonsdale", "USA Pro", "Primark Active",
+    "F&F Active", "George Active", "Tu Active",
+    "Aldi Performance Cycling", "KiK Sports Apparel", "Pepco Sports",
+    "Intersport Private Label", "Sprandi", "Decathlon Basic Lines",
+    "Sports Direct Budget"
+  ];
+
+  const allBrands = [
+    ...tier0Brands.map(name => ({ name, tier: BrandTier.TIER_0 })),
+    ...tier1Brands.map(name => ({ name, tier: BrandTier.TIER_1 })),
+    ...tier2Brands.map(name => ({ name, tier: BrandTier.TIER_2 })),
+    ...tier3Brands.map(name => ({ name, tier: BrandTier.TIER_3 })),
+    ...tier4Brands.map(name => ({ name, tier: BrandTier.TIER_4 })),
+    ...tier5Brands.map(name => ({ name, tier: BrandTier.TIER_5 })),
+  ];
+
+  for (const b of allBrands) {
     const exists = await prisma.brand.findFirst({ where: { name: b.name } });
     if (!exists) {
       await prisma.brand.create({
         data: {
           name: b.name,
-          Category: b.categories
+          brandTier: b.tier,
         }
+      });
+    } else {
+      await prisma.brand.update({
+        where: { id: exists.id },
+        data: { brandTier: b.tier }
       });
     }
   }

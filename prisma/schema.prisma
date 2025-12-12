@@ -231,6 +231,6 @@ model Color {
 model Brand {
   id       String     @id @default(uuid())
   name     String
-  Category Category[]
   products Product[]
+  brandTier BrandTier
 }

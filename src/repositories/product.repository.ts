@@ -18,10 +18,8 @@ export class ProductRepository implements ProductRepositoryInterface {
         color?: Color[],
         pointsMin?: number,
         pointsMax?: number,
-        keyword?: string): Promise<Product[]> {
+        keyword?: string): Promise<(Product & { brand: Brand | null })[]> {
         try {
-            console.log("Filtering products with:", { category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword });
-
             const where: any = {
                 category: category || undefined,
                 condition: condition || undefined,
@@ -68,7 +66,7 @@ export class ProductRepository implements ProductRepositoryInterface {
 
             return await prisma.product.findMany({
                 where,
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         } catch (error) {
             console.error("Error fetching products:", error);
@@ -82,11 +80,11 @@ export class ProductRepository implements ProductRepositoryInterface {
      * @throws InternalServerError if the retrieval fails.
      * @returns a Promise with the product or null.
      */
-    public async getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null> {
+    public async getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null> {
         try {
             return await prisma.product.findUnique({
                 where: { licensePlate: id },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         } catch (error) {
             throw new InternalServerError("Failed to retrieve product.");
