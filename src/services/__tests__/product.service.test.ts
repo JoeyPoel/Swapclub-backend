@@ -36,13 +36,34 @@ describe('ProductService', () => {
 
             await productService.getAllProducts(category, gender, size, condition);
 
-            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(category, gender, size, condition);
+            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(category, gender, size, condition, undefined, undefined, undefined, undefined, undefined, undefined);
+        });
+
+        // O - Open/Closed Principle: Extending service tests for new filters without modifying existing core logic tests.
+        it('should call repository with brand, subcategory, and color arrays', async () => {
+            const brand = [{ name: 'B1' }] as any;
+            const subcategory = [{ name: 'S1' }] as any;
+            const color = [{ name: 'C1' }] as any;
+
+            await productService.getAllProducts(undefined, undefined, undefined, undefined, brand, subcategory, color);
+
+            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(undefined, undefined, undefined, undefined, brand, subcategory, color, undefined, undefined, undefined);
+        });
+
+        it('should call repository with points range and keyword', async () => {
+            const pointsMin = 10;
+            const pointsMax = 50;
+            const keyword = 'test';
+
+            await productService.getAllProducts(undefined, undefined, undefined, undefined, undefined, undefined, undefined, pointsMin, pointsMax, keyword);
+
+            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(undefined, undefined, undefined, undefined, undefined, undefined, undefined, pointsMin, pointsMax, keyword);
         });
 
         it('should allow undefined values', async () => {
             await productService.getAllProducts();
 
-            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(undefined, undefined, undefined, undefined);
+            expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined);
         });
 
         it('should throw BadRequestError for invalid category', async () => {

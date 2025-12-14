@@ -1,4 +1,4 @@
-import { Product, Condition, Category, Gender, Size, Grade } from "@prisma/client";
+import { Product, Condition, Category, Gender, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
 import { ProductRepositoryInterface } from "../repositories/interfaces/product.repository.interface";
 import { BadRequestError } from "../errors/AppError";
 
@@ -12,7 +12,17 @@ export class ProductService {
         return await this.productRepository.create(data);
     }
 
-    public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]> {
+    public async getAllProducts(category?: Category,
+        gender?: Gender,
+        size?: Size,
+        condition?: Condition,
+        brand?: Brand[],
+        subcategory?: SubCategory[],
+        color?: Color[],
+        pointsMin?: number,
+        pointsMax?: number,
+        keyword?: string): Promise<(Product & { brand: Brand | null })[]> {
+
         if (category && !Object.values(Category).includes(category)) {
             throw new BadRequestError("Invalid category");
         }
@@ -26,10 +36,11 @@ export class ProductService {
             throw new BadRequestError("Invalid condition");
         }
 
-        return await this.productRepository.getAllProducts(category, gender, size, condition);
+
+        return await this.productRepository.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword);
     }
 
-    public async getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null> {
+    public async getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null> {
         return await this.productRepository.getProductById(id);
     }
 
