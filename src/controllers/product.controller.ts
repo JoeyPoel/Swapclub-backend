@@ -65,6 +65,13 @@ export class ProductController {
       next(error);
     }
   };
+
+
+  /**
+   * @author Juup Straathof
+   * @param req 
+   * @param res 
+   */
     public publishProduct = async (req: Request, res: Response): Promise<void> => {
         try {
             const productData = req.body;
