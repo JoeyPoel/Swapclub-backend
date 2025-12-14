@@ -1,4 +1,4 @@
-import { Product, ProductState } from "@prisma/client";
+import { Product, Status } from "@prisma/client";
 import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
@@ -109,13 +109,14 @@ export class ProductRepository implements ProductRepositoryInterface {
         try {
             await prisma.product.update({
                 data: {
-                    state: ProductState.LISTEDFORSALE
+                    status: Status.LISTEDFORSALE,
                 } ,
-                where: { licensePlate: productData.licensePlate || "" }
+                where: { licensePlate: productData.licensePlate}
             })
             return true;
         }
         catch (error) {
+            console.error("Error publishing product:", error);
             throw new InternalServerError("Failed to publish product.");
             return false;
         }
