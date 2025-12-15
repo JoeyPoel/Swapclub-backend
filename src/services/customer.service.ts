@@ -3,7 +3,7 @@ import {Customer} from "@prisma/client";
 import {CustomerRepository} from "../repositories/customer.repository";
 import {InternalServerError} from "../errors/AppError";
 import bcrypt from "bcryptjs";
-import { createJWT } from "../middlewares/auth";
+import { createJWT } from "../middlewares/jwt";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {

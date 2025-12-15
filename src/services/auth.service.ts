@@ -1,6 +1,6 @@
 import prisma from "../config/prisma";
 import bcrypt from "bcryptjs";
-import { createJWT, PermissionLevel } from "../middlewares/auth";
+import { createJWT, PermissionLevel } from "../middlewares/jwt";
 
 export interface LoginInput {
   email: string;

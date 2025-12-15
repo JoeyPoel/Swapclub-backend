@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {PointActivityController} from "../controllers/pointActivity.controller";
 import {WalletController} from "../controllers/wallet.controller";
-import {authMiddleware, customerAuthMiddleware} from "../middlewares/auth"
+import {authMiddleware} from "../middlewares/auth"
 import {CustomerLogin} from "../services/customer.service";
 
 /**
@@ -29,7 +29,10 @@ export class WalletRoutes {
             walletController.getWalletPointsById.bind(walletController)
         );
 
-        this.router.get("/me", customerAuthMiddleware, async (req, res) => {
+        this.router.get(
+            "/me",
+            authMiddleware,
+            async (req, res) => {
             try {
                 const customerId = (req as any).user?.id; // JWT middleware zet req.user
                 if (!customerId) return res.status(401).json({ error: "Unauthorized" });
