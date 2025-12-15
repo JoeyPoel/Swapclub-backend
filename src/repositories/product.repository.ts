@@ -1,8 +1,7 @@
-import { Product, Status } from "@prisma/client";
 import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
-import { Category, Condition, Gender, Product, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
+import { Category, Condition, Gender, Product, Size, Grade, Brand, SubCategory, Color, Status } from "@prisma/client";
 
 export class ProductRepository implements ProductRepositoryInterface {
     /**
@@ -109,7 +108,7 @@ export class ProductRepository implements ProductRepositoryInterface {
         try {
             await prisma.product.update({
                 data: {
-                    status: Status.LISTEDFORSALE,
+                    status: Status.IN_STOCK,
                 } ,
                 where: { licensePlate: productData.licensePlate}
             })

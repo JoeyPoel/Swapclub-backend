@@ -32,7 +32,7 @@ describe("GetCustomerByWallet", () => {
   it("returns customer when found by wallet", async () => {
     mockedPrisma.customer.findUnique.mockResolvedValue(baseCustomer);
 
-    const result = await GetCustomerByWallet({ wallet: baseCustomer.walletNumber });
+    const result = await GetCustomerByWallet({ walletNumber: baseCustomer.walletNumber });
 
     expect(mockedPrisma.customer.findUnique).toHaveBeenCalledWith({
       where: { walletNumber: baseCustomer.walletNumber },
@@ -44,7 +44,7 @@ describe("GetCustomerByWallet", () => {
   it("throws 404 error when customer not found", async () => {
     mockedPrisma.customer.findUnique.mockResolvedValue(null);
 
-    await expect(GetCustomerByWallet({ wallet: "nonexistent" })).rejects.toMatchObject({
+    await expect(GetCustomerByWallet({ walletNumber: "nonexistent" })).rejects.toMatchObject({
       message: "No customer found by the given wallet",
       status: 404,
     });
