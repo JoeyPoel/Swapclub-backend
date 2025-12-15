@@ -72,6 +72,7 @@ export const CustomerLoginHandler = {
         }
     },
 };
+
 export async function me(req: Request, res: Response) {
     if (!req.user) {
       return res.status(401).json({ message: "Unauthorized" });
@@ -79,6 +80,7 @@ export async function me(req: Request, res: Response) {
 
     return res.json({
       id: req.user.sub,
+      type: req.user.type,
       email: req.user.email,
       permissionLevel: req.user.permissionLevel,
     });
