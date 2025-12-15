@@ -64,15 +64,18 @@ model Product {
   licensePlate String  @id @default(uuid())
   name         String?
   description  String?
-  brand        String?
   gender       String
   size         String?
 
-  category String
-  color    String?
-  pictures String[]
-  price    Int?
-  status   Status
+  category      String
+  subCategoryId String?
+  subCategory   SubCategory? @relation(fields: [subCategoryId], references: [id])
+  colors        Color[]
+  brandId       String?
+  brand         Brand?       @relation(fields: [brandId], references: [id])
+  pictures      String[]
+  price         Int
+  status        Status
 
   address String?
 
@@ -209,4 +212,25 @@ model Event {
   endTime     DateTime
   location    String
   imageUrl    String
+}
+
+model SubCategory {
+  id       String    @id @default(uuid())
+  name     String
+  category Category
+  products Product[]
+}
+
+model Color {
+  id        String    @id @default(uuid())
+  name      String
+  colorCode String
+  products  Product[]
+}
+
+model Brand {
+  id       String     @id @default(uuid())
+  name     String
+  products Product[]
+  brandTier BrandTier
 }

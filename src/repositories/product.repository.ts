@@ -1,7 +1,7 @@
 import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
-import { Category, Condition, Gender, Product, Size, Grade } from "@prisma/client";
+import { Category, Condition, Gender, Product, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
 
 export class ProductRepository implements ProductRepositoryInterface {
     /**
@@ -9,7 +9,16 @@ export class ProductRepository implements ProductRepositoryInterface {
      * @throws InternalServerError if the retrieval fails.
      * @returns a Promise with an array of products.
      */
-    public async getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]> {
+    public async getAllProducts(category?: Category,
+        gender?: Gender,
+        size?: Size,
+        condition?: Condition,
+        brand?: Brand[],
+        subcategory?: SubCategory[],
+        color?: Color[],
+        pointsMin?: number,
+        pointsMax?: number,
+        keyword?: string): Promise<(Product & { brand: Brand | null })[]> {
         try {
             const where: any = {
                 category: category || undefined,
@@ -17,15 +26,47 @@ export class ProductRepository implements ProductRepositoryInterface {
                 size: size || undefined,
             };
 
+            if (color) {
+                const colors = (Array.isArray(color) ? color : [color]).filter((c: any) => c && c !== "");
+                if (colors.length > 0) {
+                    where.colors = { some: { name: { in: colors as any } } };
+                }
+            }
+            if (brand) {
+                const brands = (Array.isArray(brand) ? brand : [brand]).filter((b: any) => b && b !== "");
+                if (brands.length > 0) {
+                    where.brand = { name: { in: brands as any } };
+                }
+            }
+            if (subcategory) {
+                const subcategories = (Array.isArray(subcategory) ? subcategory : [subcategory]).filter((s: any) => s && s !== "");
+                if (subcategories.length > 0) {
+                    where.subCategory = { name: { in: subcategories as any } };
+                }
+            }
+
+            if (pointsMin !== undefined || pointsMax !== undefined) {
+                where.price = {};
+                if (pointsMin !== undefined) where.price.gte = pointsMin;
+                if (pointsMax !== undefined) where.price.lte = pointsMax;
+            }
+
             if (gender === Gender.FEMALE || gender === Gender.MALE) {
                 where.gender = { in: [gender, Gender.UNISEX] };
             } else if (gender) {
                 where.gender = gender;
             }
 
+            if (keyword) {
+                where.OR = [
+                    { name: { contains: keyword, mode: 'insensitive' } },
+                    { brand: { name: { contains: keyword, mode: 'insensitive' } } }
+                ];
+            }
+
             return await prisma.product.findMany({
                 where,
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         } catch (error) {
             console.error("Error fetching products:", error);
@@ -39,11 +80,11 @@ export class ProductRepository implements ProductRepositoryInterface {
      * @throws InternalServerError if the retrieval fails.
      * @returns a Promise with the product or null.
      */
-    public async getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null> {
+    public async getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null> {
         try {
             return await prisma.product.findUnique({
                 where: { licensePlate: id },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         } catch (error) {
             throw new InternalServerError("Failed to retrieve product.");

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { loginAdminHandler } from "../controllers/auth.controller";
+import { loginAdminHandler, me } from "../controllers/auth.controller";
 import { CustomerLoginHandler } from "../controllers/auth.controller";
 import {authMiddleware, } from "../middlewares/auth";
 
@@ -8,5 +8,6 @@ const router = Router();
 router.post("/loginAdmin", loginAdminHandler);
 router.post("/loginCustomer", CustomerLoginHandler.login);
 router.get("/customer", authMiddleware , CustomerLoginHandler.getCustomer);
+router.get("/me", authMiddleware, me)
 
 export default router;

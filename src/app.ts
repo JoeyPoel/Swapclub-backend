@@ -7,7 +7,6 @@ import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
 import { ProductService } from "./services/product.service";
 import { ProductController } from "./controllers/product.controller";
-import prisma from "./config/prisma";
 import { GradeController } from "./controllers/grade.controller";
 import { GradingService } from "./services/grade.service";
 import { GradeRepository } from "./repositories/grade.repository";
@@ -19,6 +18,12 @@ import { LikeController } from "./controllers/like.controller";
 import { EventRepository } from "./repositories/event.repository";
 import { EventService } from "./services/event.service";
 import { EventController } from "./controllers/event.controller";
+import { SubCategoryRepository } from "./repositories/subcategory.repository";
+import { SubCategoryController } from "./controllers/subcategory.controller";
+import { ColorRepository } from "./repositories/color.repository";
+import { ColorController } from "./controllers/color.controller";
+import { BrandRepository } from "./repositories/brand.repository";
+import { BrandController } from "./controllers/brand.controller";
 import morgan from "morgan";
 import { VERBOSE_LOGGING } from "./config/env";
 
@@ -30,7 +35,7 @@ const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
 
-const gradeRepository =  new GradeRepository()
+const gradeRepository = new GradeRepository()
 const gradeService = new GradingService(gradeRepository);
 const gradeController = new GradeController(gradeService)
 
@@ -46,7 +51,16 @@ const eventRepository = new EventRepository();
 const eventService = new EventService(eventRepository);
 const eventController = new EventController(eventService);
 
-const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController };
+const subCategoryRepository = new SubCategoryRepository();
+const subCategoryController = new SubCategoryController(subCategoryRepository);
+
+const colorRepository = new ColorRepository();
+const colorController = new ColorController(colorRepository);
+
+const brandRepository = new BrandRepository();
+const brandController = new BrandController(brandRepository);
+
+const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController };
 
 app.use(cors());
 app.use(express.json());

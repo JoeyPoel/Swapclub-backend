@@ -1,43 +1,49 @@
 import { NextFunction, Request, Response } from "express";
 import { ProductService } from "../services/product.service";
-import { Condition, Category, Gender, Size } from "@prisma/client";
+import { Condition, Category, Gender, Size, Brand, SubCategory, Color } from "@prisma/client";
 
 export class ProductController {
-    private productService: ProductService;
+  private productService: ProductService;
 
-    constructor(productService: ProductService) {
-        this.productService = productService;
+  constructor(productService: ProductService) {
+    this.productService = productService;
+  }
+
+  public getAll = async (req: Request, res: Response): Promise<void> => {
+    try {
+      const category: Category = req.query.category as Category;
+      const gender: Gender = req.query.gender as Gender;
+      const size: Size = req.query.size as Size;
+      const condition: Condition = req.query.condition as Condition;
+      const pointsMin: number | undefined = req.query.pointsMin ? Number(req.query.pointsMin) : undefined;
+      const pointsMax: number | undefined = req.query.pointsMax ? Number(req.query.pointsMax) : undefined;
+      const keyword: string = req.query.keyword as string;
+      const brand: Brand[] = req.query.brand as Brand[];
+      const subcategory: SubCategory[] = req.query.subcategory as SubCategory[];
+      const color: Color[] = req.query.color as Color[];
+
+      const items = await this.productService.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword);
+      res.status(200).json(items);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      res.status(500).json({ message: "Internal server error" });
     }
+  }
 
-    public getAll = async (req: Request, res: Response): Promise<void> => {
-        try {
-            const category: Category = req.query.category as Category;
-            const gender: Gender = req.query.gender as Gender;
-            const size: Size = req.query.size as Size;
-            const condition: Condition = req.query.condition as Condition;
-
-            const items = await this.productService.getAllProducts(category, gender, size, condition);
-            res.status(200).json(items);
-        } catch (error) {
-            console.error("Error fetching products:", error);
-            res.status(500).json({ message: "Internal server error" });
-        }
+  public getById = async (req: Request, res: Response): Promise<void> => {
+    try {
+      const { id } = req.params;
+      const item = await this.productService.getProductById(id);
+      if (!item) {
+        res.status(404).json({ message: "Product not found" });
+        return;
+      }
+      res.status(200).json(item);
+    } catch (error) {
+      console.error("Error fetching product:", error);
+      res.status(500).json({ message: "Internal server error" });
     }
-
-    public getById = async (req: Request, res: Response): Promise<void> => {
-        try {
-            const { id } = req.params;
-            const item = await this.productService.getProductById(id);
-            if (!item) {
-                res.status(404).json({ message: "Product not found" });
-                return;
-            }
-            res.status(200).json(item);
-        } catch (error) {
-            console.error("Error fetching product:", error);
-            res.status(500).json({ message: "Internal server error" });
-        }
-    }
+  }
 
   /**
    * Create a product
@@ -46,11 +52,11 @@ export class ProductController {
    * @param res 
    * @param next
    * @returns 
-   */  
+   */
   public postProduct = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = req.body;
-        //call the db to post the product from the request body
+      //call the db to post the product from the request body
       const product = await this.productService.postProduct(data);
 
       return res.status(201).json(product);

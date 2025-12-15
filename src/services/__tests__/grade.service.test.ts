@@ -1,16 +1,33 @@
 /**
  * GradeService Unit Tests
  * -------------------------------------------------------
- * Structure:
- *  - Arrange: setup mocks & input
- *  - Act: call service under test
- *  - Assert: verify behavior & result
+ * TESTING PRINCIPLES USED:
+ * - AAA (Arrange, Act, Assert): each test is split into setup, execution, verification.
+ * - FIRST: Fast (no DB), Independent (fresh mocks per test), Repeatable, Self-validating, Timely.
+ * - RIGHT-BICEP coverage (partially):
+ *    R = Right results (assert return value)
+ *    H = Error conditions (wallet not found)
+ *    T = (some) Typical/normal case (happy path)
+ *    NOTE: You could add more for boundaries, inverse, concurrency, etc.
+ *
+ * Also: "Mocking external dependency" principle:
+ * Prisma is an external dependency (DB layer), so we mock it to keep unit tests fast.
  */
 
 import { GradingService, CreateGradePayload } from "../grade.service";
 import prisma from "../../config/prisma";
 import { GradeRepository } from "../../repositories/grade.repository";
 
+/**
+ * jest.mock(...) replaces the real prisma module import with a fake object.
+ *
+ * PRINCIPLE: Isolation / Fast unit tests
+ * - We do NOT hit a real database.
+ * - We control all responses with mockResolvedValue.
+ *
+ * PRINCIPLE: Test Doubles (Mocks/Spies)
+ * - jest.fn() is both a stub (returns what we decide) and a spy (records calls).
+ */
 jest.mock("../../config/prisma", () => ({
   __esModule: true,
   default: {
@@ -23,30 +40,71 @@ jest.mock("../../config/prisma", () => ({
     grade: {
       create: jest.fn(),
     },
+    brand: {
+      findFirst: jest.fn(),
+    },
+    color: {
+      findFirst: jest.fn(),
+    },
   },
 }));
 
+/**
+ * TypeScript helper: we cast prisma into a typed object with jest.Mock methods.
+ *
+ * PRINCIPLE: Maintainability / clarity
+ *
+ */
 const mockedPrisma = prisma as unknown as {
   wallet: { findUnique: jest.Mock };
   product: { create: jest.Mock };
   grade: { create: jest.Mock };
+  brand: { findFirst: jest.Mock };
+  color: { findFirst: jest.Mock };
 };
 
+/**
+ * Test suite for ONE unit of behavior: createGrade
+ *
+ * PRINCIPLE: SRP for tests (Single Responsibility)
+ * - describe(...) groups tests around one method/feature.
+ */
 describe("GradingService.createGrade", () => {
   let service: GradingService;
-  beforeEach(() => {
 
+  beforeEach(() => {
+    /**
+     * Fresh service instance each test.
+     *
+     * PRINCIPLE: FIRST - Independent
+     * - Each test starts from a clean state.
+     *
+     */
     service = new GradingService(new GradeRepository());
+
+    /**
+     * Clears calls + usage history of mocks before each test.
+     *
+     * PRINCIPLE: FIRST - Repeatable & Independent
+     * - No test is affected by previous test calls.
+     */
     jest.clearAllMocks();
   });
 
   it("creates a product and a grade and returns both", async () => {
-    // -----------------------
-    // Arrange (Setup)
-    // -----------------------
-
+    // AAA: ARRANGE (Setup)
+    /**
+     * The "actor" / metadata for who created the grade
+     * (not part of payload).
+     */
     const gradedByUserId = "admin-user-1";
 
+    /**
+     * Input payload (what the API/controller would pass to the service).
+     *
+     * PRINCIPLE: "Realistic inputs"
+     * - Use data that resembles real use, so the test is meaningful.
+     */
     const payload: CreateGradePayload = {
       walletNumber: "wallet-123",
       product: {
@@ -61,7 +119,7 @@ describe("GradingService.createGrade", () => {
         address: "Test Location",
       },
       grading: {
-        // use your actual enum strings here
+        // "as any" is used to bypass TS enum typing in test data.
         condition: "LIKE_NEW" as any,
         defectLevel: "NONE" as any,
         fabricTier: "TIER_2" as any,
@@ -77,11 +135,18 @@ describe("GradingService.createGrade", () => {
       },
     };
 
+    /**
+     * Fake DB records returned by Prisma.
+     * PRINCIPLE: Controlled test doubles
+     * - We decide exactly what the DB "returns" so the test is deterministic.
+     */
     const fakeWallet = { walletNumber: payload.walletNumber };
+
     const fakeProduct = {
       licensePlate: "TEST-PLATE-123",
       ...payload.product,
     };
+
     const fakeGrade = {
       gradeId: "grade-1",
       productLicensePlate: fakeProduct.licensePlate,
@@ -89,37 +154,65 @@ describe("GradingService.createGrade", () => {
       formula: payload.grading.formula,
     };
 
+    /**
+     * Lookups for relational mapping: brand -> brandId, color -> connect(id)
+     */
+    const fakeBrand = { id: "brand-id-1", name: "Unknown" };
+    const fakeColor = { id: "color-id-1", name: "black" };
+
+    /**
+     * Define mock behavior (stubbing):
+     * - when service calls prisma.wallet.findUnique(...), return fakeWallet, etc.
+     *
+     * PRINCIPLE: Isolation + determinism
+     * - No network, no DB, no randomness.
+     */
     mockedPrisma.wallet.findUnique.mockResolvedValue(fakeWallet);
+    mockedPrisma.brand.findFirst.mockResolvedValue(fakeBrand);
+    mockedPrisma.color.findFirst.mockResolvedValue(fakeColor);
     mockedPrisma.product.create.mockResolvedValue(fakeProduct);
     mockedPrisma.grade.create.mockResolvedValue(fakeGrade);
 
-    // -----------------------
-    // Act (Operation)
-    // -----------------------
+    // AAA: ACT (Operation)
 
+    /**
+     * Call the method under test.
+     *
+     * PRINCIPLE: "One main action per test"
+     * - Keeps the test focused and easy to debug.
+     */
     const result = await service.createGrade(payload, gradedByUserId);
 
-    // -----------------------
-    // Assert (Double-check)
-    // -----------------------
+    // AAA: ASSERT (Double-check)
 
-    // wallet check
+    /**
+     * Verify "reads" happened correctly first.
+     *
+     * RIGHT-BICEP:
+     * - R (Right results) is partly here: correct interactions that lead to result.
+     */
     expect(mockedPrisma.wallet.findUnique).toHaveBeenCalledTimes(1);
     expect(mockedPrisma.wallet.findUnique).toHaveBeenCalledWith({
       where: { walletNumber: payload.walletNumber },
     });
 
-    // product creation
+    /**
+     * Verify product.create mapping.
+     *
+     * PRINCIPLE: "Behavior verification" (spy assertions)
+     * - Confirms service maps input -> persistence shape correctly.
+     *
+     */
     expect(mockedPrisma.product.create).toHaveBeenCalledTimes(1);
     expect(mockedPrisma.product.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
         name: payload.product.name,
         description: payload.product.description,
-        brand: payload.product.brand,
+        brandId: fakeBrand.id,
         gender: payload.product.gender,
         size: payload.product.size,
         category: payload.product.category,
-        color: payload.product.color,
+        colors: { connect: [{ id: fakeColor.id }] },
         price: payload.product.price,
         address: payload.product.address,
         walletNumber: payload.walletNumber,
@@ -127,7 +220,12 @@ describe("GradingService.createGrade", () => {
       }),
     });
 
-    // grade creation
+    /**
+     * Verify grade.create mapping.
+     *
+     * RIGHT-BICEP:
+     * - R (Right results): correct grade record built from payload + created product.
+     */
     expect(mockedPrisma.grade.create).toHaveBeenCalledTimes(1);
     expect(mockedPrisma.grade.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
@@ -142,7 +240,15 @@ describe("GradingService.createGrade", () => {
       }),
     });
 
-    // returned value
+    /**
+     * Verify the returned composite output of the service.
+     *
+     * RIGHT-BICEP:
+     * - R (Right results): result matches what we expect the service to return.
+     *
+     * PRINCIPLE: Self-validating
+     * - clear pass/fail (no manual inspection).
+     */
     expect(result).toEqual({
       product: fakeProduct,
       grade: fakeGrade,
@@ -150,9 +256,11 @@ describe("GradingService.createGrade", () => {
   });
 
   it("throws if wallet is not found", async () => {
-    // -----------------------
-    // Arrange
-    // -----------------------
+    // AAA: ARRANGE
+
+    /**
+     * Similar payload, but wallet does not exist in our mocked DB.
+     */
     const payload: CreateGradePayload = {
       walletNumber: "non-existing-wallet",
       product: {
@@ -181,15 +289,35 @@ describe("GradingService.createGrade", () => {
       },
     };
 
+    /**
+     * Set wallet lookup to return null.
+     *
+     * RIGHT-BICEP:
+     * - H (Error conditions): simulate missing dependency / invalid state.
+     */
     mockedPrisma.wallet.findUnique.mockResolvedValue(null);
 
-    // -----------------------
-    // Act + Assert
-    // -----------------------
-    await expect(
-      service.createGrade(payload, "admin-user-1")
-    ).rejects.toThrow("Wallet not found");
+    // AAA: ACT + ASSERT
 
+    /**
+     * Expect the service to reject (throw) with a specific message.
+     *
+     * PRINCIPLE: Assert the behavior that matters (error contract)
+     * - The exact message is part of your API contract here.
+     */
+    await expect(service.createGrade(payload, "admin-user-1")).rejects.toThrow(
+      "Wallet not found"
+    );
+
+    /**
+     * Verify fail-fast: no writes should happen if wallet is missing.
+     *
+     * RIGHT-BICEP:
+     * - H (Error conditions): ensure no side effects happen on error.
+     *
+     * PRINCIPLE: "No side effects on failure"
+     * - This is a very good assertion for services that write to DB.
+     */
     expect(mockedPrisma.product.create).not.toHaveBeenCalled();
     expect(mockedPrisma.grade.create).not.toHaveBeenCalled();
   });
