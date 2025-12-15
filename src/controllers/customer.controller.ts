@@ -1,7 +1,8 @@
 import e, { Request, Response, NextFunction } from "express";
-import {GetCustomerByWallet, getCustomers, deleteCustomer, addCustomer, editCustomer} from "../services/customer.service"
+import {GetCustomerByWallet, CustomerService} from "../services/customer.service"
 import { WalletService } from "../services/wallet.service";
 
+const customerService = new CustomerService();
 export async function CustomerLookupByWalletHandler(
     req: Request,
     res: Response,
@@ -29,7 +30,7 @@ export async function getCustomersHandler(
     const input = req.query.input || "";
     const start = req.query.start || 0; 
     const countMode = req.query.count === "true";
-    const result = await getCustomers(input as string, Number(start), countMode);
+    const result = await customerService.getCustomers(input as string, Number(start), countMode);
      if (Array.isArray(result)) {
       for (const customer of result) {
         const points = await walletService.getWalletPointsById(customer.walletNumber);
@@ -54,7 +55,7 @@ export async function addCustomerHandler(
     if (!customerName || !email || !phoneNumber || !walletNumber ) {
       return res.status(400).json({ error: "Name, email, phone number, and wallet number are required" });
     }
-    const result = await addCustomer(customerName, email, phoneNumber, walletNumber);
+    const result = await customerService.addCustomer(customerName, email, phoneNumber, walletNumber);
     res.status(201).json(result); 
   } catch (err) { 
     console.error(err);
@@ -71,7 +72,7 @@ export async function editCustomerHandler(
     if (!customerId) {
       return res.status(400).json({ error: "Customer ID is required" });
     }
-    const updatedCustomer = await editCustomer(customerId, customerName, email, phoneNumber, walletNumber);
+    const updatedCustomer = await customerService.editCustomer(customerId, customerName, email, phoneNumber, walletNumber);
     res.json(updatedCustomer);
   } catch (err) {
     console.error(err);
@@ -88,7 +89,7 @@ export async function deleteCustomerHandler(
     if (!customerId) {
       return res.status(400).json({ error: "Customer ID is required" });
     }
-    await deleteCustomer(customerId);
+    await customerService.deleteCustomer(customerId);
     res.status(204).send();
   } catch (err) {
     console.error(err);
