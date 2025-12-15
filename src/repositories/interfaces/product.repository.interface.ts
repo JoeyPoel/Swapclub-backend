@@ -1,7 +1,16 @@
-import { Condition, Product, Category, Gender, Size, Grade } from "@prisma/client";
+import { Condition, Product, Category, Gender, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
 
 export interface ProductRepositoryInterface {
-    getAllProducts(category?: Category, gender?: Gender, size?: Size, condition?: Condition): Promise<Product[]>;
-    getProductById(id: string): Promise<(Product & { grade: Grade | null }) | null>;
+    getAllProducts(category?: Category,
+        gender?: Gender,
+        size?: Size,
+        condition?: Condition,
+        brand?: Brand[],
+        subcategory?: SubCategory[],
+        color?: Color[],
+        pointsMin?: number,
+        pointsMax?: number,
+        keyword?: string): Promise<(Product & { brand: Brand | null })[]>;
+    getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null>;
     create(data: Product): Promise<Product>;
 }

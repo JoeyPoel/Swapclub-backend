@@ -23,6 +23,12 @@ jest.mock("../../config/prisma", () => ({
     grade: {
       create: jest.fn(),
     },
+    brand: {
+      findFirst: jest.fn(),
+    },
+    color: {
+      findFirst: jest.fn(),
+    },
   },
 }));
 
@@ -30,6 +36,8 @@ const mockedPrisma = prisma as unknown as {
   wallet: { findUnique: jest.Mock };
   product: { create: jest.Mock };
   grade: { create: jest.Mock };
+  brand: { findFirst: jest.Mock };
+  color: { findFirst: jest.Mock };
 };
 
 describe("GradingService.createGrade", () => {
@@ -89,7 +97,12 @@ describe("GradingService.createGrade", () => {
       formula: payload.grading.formula,
     };
 
+    const fakeBrand = { id: "brand-id-1", name: "Unknown" };
+    const fakeColor = { id: "color-id-1", name: "black" };
+
     mockedPrisma.wallet.findUnique.mockResolvedValue(fakeWallet);
+    mockedPrisma.brand.findFirst.mockResolvedValue(fakeBrand);
+    mockedPrisma.color.findFirst.mockResolvedValue(fakeColor);
     mockedPrisma.product.create.mockResolvedValue(fakeProduct);
     mockedPrisma.grade.create.mockResolvedValue(fakeGrade);
 
@@ -115,11 +128,11 @@ describe("GradingService.createGrade", () => {
       data: expect.objectContaining({
         name: payload.product.name,
         description: payload.product.description,
-        brand: payload.product.brand,
+        brandId: fakeBrand.id,
         gender: payload.product.gender,
         size: payload.product.size,
         category: payload.product.category,
-        color: payload.product.color,
+        colors: { connect: [{ id: fakeColor.id }] },
         price: payload.product.price,
         address: payload.product.address,
         walletNumber: payload.walletNumber,

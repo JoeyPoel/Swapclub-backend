@@ -11,6 +11,12 @@ import { LikeController } from "../controllers/like.controller";
 import { LikeRoutes } from "./like.routes";
 import { EventController } from "../controllers/event.controller";
 import { EventRoutes } from "./event.routes";
+import { SubCategoryController } from "../controllers/subcategory.controller";
+import { SubCategoryRoutes } from "./subcategory.routes";
+import { ColorController } from "../controllers/color.controller";
+import { ColorRoutes } from "./color.routes";
+import { BrandController } from "../controllers/brand.controller";
+import { BrandRoutes } from "./brand.routes";
 
 // TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
@@ -19,6 +25,9 @@ export interface ServerDependencies {
     gradeController: GradeController;
     likeController: LikeController;
     eventController: EventController;
+    subCategoryController: SubCategoryController;
+    colorController: ColorController;
+    brandController: BrandController;
 }
 
 export class RouteHandler {
@@ -40,6 +49,9 @@ export class RouteHandler {
         router.use("/grades", new GradeRoutes(serverDependencies.gradeController).router);
         router.use("/likes", new LikeRoutes(serverDependencies.likeController).router);
         router.use("/events", new EventRoutes(serverDependencies.eventController).router);
+        router.use("/subcategories", new SubCategoryRoutes(serverDependencies.subCategoryController).router);
+        router.use("/colors", new ColorRoutes(serverDependencies.colorController).router);
+        router.use("/brands", new BrandRoutes(serverDependencies.brandController).router);
 
         return router;
     }

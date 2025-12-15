@@ -21,11 +21,10 @@ model User {
   permissionLevel Int
   products        Product[]
   grades          Grade[]
-  likes           Like[]
 }
 
 model Customer {
-  customerId   String @id @default(uuid())
+  customerId   String         @id @default(uuid())
   customerName String
   passwordHash String
   email        String @unique
@@ -34,6 +33,7 @@ model Customer {
   walletNumber String @unique
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
   swaps        Swap[]
+  likes        LikedProduct[]
 }
 
 model Wallet {
@@ -63,19 +63,22 @@ model PointActivity {
 
 model Product {
   licensePlate String  @id @default(uuid())
-  name         String
+  name         String?
   description  String?
-  brand        String?
   gender       String
-  size         String
+  size         String?
 
-  category String
-  color    String?
-  pictures String[]
-  price    Int
-  status   Status
+  category      String
+  subCategoryId String?
+  subCategory   SubCategory? @relation(fields: [subCategoryId], references: [id])
+  colors        Color[]
+  brandId       String?
+  brand         Brand?       @relation(fields: [brandId], references: [id])
+  pictures      String[]
+  price         Int
+  status        Status
 
-  address String
+  address String?
 
   walletNumber String
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber])
@@ -83,9 +86,9 @@ model Product {
   gradedBy String?
   grader   User?   @relation(fields: [gradedBy], references: [userId])
 
-  swaps Swap[]
-  grade Grade?
-  likes Like[]
+  swaps         Swap[]
+  grade         Grade?
+  likedProducts LikedProduct[]
 }
 
 model Grade {
@@ -192,14 +195,14 @@ enum ProductState {
   LISTEDFORSALE
 }
 
-model Like {
-  user                User     @relation(fields: [userId], references: [userId])
-  userId              String
+model LikedProduct {
+  customer            Customer @relation(fields: [customerId], references: [customerId])
+  customerId          String
   product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
   productLicensePlate String
   createdAt           DateTime @default(now())
 
-  @@id([userId, productLicensePlate])
+  @@id([customerId, productLicensePlate])
 }
 
 model Event {
@@ -210,4 +213,25 @@ model Event {
   endTime     DateTime
   location    String
   imageUrl    String
+}
+
+model SubCategory {
+  id       String    @id @default(uuid())
+  name     String
+  category Category
+  products Product[]
+}
+
+model Color {
+  id        String    @id @default(uuid())
+  name      String
+  colorCode String
+  products  Product[]
+}
+
+model Brand {
+  id       String     @id @default(uuid())
+  name     String
+  products Product[]
+  brandTier BrandTier
 }

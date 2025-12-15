@@ -45,7 +45,7 @@ describe('ProductRepository', () => {
                     condition: undefined,
                     size: undefined,
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
             expect(result).toEqual(mockProducts);
         });
@@ -62,7 +62,7 @@ describe('ProductRepository', () => {
                     condition: undefined,
                     size: undefined,
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -79,7 +79,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: { in: [Gender.MALE, Gender.UNISEX] },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -96,7 +96,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -113,7 +113,7 @@ describe('ProductRepository', () => {
                     size: undefined,
                     gender: Gender.UNISEX,
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
             });
         });
 
@@ -133,7 +133,98 @@ describe('ProductRepository', () => {
                     size: size,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },
-                include: { grade: true }
+                include: { grade: true, brand: true }
+            });
+        });
+
+        // O - Open/Closed Principle: We are extending the test suite to cover new functionality (array filters) 
+        // without modifying existing tests.
+        it('should filter by brand array', async () => {
+            const brand = [{ name: 'Brand1', id: '1' } as any]; // Mocking brand object structure roughly
+            mockFindMany.mockResolvedValue([]);
+
+            await repository.getAllProducts(undefined, undefined, undefined, undefined, brand);
+
+            expect(mockFindMany).toHaveBeenCalledWith({
+                where: {
+                    category: undefined,
+                    condition: undefined,
+                    size: undefined,
+                    brand: { name: { in: brand } },
+                },
+                include: { grade: true, brand: true }
+            });
+        });
+
+        it('should filter by subcategory array', async () => {
+            const subcategory = [{ name: 'Sub1', id: '1' } as any];
+            mockFindMany.mockResolvedValue([]);
+
+            await repository.getAllProducts(undefined, undefined, undefined, undefined, undefined, subcategory);
+
+            expect(mockFindMany).toHaveBeenCalledWith({
+                where: {
+                    category: undefined,
+                    condition: undefined,
+                    size: undefined,
+                    subCategory: { name: { in: subcategory } },
+                },
+                include: { grade: true, brand: true }
+            });
+        });
+
+        it('should filter by color array', async () => {
+            const color = [{ name: 'Red', hex: '#FF0000', id: '1' } as any];
+            mockFindMany.mockResolvedValue([]);
+
+            await repository.getAllProducts(undefined, undefined, undefined, undefined, undefined, undefined, color);
+
+            expect(mockFindMany).toHaveBeenCalledWith({
+                where: {
+                    category: undefined,
+                    condition: undefined,
+                    size: undefined,
+                    colors: { some: { name: { in: color } } },
+                },
+                include: { grade: true, brand: true }
+            });
+        });
+
+        it('should filter by points range', async () => {
+            const pointsMin = 10;
+            const pointsMax = 100;
+            mockFindMany.mockResolvedValue([]);
+
+            await repository.getAllProducts(undefined, undefined, undefined, undefined, undefined, undefined, undefined, pointsMin, pointsMax);
+
+            expect(mockFindMany).toHaveBeenCalledWith({
+                where: {
+                    category: undefined,
+                    condition: undefined,
+                    size: undefined,
+                    price: { gte: pointsMin, lte: pointsMax },
+                },
+                include: { grade: true, brand: true }
+            });
+        });
+
+        it('should filter by keyword (name or brand)', async () => {
+            const keyword = 'search';
+            mockFindMany.mockResolvedValue([]);
+
+            await repository.getAllProducts(undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, keyword);
+
+            expect(mockFindMany).toHaveBeenCalledWith({
+                where: {
+                    category: undefined,
+                    condition: undefined,
+                    size: undefined,
+                    OR: [
+                        { name: { contains: keyword, mode: 'insensitive' } },
+                        { brand: { name: { contains: keyword, mode: 'insensitive' } } }
+                    ]
+                },
+                include: { grade: true, brand: true }
             });
         });
 
