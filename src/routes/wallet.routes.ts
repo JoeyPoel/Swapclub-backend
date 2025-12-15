@@ -27,6 +27,8 @@ export class WalletRoutes {
 
         this.router.get(
             "/:walletNumber/points",
+            authMiddleware,
+            requireActor("customer"),
             walletController.getWalletPointsById.bind(walletController)
         );
 
