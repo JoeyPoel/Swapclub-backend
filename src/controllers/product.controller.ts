@@ -65,4 +65,21 @@ export class ProductController {
       next(error);
     }
   };
+
+
+  /**
+   * @author Juup Straathof
+   * @param req 
+   * @param res 
+   */
+    public publishProduct = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const productData = req.body;
+            const newProduct = await this.productService.publishProduct(productData);
+            res.status(201).json(newProduct);
+        } catch (error) {
+            console.error("Error publishing product:", error);
+            res.status(500).json({ message: "Internal server error" });
+        }
+    }
 }

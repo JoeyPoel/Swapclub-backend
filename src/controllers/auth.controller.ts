@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { loginUser } from "../services/auth.service";
+import { loginEmployee } from "../services/auth.service";
 import { CustomerLogin } from "../services/customer.service";
 import {InternalServerError} from "../errors/AppError";
 
@@ -23,7 +23,7 @@ export async function loginAdminHandler(
       return res.status(400).json({ error: "Email and password are required" });
     }
     //make a rewuest to the auth service
-    const result = await loginUser({ email, password });
+    const result = await loginEmployee({ email, password });
     res.json(result);
   } catch (err) {
     next(err);

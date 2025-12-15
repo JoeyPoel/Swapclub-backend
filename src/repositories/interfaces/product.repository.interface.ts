@@ -13,4 +13,7 @@ export interface ProductRepositoryInterface {
         keyword?: string): Promise<(Product & { brand: Brand | null })[]>;
     getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null>;
     create(data: Product): Promise<Product>;
+    getAllProducts(): Promise<Product[]>;
+    getProductById(id: string): Promise<Product | null>;
+    publishProduct(productData: Partial<Product>): Promise<boolean>;
 }
