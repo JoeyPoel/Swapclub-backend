@@ -163,6 +163,9 @@ enum Condition {
 enum Status {
   IN_STOCK
   SOLD
+  UNGRADED
+  GRADED
+  LISTEDFORSALE
 }
 
 enum DefectLevel {
