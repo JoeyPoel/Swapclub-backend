@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { ProductController } from "../controllers/product.controller";
+import { authMiddleware } from "../middlewares/auth";
+import { requireActor } from "../middlewares/requireActor";
 
 export class ProductRoutes {
     public router: Router;
@@ -14,6 +16,6 @@ export class ProductRoutes {
     private initializeRoutes() {
         this.router.get("/", this.controller.getAll);
         this.router.get("/:id", this.controller.getById);
-        this.router.post("/", this.controller.postProduct)
+        this.router.post("/", authMiddleware, requireActor("user"), this.controller.postProduct)
     }
 }
