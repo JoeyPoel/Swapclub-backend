@@ -5,7 +5,6 @@ import {InternalServerError} from "../errors/AppError";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import nodemailer from "nodemailer";
-import dns from "dns/promises";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -59,62 +58,26 @@ export async function getCustomers(input: string = "", start: number = 0, count:
       },
     });
   }
-  if (count) {
-      const count = await prisma.customer.count({
-      where: { OR: filters },
-      skip: start,
-    });
-    return count;
-  } else {
-    const customers = await prisma.customer.findMany({
-      where: { OR: filters },
-      skip: start,
-      take: 5,
-    });
-    return customers;
-  }
+  return customerRepository.getCustomers(count, filters, start);
 }
-export async function addCustomer(customerName: string, email: string, phoneNumber: number, walletNumber: string) {
+export async function addCustomer(customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   inputCheck(customerName, email, phoneNumber, walletNumber);
   const password = Math.random().toString(36).slice(-8); 
   const passwordHash = await bcrypt.hash(password, 10);
 
   const wallet = await addWallet(walletNumber);
 
-  const newCustomer = await prisma.customer.create({
-    data: {
-      email: email,
-      phoneNumber: phoneNumber,
-      customerName: customerName,
-      passwordHash:  passwordHash,
-      walletNumber: wallet.walletNumber,
-    }
-  });
+  const newCustomer = customerRepository.addCustomer(customerName, email, phoneNumber, wallet.walletNumber, passwordHash);
   await sendWelcomeEmail(email, customerName, password);
   return newCustomer;
 
 }
-export async function editCustomer(customerId: string, customerName: string, email: string, phoneNumber: number, walletNumber: string) {
+export async function editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   inputCheck(customerName, email, phoneNumber, walletNumber);
-  const updatedCustomer = await prisma.customer.update({
-    where: { customerId: customerId },
-    data: {
-      customerName: customerName,
-      email: email,
-      phoneNumber: phoneNumber,
-      walletNumber: walletNumber,
-    }
-  });
-  return updatedCustomer;
+  return customerRepository.editCustomer(customerId, customerName, email, phoneNumber, walletNumber);
 }
 export async function deleteCustomer(customerId: string) {
-  await prisma.swap.deleteMany({
-    where: { buyerId: customerId }
-  });
-
-  return prisma.customer.delete({
-    where: { customerId }
-  });
+  return customerRepository.deleteCustomer(customerId);
 }
 
 export const CustomerLogin = {
@@ -195,15 +158,15 @@ async function sendWelcomeEmail(
     console.error("Error sending welcome email:", (error as Error).message);
   }
 }
-async function inputCheck(customerName: string, email: string, phoneNumber: number, walletNumber: string) {
+async function inputCheck(customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   if (!customerName || !email || !walletNumber ) {
     throw new Error("Name, email, phone number, and wallet number are required");
   }
   if (customerName.length < 3 || !/^[a-zA-Z]+( [a-zA-Z]+)+$/.test(customerName.trim())) {
     throw new Error("Please enter a valid customer name (first and last name).");  
   }
-  if (typeof phoneNumber !== "number" || phoneNumber.toString().length !== 10) {
-    throw new Error("Phone number must be a number");
+  if (!/^\+?[0-9 \-]{0,14}$/.test(phoneNumber)) {
+    throw new Error("Phone number must be a valid phone number");
   }
   //Should be more advanced email validation 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

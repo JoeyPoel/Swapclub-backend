@@ -1,6 +1,6 @@
 import e, { Request, Response, NextFunction } from "express";
 import {GetCustomerByWallet, getCustomers, deleteCustomer, addCustomer, editCustomer} from "../services/customer.service"
-import prisma from "../config/prisma";
+import { WalletService } from "../services/wallet.service";
 
 export async function CustomerLookupByWalletHandler(
     req: Request,
@@ -19,7 +19,7 @@ export async function CustomerLookupByWalletHandler(
         next(err);
     }
 }
-
+const walletService = new WalletService();
 
 export async function getCustomersHandler(
   req: Request,
@@ -30,6 +30,15 @@ export async function getCustomersHandler(
     const start = req.query.start || 0; 
     const countMode = req.query.count === "true";
     const result = await getCustomers(input as string, Number(start), countMode);
+     if (Array.isArray(result)) {
+      for (const customer of result) {
+        const points = await walletService.getWalletPointsById(customer.walletNumber);
+        (customer as any).points = points ?? 0; // add the field safely
+      }
+    } else {
+      console.log("Count:", result);
+    }
+
     res.json(result);
   } catch (err) {
     console.error(err);

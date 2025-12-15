@@ -29,7 +29,7 @@ model Customer {
   customerName String
   passwordHash String
   email        String @unique
-  phoneNumber  Int    @unique
+  phoneNumber  String? @unique
   dateCreated  DateTime @default(now())
   walletNumber String @unique
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
@@ -37,7 +37,7 @@ model Customer {
 }
 
 model Wallet {
-  walletNumber    String          @id @default(uuid())
+  walletNumber    String @id @default(uuid())
   points          Int
   customer        Customer?
   pointActivities PointActivity[]

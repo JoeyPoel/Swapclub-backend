@@ -20,4 +20,52 @@ export class CustomerRepository implements CustomerRepositoryInterface {
         }
     }
 
+    async getCustomers(count: boolean, filters: any[], start: number = 0) {
+        if (count) {
+            const count = await prisma.customer.count({
+            where: { OR: filters },
+            skip: start,
+            });
+            return count;
+        } else {
+            const customers = await prisma.customer.findMany({
+            where: { OR: filters },
+            skip: start,
+            take: 5,
+            });
+            return customers;
+        }
+    }
+    async addCustomer(customerName: string, email: string, phoneNumber: string, walletNumber: string, passwordHash: string) {
+  const newCustomer = await prisma.customer.create({
+    data: {
+      email: email,
+      phoneNumber: phoneNumber,
+      customerName: customerName,
+      passwordHash:  passwordHash,
+      walletNumber: walletNumber,
+    }
+  });
+  return newCustomer;
+}
+async editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
+  const updatedCustomer = await prisma.customer.update({
+    where: { customerId: customerId },
+    data: {
+      customerName: customerName,
+      email: email,
+      phoneNumber: phoneNumber,
+      walletNumber: walletNumber,
+    }
+  });
+  return updatedCustomer;
+}
+    async deleteCustomer(customerId: string) {
+  await prisma.swap.deleteMany({
+    where: { buyerId: customerId }
+  });
+  return prisma.customer.delete({
+    where: { customerId }
+  });
+}
 }
