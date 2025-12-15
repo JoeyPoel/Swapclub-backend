@@ -3,7 +3,7 @@ import {Customer} from "@prisma/client";
 import {CustomerRepository} from "../repositories/customer.repository";
 import {InternalServerError} from "../errors/AppError";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
+import { createJWT } from "../middlewares/auth";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -58,11 +58,11 @@ export const CustomerLogin = {
             throw new Error("JWT_SECRET is not defined in environment variables");
         }
 
-        const token = jwt.sign(
-            { id: customer.customerId },
-            process.env.JWT_SECRET,
-            { expiresIn: "7d" }
-        );
+        const token = createJWT({
+            sub: customer.customerId,
+            type: "customer",
+            email: customer.email,
+        })
 
         return { token, customer };
     },

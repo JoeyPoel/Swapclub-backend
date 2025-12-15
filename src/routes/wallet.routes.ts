@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {PointActivityController} from "../controllers/pointActivity.controller";
 import {WalletController} from "../controllers/wallet.controller";
-import { customerAuthMiddleware } from "../middlewares/auth"
+import {authMiddleware, customerAuthMiddleware} from "../middlewares/auth"
 import {CustomerLogin} from "../services/customer.service";
 
 /**
@@ -20,6 +20,7 @@ export class WalletRoutes {
     private setRoutes(): void {
         this.router.get(
             "/pointActivity",
+            authMiddleware,
             this.pointActivityController.getPointActivity.bind(this.pointActivityController)
         );
 
