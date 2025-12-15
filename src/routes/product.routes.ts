@@ -17,6 +17,6 @@ export class ProductRoutes {
         this.router.get("/", this.controller.getAll);
         this.router.get("/:id", this.controller.getById);
         this.router.post("/", authMiddleware, requireActor("user"), this.controller.postProduct)
-        this.router.post("/publish", this.controller.publishProduct);
+        this.router.post("/publish", authMiddleware, requireActor("user"), this.controller.publishProduct);
     }
 }
