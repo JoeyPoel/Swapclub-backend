@@ -30,7 +30,7 @@ export function authMiddleware(
   }
 
   const token = authHeader.split(" ")[1];
-  //verify the token past by tge user
+  //verify the token past by tge employee
   try {
     const payload = jwt.verify(token, JWT_SECRET) as unknown as {
       sub: string;

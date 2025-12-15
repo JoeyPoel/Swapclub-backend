@@ -43,9 +43,10 @@ CREATE TABLE "User" (
 CREATE TABLE "Customer" (
     "customerId" TEXT NOT NULL,
     "customerName" TEXT NOT NULL,
-    "userName" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
     "email" TEXT NOT NULL,
+    "phoneNumber" INTEGER NOT NULL,
+    "dateCreated" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "walletNumber" TEXT NOT NULL,
 
     CONSTRAINT "Customer_pkey" PRIMARY KEY ("customerId")
@@ -151,6 +152,9 @@ CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Customer_email_key" ON "Customer"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Customer_phoneNumber_key" ON "Customer"("phoneNumber");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Customer_walletNumber_key" ON "Customer"("walletNumber");
