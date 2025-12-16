@@ -11,11 +11,13 @@ export class BrandRepository implements IBrandRepository {
 
     public async findAll(category?: Category): Promise<Brand[]> {
         return await this.prisma.brand.findMany({
-            where: {
-                Category: category ? {
-                    has: category
-                } : undefined
-            }
+            where: category ? {
+                products: {
+                    some: {
+                        category: category
+                    }
+                }
+            } : undefined
         });
     }
 }

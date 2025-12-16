@@ -26,17 +26,18 @@ model User {
 model Customer {
   customerId   String         @id @default(uuid())
   customerName String
-  userName     String
   passwordHash String
-  email        String         @unique
-  walletNumber String         @unique
-  wallet       Wallet         @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
+  email        String @unique
+  phoneNumber  String? @unique
+  dateCreated  DateTime @default(now())
+  walletNumber String @unique
+  wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
   swaps        Swap[]
   likes        LikedProduct[]
 }
 
 model Wallet {
-  walletNumber    String          @id @default(uuid())
+  walletNumber    String @id @default(uuid())
   points          Int
   customer        Customer?
   pointActivities PointActivity[]
@@ -162,6 +163,9 @@ enum Condition {
 enum Status {
   IN_STOCK
   SOLD
+  UNGRADED
+  GRADED
+  LISTEDFORSALE
 }
 
 enum DefectLevel {

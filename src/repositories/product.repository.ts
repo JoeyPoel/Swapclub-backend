@@ -1,3 +1,4 @@
+import { Product, Status } from "@prisma/client";
 import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
@@ -96,5 +97,28 @@ export class ProductRepository implements ProductRepositoryInterface {
                 ...data,
             }
         })
+    }
+
+
+    /**
+     * sets the product state to LISTEDFORSALE
+     * @param productData is the product to be published.
+     * @returns a promise with a boolean indicating success.
+     */
+    public async publishProduct(productData: Partial<Product>): Promise<boolean> {
+        try {
+            await prisma.product.update({
+                data: {
+                    status: Status.LISTEDFORSALE,
+                } ,
+                where: { licensePlate: productData.licensePlate}
+            })
+            return true;
+        }
+        catch (error) {
+            console.error("Error publishing product:", error);
+            throw new InternalServerError("Failed to publish product.");
+            return false;
+        }
     }
 }

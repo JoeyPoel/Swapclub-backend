@@ -1,5 +1,9 @@
-export interface JwtPayload {
-  sub: string; // = userId
-  email: string;
-  permissionLevel: number;
+import { JWTPayload } from "../middlewares/jwt";
+
+declare global {
+    namespace Express {
+        interface Request {
+            user?: JWTPayload;
+        }
+    }
 }

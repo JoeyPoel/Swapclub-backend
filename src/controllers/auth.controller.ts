@@ -1,8 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import { loginUser } from "../services/auth.service";
+import { loginEmployee } from "../services/auth.service";
 import { CustomerLogin } from "../services/customer.service";
 import {InternalServerError} from "../errors/AppError";
-import {CustomerAuthRequest} from "../middlewares/auth";
 
 /**
  * @author Joris Mioulet
@@ -24,7 +23,7 @@ export async function loginAdminHandler(
       return res.status(400).json({ error: "Email and password are required" });
     }
     //make a rewuest to the auth service
-    const result = await loginUser({ email, password });
+    const result = await loginEmployee({ email, password });
     res.json(result);
   } catch (err) {
     next(err);
@@ -52,13 +51,12 @@ export const CustomerLoginHandler = {
         }
     },
 
-    getCustomer: async (req: CustomerAuthRequest, res: Response) => {
+    getCustomer: async (req: Request, res: Response) => {
         try {
-            const customerId = (req as any).user?.id;
+            const customerId: string | undefined = req.user?.sub;
 
             if (!customerId) {
-                // return res.status(401).json({ error: "Not authorized" });
-                return
+                return res.status(401).json({ error: "No customerId found" });
             }
 
             const customer = await CustomerLogin.getProfile(customerId);
@@ -74,3 +72,16 @@ export const CustomerLoginHandler = {
         }
     },
 };
+
+export async function me(req: Request, res: Response) {
+    if (!req.user) {
+        return res.json(null);
+    }
+
+    return res.json({
+      id: req.user.sub,
+      type: req.user.type,
+      email: req.user.email,
+      permissionLevel: req.user.permissionLevel,
+    });
+  }

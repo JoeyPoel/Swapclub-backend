@@ -1,7 +1,8 @@
 import prisma from "../config/prisma";
 import bcrypt from "bcryptjs";
-import jwt, { SignOptions } from "jsonwebtoken";
-import { JWT_SECRET, JWT_EXPIRES_IN } from "../config/env";
+import { createJWT } from "../middlewares/jwt";
+import { Actor } from "../types/actor";
+import { PermissionLevel } from "../types/permission";
 
 export interface LoginInput {
   email: string;
@@ -10,50 +11,47 @@ export interface LoginInput {
 /**
  * @author Joris Mioulet
  * @param input the input from the form
- * @returns the jwt token and user data
+ * @returns the jwt token and employee data
  */
 
-export async function loginUser(input: LoginInput) {
-  //make a call to postgress db to find the unique user
-  const user = await prisma.user.findUnique({
+export async function loginEmployee(input: LoginInput) {
+  //make a call to postgress db to find the unique employee
+  const employee = await prisma.user.findUnique({
     where: { email: input.email },
   });
-  //if no user is found give wrong credentials error
-  if (!user) {
+  //if no employee is found give wrong credentials error
+  if (!employee) {
     const error = new Error("Invalid email or password");
     (error as any).status = 401;
     throw error;
   }
   //acces level one is admin so anything above that is unauthorized
-  if (user.permissionLevel > 1) {
+  if (employee.permissionLevel > 1) {
     const error = new Error("Access denied");
     (error as any).status = 403;
     throw error;
   }
   //use bcrypt to check against passwordhash
-  const isValid = await bcrypt.compare(input.password, user.passwordHash);
+  const isValid = await bcrypt.compare(input.password, employee.passwordHash);
 
   if (!isValid) {
     const error = new Error("Invalid email or password");
     (error as any).status = 401;
     throw error;
   }
-  //sign user data to the jwt token
-  const token = jwt.sign(
-    {
-      sub: user.userId,
-      email: user.email,
-      permissionLevel: user.permissionLevel,
-    },
-    JWT_SECRET,
-    { expiresIn: JWT_EXPIRES_IN }
-  );
+  //sign employee data to the jwt token
+  const token: string = createJWT({
+      sub: employee.userId,
+      type: Actor.USER,
+      email: employee.email,
+      permissionLevel: employee.permissionLevel as PermissionLevel
+  })
   return {
     token,
-    user: {
-      userId: user.userId,
-      email: user.email,
-      userName: user.userName,
+    employee: {
+      userId: employee.userId,
+      email: employee.email,
+      userName: employee.userName,
     },
   };
 }
