@@ -5,6 +5,7 @@ import {InternalServerError} from "../errors/AppError";
 import bcrypt from "bcryptjs";
 import { createJWT } from "../middlewares/jwt";
 import nodemailer from "nodemailer";
+import { Actor } from "../types/actor";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -109,7 +110,7 @@ export const CustomerLogin = {
 
         const token = createJWT({
             sub: customer.customerId,
-            type: "customer",
+            type: Actor.CUSTOMER,
             email: customer.email,
         })
 

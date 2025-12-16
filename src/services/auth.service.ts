@@ -1,6 +1,8 @@
 import prisma from "../config/prisma";
 import bcrypt from "bcryptjs";
-import { createJWT, PermissionLevel } from "../middlewares/jwt";
+import { createJWT } from "../middlewares/jwt";
+import { Actor } from "../types/actor";
+import { PermissionLevel } from "../types/permission";
 
 export interface LoginInput {
   email: string;
@@ -40,7 +42,7 @@ export async function loginEmployee(input: LoginInput) {
   //sign employee data to the jwt token
   const token: string = createJWT({
       sub: employee.userId,
-      type: "user",
+      type: Actor.USER,
       email: employee.email,
       permissionLevel: employee.permissionLevel as PermissionLevel
   })

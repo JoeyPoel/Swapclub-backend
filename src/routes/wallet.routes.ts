@@ -4,6 +4,7 @@ import {WalletController} from "../controllers/wallet.controller";
 import {authMiddleware} from "../middlewares/auth"
 import {CustomerLogin} from "../services/customer.service";
 import { requireActor } from "../middlewares/requireActor";
+import { Actor } from "../types/actor";
 
 /**
  * Routes of endpoints connected to the wallet are defined in this class.
@@ -21,21 +22,21 @@ export class WalletRoutes {
         this.router.get(
             "/pointActivity",
             authMiddleware,
-            requireActor("customer"),
+            requireActor(Actor.CUSTOMER),
             this.pointActivityController.getPointActivity.bind(this.pointActivityController)
         );
 
         this.router.get(
             "/:walletNumber/points",
             authMiddleware,
-            requireActor("customer"),
+            requireActor(Actor.CUSTOMER),
             walletController.getWalletPointsById.bind(walletController)
         );
 
         this.router.get(
             "/me",
             authMiddleware,
-            requireActor("customer"),
+            requireActor(Actor.CUSTOMER),
             async (req, res) => {
             try {
                 const customerId = (req as any).user?.id; // JWT middleware zet req.user
