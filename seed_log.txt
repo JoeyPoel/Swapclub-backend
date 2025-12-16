@@ -1,0 +1,167 @@
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Wallet created
+{"WalletNumber":"5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e","Points":58}
+Customer created
+{"email":"JohnDoe@email.com","password":"John@Doe1","wallet":"5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Wallet created
+{"WalletNumber":"5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e","Points":58}
+Customer created
+{"email":"JohnDoe@email.com","password":"John@Doe1","wallet":"5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e"}
+Error seeding brands: 
+Invalid `prisma.brand.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:625:39
+
+  622 ];
+  623 
+  624 for (const b of allBrands) {
+→ 625   const exists = await prisma.brand.findFirst(
+The table `public.Brand` does not exist in the current database.
+Error seeding colors: 
+Invalid `prisma.color.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:494:39
+
+  491 ];
+  492 
+  493 for (const c of colorsData) {
+→ 494   const exists = await prisma.color.findFirst(
+The table `public.Color` does not exist in the current database.
+Error seeding subcategories: 
+Invalid `prisma.subCategory.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:423:45
+
+  420 
+  421 // Seed clothing
+  422 for (const name of clothing) {
+→ 423   const exists = await prisma.subCategory.findFirst(
+The table `public.SubCategory` does not exist in the current database.
+Seeding category: CLOTHING
+Error seeding product: 
+Invalid `prisma.subCategory.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:154:52
+
+  151 
+  152 log(`Seeding category: ${category}`);
+  153 
+→ 154 const subCategories = await prisma.subCategory.findMany(
+The table `public.SubCategory` does not exist in the current database.
+Error seeding swap: 
+Invalid `prisma.product.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:277:40
+
+  274   return;
+  275 }
+  276 
+→ 277 const product = await prisma.product.findUnique(
+The column `Product.subCategoryId` does not exist in the current database.
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin already exists, skipping seed
+Wallet already exists, skipping seed
+Customer already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events already exist, skipping seed
