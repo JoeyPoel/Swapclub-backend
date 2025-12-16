@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { LikeController } from "../controllers/like.controller";
-import { customerAuthMiddleware } from "../middlewares/auth";
+import { authMiddleware } from "../middlewares/auth";
 
 /**
  * Routes for handling Like-related API endpoints.
@@ -20,7 +20,7 @@ export class LikeRoutes {
      * Initializes the routes for the Like resource.
      */
     private initializeRoutes() {
-        this.router.post("/:id/like", customerAuthMiddleware, this.controller.toggleLike);
-        this.router.get("/customers/:customerId/likes", customerAuthMiddleware, this.controller.getLikesByCustomer);
+        this.router.post("/:id/like", authMiddleware, this.controller.toggleLike);
+        this.router.get("/customers/:customerId/likes", authMiddleware, this.controller.getLikesByCustomer);
     }
 }

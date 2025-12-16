@@ -1,7 +1,8 @@
 import prisma from "../config/prisma";
 import bcrypt from "bcryptjs";
-import jwt, { SignOptions } from "jsonwebtoken";
-import { JWT_SECRET, JWT_EXPIRES_IN } from "../config/env";
+import { createJWT } from "../middlewares/jwt";
+import { Actor } from "../types/actor";
+import { PermissionLevel } from "../types/permission";
 
 export interface LoginInput {
   email: string;
@@ -39,15 +40,12 @@ export async function loginEmployee(input: LoginInput) {
     throw error;
   }
   //sign employee data to the jwt token
-  const token = jwt.sign(
-    {
+  const token: string = createJWT({
       sub: employee.userId,
+      type: Actor.USER,
       email: employee.email,
-      permissionLevel: employee.permissionLevel,
-    },
-    JWT_SECRET,
-    { expiresIn: JWT_EXPIRES_IN }
-  );
+      permissionLevel: employee.permissionLevel as PermissionLevel
+  })
   return {
     token,
     employee: {

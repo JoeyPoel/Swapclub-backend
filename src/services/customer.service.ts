@@ -2,9 +2,10 @@ import prisma from "../config/prisma";
 import {Customer} from "@prisma/client";
 import {CustomerRepository} from "../repositories/customer.repository";
 import {InternalServerError} from "../errors/AppError";
-import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import { createJWT } from "../middlewares/jwt";
 import nodemailer from "nodemailer";
+import { Actor } from "../types/actor";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -33,7 +34,7 @@ export async function GetCustomerByWallet(input: CustomerLookupByWalletInput) {
 }
 /**
  * @author Lars Visser
-  * @function getCustomers 
+  * @function getCustomers
   * @param input string to search customers by
   * @param startingPoint number to start the search from
   * @param count boolean to indicate if only the count is needed
@@ -62,7 +63,7 @@ export async function getCustomers(input: string = "", start: number = 0, count:
 }
 export async function addCustomer(customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   inputCheck(customerName, email, phoneNumber, walletNumber);
-  const password = Math.random().toString(36).slice(-8); 
+  const password = Math.random().toString(36).slice(-8);
   const passwordHash = await bcrypt.hash(password, 10);
 
   const wallet = await addWallet(walletNumber);
@@ -89,24 +90,29 @@ export const CustomerLogin = {
         password: string;
     }): Promise<{ token: string; customer: Customer }> => {
         const customer = await customerRepository.getCustomerByEmail(email);
+
         if (!customer) {
             throw new InternalServerError("No customer found!");
         }
 
+        // Compare bcrypt hashed password with plaintext
         const match = await bcrypt.compare(password, customer.passwordHash);
+
         if (!match) {
             throw new InternalServerError(
                 "No customer found by the given password"
             );
         }
+
         if (!process.env.JWT_SECRET) {
             throw new Error("JWT_SECRET is not defined in environment variables");
         }
-        const token = jwt.sign(
-            { id: customer.customerId },
-            process.env.JWT_SECRET,
-            { expiresIn: "7d" }
-        );
+
+        const token = createJWT({
+            sub: customer.customerId,
+            type: Actor.CUSTOMER,
+            email: customer.email,
+        })
 
         return { token, customer };
     },
@@ -115,6 +121,7 @@ export const CustomerLogin = {
         return await customerRepository.getCustomerById(customerId);
     },
 };
+
 async function addWallet(walletNumber: string) {
     try {
       const existingWallet = await prisma.wallet.findUnique({ where: { walletNumber: walletNumber } });
@@ -163,12 +170,12 @@ async function inputCheck(customerName: string, email: string, phoneNumber: stri
     throw new Error("Name, email, phone number, and wallet number are required");
   }
   if (customerName.length < 3 || !/^[a-zA-Z]+( [a-zA-Z]+)+$/.test(customerName.trim())) {
-    throw new Error("Please enter a valid customer name (first and last name).");  
+    throw new Error("Please enter a valid customer name (first and last name).");
   }
   if (!/^\+?[0-9 \-]{0,14}$/.test(phoneNumber)) {
     throw new Error("Phone number must be a valid phone number");
   }
-  //Should be more advanced email validation 
+  //Should be more advanced email validation
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error("Invalid email format");
   }
