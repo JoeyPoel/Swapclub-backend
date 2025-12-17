@@ -4,9 +4,21 @@ import { BrandRepository } from "../repositories/brand.repository";
 import { ColorRepository } from "../repositories/color.repository";
 import { SubCategoryRepository } from "../repositories/subcategory.repository";
 import { Product } from "@prisma/client";
+import { KEYWORD_EXTRACTION_PROMPT, SYSTEM_RESPONSE_PROMPT } from "../prompts/chat.prompts";
+import { formatProductContext, cleanKeywords } from "../utils/chat.utils";
 
+/**
+ * Service responsible for Natural Language Processing (NLP) interactions using OpenAI.
+ * 
+ * SOLID Principles applied:
+ * - Single Responsibility Principle (SRP): This class focuses solely on coordinating AI interactions and RAG (Retrieval-Augmented Generation).
+ *   It delegates database access to specific repositories.
+ * - Open/Closed Principle: The prompt logic is separated into `chat.prompts.ts`, allowing prompt engineering without modifying the core service logic.
+ */
 export class OpenAIService {
     private openai: OpenAI;
+
+    // Dependencies (Repositories)
     private productRepository: ProductRepository;
     private brandRepository: BrandRepository;
     private colorRepository: ColorRepository;
@@ -16,9 +28,14 @@ export class OpenAIService {
         if (!process.env.OPENAI_API_KEY) {
             console.warn("OPENAI_API_KEY is not defined in environment variables. Chat features will error.");
         }
+
+        // Initialize OpenAI Client
         this.openai = new OpenAI({
             apiKey: process.env.OPENAI_API_KEY,
         });
+
+        // Initialize Repositories (Data Access Layer)
+        // In a stricter Dependency Injection setup, these would be passed via constructor arguments.
         this.productRepository = new ProductRepository();
         this.brandRepository = new BrandRepository();
         this.colorRepository = new ColorRepository();
@@ -27,20 +44,19 @@ export class OpenAIService {
 
     /**
      * Handles a user question by searching for relevant products and generating an AI answer.
-     * @param question The user's question.
-     * @returns The AI's response.
+     * Implements a RAG (Retrieval-Augmented Generation) pipeline:
+     * 1. Extract Keywords (using domain knowledge from DB).
+     * 2. Search Database (using extracted terms).
+     * 3. Generate Answer (using retrieved product context).
+     * 
+     * @param question The user's natural language question.
+     * @returns The AI's generated response string.
      */
     public async askQuestion(question: string): Promise<string> {
         try {
-            // 1. Extract keywords for simple search (naïve approach)
-            // Ideally, we'd use a real keyword extractor or vector search, but this is a start.
-            // We just pass the whole question as a 'keyword' if it's short, or pick first few words.
-            // A better way for now: fetch ALL available products (or top 20 recent) and let AI filter if the dataset is small.
-            // For this MVP, let's use the 'keyword' parameter of getAllProducts if the question contains specific keywords.
-            // OR: Fetch a list of available products and context inject.
-
-            // 1. IMPROVED: Use OpenAI to extract keywords first
-            // Inject valid brands and colors to help extraction (RAG for Extraction)
+            // STEP 1: Retrieval-Augmented Keyword Extraction
+            // We fetch valid entities (Brands, Colors, Types) to guide the AI in extracting relevant search terms.
+            // This prevents the AI from guessing or using generic synonyms that don't match our DB.
             const allBrands = await this.brandRepository.findAll();
             const allColors = await this.colorRepository.findAll();
             const allSubCategories = await this.subCategoryRepository.findAll();
@@ -50,50 +66,32 @@ export class OpenAIService {
             const validSubCategories = allSubCategories.map(s => s.name).join(", ");
             const validCategories = "Clothing, Shoes, Accessories, Books and Games, Cosmetics, House Items, Kids";
 
+            // Call OpenAI to extract precise keywords based on our schema
             const keywordExtraction = await this.openai.chat.completions.create({
                 messages: [
                     {
-                        role: "system", content: `Extract the most important search keywords (like brand, color, or product type) from the user's question. 
-                        
-                        Context:
-                        Valid Brands in Database: ${validBrands}
-                        Valid Colors in Database: ${validColors}
-                        Valid Product Types (SubCategories): ${validSubCategories}
-                        Valid Categories: ${validCategories}
-                        
-                        Instructions:
-                        - Return ONLY the keywords separated by spaces. 
-                        - Do NOT use commas. 
-                        - If the user mentions a known brand, color, or product type, prioritize using the exact name from the list.
-                        - Exclude generic words like "color", "price", "cost", "size", "information", "products", "item", "show", "me", "brands", "there".
-                        - Example: 'adidas sweater color' -> 'adidas sweater'
-                        - Example: 'which brands are there sweaters' -> 'sweaters'
-                        - If no specific product is mentioned, return empty string.`
+                        // Use the imported prompt template (Separation of Concerns)
+                        role: "system", content: KEYWORD_EXTRACTION_PROMPT(validBrands, validColors, validSubCategories, validCategories)
                     },
                     { role: "user", content: question },
                 ],
-                model: "gpt-4o-mini",
+                model: "gpt-4o-mini", // Efficient model for extraction
             });
 
             let keywords = keywordExtraction.choices[0].message.content?.trim() || "";
-            // Extra cleaning just in case
-            keywords = keywords.replace(/,/g, " ").replace(/\s+/g, " ").trim();
+            // Sanitize extraction output
+            keywords = cleanKeywords(keywords);
 
             console.log(`[OpenAI] Extracted Keywords: "${keywords}"`);
 
-            // If keywords contain multiple words, we might want to search for the most specific one. 
-            // ex: "adidas prices" -> searching "adidas prices" might fail. 
-            // For now, let's take the first word as the primary search term if it's a brand query.
-            // A better approach would be to pass the whole string and let the DB 'contains' handle it if it matches part of the name.
             let searchTerm = keywords;
-            // If extracting multiple words, the simple 'contains' query might fail if words are not adjacent in DB.
-            // Let's rely on the first keyword if multiple are present (likely the brand).
-            if (keywords.split(" ").length > 1) {
-                // searchTerm = keywords.split(" ")[0]; // This is risky but safer for "adidas prices" -> "adidas"
-                // Actually, let's keep full string for "Louis Vuitton" but remove generic words like "price".
-                // Ideally, we teach the extractor to ONLY return the Product Name/Brand entities.
-            }
 
+            // Logic to handle multi-word keywords vs single specific terms can be expanded here.
+            // Currently using the raw extracted string which works well with the repository's 'contains' logic.
+
+            // STEP 2: Database Search
+            // Query the product repository using the extracted keywords.
+            // The repository implementation handles the complexity of mapping keywords to fields (Brand, Name, Description, etc.)
             const products = await this.productRepository.getAllProducts(
                 undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
                 searchTerm.length > 2 ? searchTerm : undefined
@@ -102,39 +100,26 @@ export class OpenAIService {
             console.log(`[OpenAI] User Question: "${question}"`);
             console.log(`[OpenAI] Found ${products.length} products in DB.`);
 
-            // Limit context to avoid token limits
+            // Limit context size for performance and token usage
             const contextProducts = products.slice(0, 10);
 
-            // FIX: Explicitly handle empty list to prevent hallucinations
-            let productContext = "NO_MATCHING_PRODUCTS_FOUND";
-            if (contextProducts.length > 0) {
-                productContext = contextProducts.map(p => {
-                    const condition = (p as any).grade?.condition || 'Unknown';
-                    const brandName = p.brand ? p.brand.name : 'Unknown Brand';
-                    return `- ${p.name} (${brandName}): ${p.description}, Size: ${p.size}, Price: ${p.price}, Condition: ${condition}`;
-                }).join("\n");
-            }
+            // STEP 3: Context Preparation
+            // Format the retrieved data into a clear string for the AI.
+            // Crucial: Handle the "Zero Results" case explicitly to prevent hallucinations.
+            const productContext = formatProductContext(contextProducts);
 
             console.log(`[OpenAI] Generated Context:\n${productContext}`);
 
-            const systemPrompt = `You are a helpful and enthusiastic assistant for "Swap Club", a marketplace for swapping clothing items.
-            
-            Context:
-            The user is asking about products. Here is a list of relevant products currently available in our catalog matches their search:
-            ${productContext.trim()}
-            
-            Important Instructions:
-            1. Use ONLY the products provided in the list above to answer the question.
-            2. When listing products, use the EXACT description provided in the context. Do not summarize, rewrite, or assume the type of clothing (e.g. do not change "clothing" to "sweater" unless explicitly stated).
-            3. If the context says matches "NO_MATCHING_PRODUCTS_FOUND", you MUST state that no products were found. Do NOT invent products. Do NOT list generic prices.
-            4. Be concise and friendly.`;
+            // STEP 4: Final Response Generation
+            // Send the context and original question to the AI to form a natural language answer.
+            const systemPrompt = SYSTEM_RESPONSE_PROMPT(productContext);
 
             const completion = await this.openai.chat.completions.create({
                 messages: [
                     { role: "system", content: systemPrompt },
                     { role: "user", content: question },
                 ],
-                model: "gpt-3.5-turbo",
+                model: "gpt-3.5-turbo", // Cost-effective model for response generation
             });
 
             return completion.choices[0].message.content || "I'm sorry, I couldn't generate a response.";

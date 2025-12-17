@@ -18,7 +18,7 @@ export class ProductRepository implements ProductRepositoryInterface {
         color?: Color[],
         pointsMin?: number,
         pointsMax?: number,
-        keyword?: string): Promise<(Product & { brand: Brand | null })[]> {
+        keyword?: string): Promise<(Product & { brand: Brand | null; grade: Grade | null; colors: Color[] })[]> {
         try {
             const where: any = {
                 category: category || undefined,
@@ -82,7 +82,7 @@ export class ProductRepository implements ProductRepositoryInterface {
 
             return await prisma.product.findMany({
                 where,
-                include: { grade: true, brand: true }
+                include: { grade: true, brand: true, colors: true }
             });
         } catch (error) {
             console.error("Error fetching products:", error);

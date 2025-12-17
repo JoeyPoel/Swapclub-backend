@@ -58,3 +58,5194 @@ Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
 Grades are now seeded within seedProduct.
 PointActivities created.
 Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Error seeding colors: 
+Invalid `prisma.color.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:485:26
+
+  482 for (const c of allColors) {
+  483   const exists = await prisma.color.findUnique({ where: { name: c.name } });
+  484   if (!exists) {
+→ 485     await prisma.color.create(
+Null constraint violation on the fields: (`id`)
+SubCategories seeded.
+Seeding category: CLOTHING
+Failed to seed product clothing-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: SHOES
+Failed to seed product shoes-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: ACCESSORIES
+Failed to seed product accessories-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: BOOKS_AND_GAMES
+Failed to seed product books-and-games-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: COSMETICS
+Failed to seed product cosmetics-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: HOUSE_ITEMS
+Failed to seed product house-items-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: KIDS
+Failed to seed product kids-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Product clothing-1 not found for swap, skipping seedSwap
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Error seeding colors: 
+Invalid `prisma.color.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:485:26
+
+  482 for (const c of allColors) {
+  483   const exists = await prisma.color.findUnique({ where: { name: c.name } });
+  484   if (!exists) {
+→ 485     await prisma.color.create(
+Null constraint violation on the fields: (`id`)
+SubCategories seeded.
+Seeding category: CLOTHING
+Failed to seed product clothing-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: SHOES
+Failed to seed product shoes-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: ACCESSORIES
+Failed to seed product accessories-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: BOOKS_AND_GAMES
+Failed to seed product books-and-games-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: COSMETICS
+Failed to seed product cosmetics-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: HOUSE_ITEMS
+Failed to seed product house-items-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: KIDS
+Failed to seed product kids-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:230:46
+
+  227   productData.brandId = brand.id;
+  228 }
+  229 
+→ 230 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Product clothing-1 not found for swap, skipping seedSwap
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Error seeding colors: 
+Invalid `prisma.color.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:485:26
+
+  482 for (const c of allColors) {
+  483   const exists = await prisma.color.findUnique({ where: { name: c.name } });
+  484   if (!exists) {
+→ 485     await prisma.color.create(
+Null constraint violation on the fields: (`id`)
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Error seeding colors: 
+Invalid `prisma.color.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:485:26
+
+  482 for (const c of allColors) {
+  483   const exists = await prisma.color.findFirst({ where: { name: c.name } });
+  484   if (!exists) {
+→ 485     await prisma.color.create(
+Null constraint violation on the fields: (`id`)
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Error seeding colors: 
+Invalid `prisma.color.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:486:26
+
+  483 for (const c of allColors) {
+  484   const exists = await prisma.color.findFirst({ where: { name: c.name } });
+  485   if (!exists) {
+→ 486     await prisma.color.create({
+            data: {
+              id: "5870c1e9-f375-48f5-8ab9-78e9fb278641",
+              ~~
+              name: "Black",
+              colorCode: "#000000",
+          ?   products?: ProductCreateNestedManyWithoutColorsInput
+            }
+          })
+
+Unknown argument `id`. Available options are marked with ?.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Failed to seed product clothing-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-1",
+          name: "Patagonia CLOTHING 1",
+          description: "This is a unique lavender clothing from Patagonia.",
+          gradedBy: "1",
+          price: 84,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "L",
+          category: "CLOTHING",
+          subCategoryId: "b9b5d8a5-5bae-49c5-9877-6aba0fc2fe8a",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "7a64a462-eecb-44f6-8728-997d58f157f7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-2",
+          name: "Primark CLOTHING 2",
+          description: "This is a unique orange clothing from Primark.",
+          gradedBy: "1",
+          price: 101,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "S",
+          category: "CLOTHING",
+          subCategoryId: "01db72cf-bff0-4b89-bbed-607cc2ca1b8c",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f5839ba2-a7bb-4cf9-bf34-3fe9a65b82b5"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-3",
+          name: "The North Face CLOTHING 3",
+          description: "This is a unique blue clothing from The North Face.",
+          gradedBy: "1",
+          price: 180,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "L",
+          category: "CLOTHING",
+          subCategoryId: "017ce7be-7c13-460f-9662-338adf7461b7",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "260b5736-ffcc-41fe-959a-564e85d5ea61"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-4",
+          name: "H&M CLOTHING 4",
+          description: "This is a unique lavender clothing from H&M.",
+          gradedBy: "1",
+          price: 195,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XXL",
+          category: "CLOTHING",
+          subCategoryId: "fedb49b1-9f49-4156-8d38-953b43e562e0",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f1329c08-e659-45d4-b744-7cb1e222b053"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-5",
+          name: "Primark CLOTHING 5",
+          description: "This is a unique orange clothing from Primark.",
+          gradedBy: "1",
+          price: 161,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XXL",
+          category: "CLOTHING",
+          subCategoryId: "017ce7be-7c13-460f-9662-338adf7461b7",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f5839ba2-a7bb-4cf9-bf34-3fe9a65b82b5"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: SHOES
+Failed to seed product shoes-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-1",
+          name: "Primark SHOES 1",
+          description: "This is a unique purple shoes from Primark.",
+          gradedBy: "1",
+          price: 102,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "S",
+          category: "SHOES",
+          subCategoryId: "5ff456cd-94b7-4153-959d-8fad53c3e34c",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f5839ba2-a7bb-4cf9-bf34-3fe9a65b82b5"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-2",
+          name: "Gucci SHOES 2",
+          description: "This is a unique white shoes from Gucci.",
+          gradedBy: "1",
+          price: 156,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "L",
+          category: "SHOES",
+          subCategoryId: "360a889f-20aa-4f04-875d-e61913ebea0c",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "b9357054-9dc6-4362-b30a-7cc3ec988385"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-3",
+          name: "Patagonia SHOES 3",
+          description: "This is a unique orange shoes from Patagonia.",
+          gradedBy: "1",
+          price: 82,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XS",
+          category: "SHOES",
+          subCategoryId: "5ff456cd-94b7-4153-959d-8fad53c3e34c",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "7a64a462-eecb-44f6-8728-997d58f157f7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-4",
+          name: "Zara SHOES 4",
+          description: "This is a unique black shoes from Zara.",
+          gradedBy: "1",
+          price: 70,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XL",
+          category: "SHOES",
+          subCategoryId: "57333aaf-a67f-4d85-b6a8-6b977282f052",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "3014dca1-eac3-42cd-bbdb-8cf1f0270861"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-5",
+          name: "Louis Vuitton SHOES 5",
+          description: "This is a unique pink shoes from Louis Vuitton.",
+          gradedBy: "1",
+          price: 127,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "S",
+          category: "SHOES",
+          subCategoryId: "5ff456cd-94b7-4153-959d-8fad53c3e34c",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "183fb9f7-7568-454a-8f0b-7595503aa927"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: ACCESSORIES
+Failed to seed product accessories-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-1",
+          name: "Adidas ACCESSORIES 1",
+          description: "This is a unique lavender accessories from Adidas.",
+          gradedBy: "1",
+          price: 115,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XXL",
+          category: "ACCESSORIES",
+          subCategoryId: "607347b8-9a9c-4db2-b0d9-8d318f990842",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "a0cc9ec5-5d90-45b6-b5e8-c27b9624d8d7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-2",
+          name: "H&M ACCESSORIES 2",
+          description: "This is a unique grayblue accessories from H&M.",
+          gradedBy: "1",
+          price: 66,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "L",
+          category: "ACCESSORIES",
+          subCategoryId: "44ae040a-1539-42e3-920d-6ef2f6167a0f",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f1329c08-e659-45d4-b744-7cb1e222b053"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-3",
+          name: "Shein ACCESSORIES 3",
+          description: "This is a unique lavender accessories from Shein.",
+          gradedBy: "1",
+          price: 58,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "L",
+          category: "ACCESSORIES",
+          subCategoryId: "17307fca-406d-4c19-9948-980d301145e5",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "4659730d-d2b0-4597-9cbb-d679ea06a56e"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-4",
+          name: "The North Face ACCESSORIES 4",
+          description: "This is a unique yellow accessories from The North Face.",
+          gradedBy: "1",
+          price: 154,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "L",
+          category: "ACCESSORIES",
+          subCategoryId: "607347b8-9a9c-4db2-b0d9-8d318f990842",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "260b5736-ffcc-41fe-959a-564e85d5ea61"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-5",
+          name: "Shein ACCESSORIES 5",
+          description: "This is a unique yellow accessories from Shein.",
+          gradedBy: "1",
+          price: 31,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XL",
+          category: "ACCESSORIES",
+          subCategoryId: "17307fca-406d-4c19-9948-980d301145e5",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "4659730d-d2b0-4597-9cbb-d679ea06a56e"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: BOOKS_AND_GAMES
+Failed to seed product books-and-games-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-1",
+          name: "Adidas BOOKS_AND_GAMES 1",
+          description: "This is a unique purple books_and_games from Adidas.",
+          gradedBy: "1",
+          price: 21,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XS",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "6f785cc2-b229-444a-a667-0a1b95bd3684",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "a0cc9ec5-5d90-45b6-b5e8-c27b9624d8d7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-2",
+          name: "Uniqlo BOOKS_AND_GAMES 2",
+          description: "This is a unique grayblue books_and_games from Uniqlo.",
+          gradedBy: "1",
+          price: 123,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "L",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "ab4d83fa-16ab-4d01-8e58-a808959820f0",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "999a148e-26dd-4974-9e3e-1390fd66e9b0"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-3",
+          name: "Louis Vuitton BOOKS_AND_GAMES 3",
+          description: "This is a unique grayblue books_and_games from Louis Vuitton.",
+          gradedBy: "1",
+          price: 179,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XL",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "ab4d83fa-16ab-4d01-8e58-a808959820f0",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "183fb9f7-7568-454a-8f0b-7595503aa927"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-4",
+          name: "Gucci BOOKS_AND_GAMES 4",
+          description: "This is a unique blue books_and_games from Gucci.",
+          gradedBy: "1",
+          price: 124,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "efd45271-9c31-4825-9027-43c499f7f1ae",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "b9357054-9dc6-4362-b30a-7cc3ec988385"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-5",
+          name: "Louis Vuitton BOOKS_AND_GAMES 5",
+          description: "This is a unique mint books_and_games from Louis Vuitton.",
+          gradedBy: "1",
+          price: 141,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "L",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "d2b5f9d1-8c3a-4f23-a906-744615924ea2",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "183fb9f7-7568-454a-8f0b-7595503aa927"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: COSMETICS
+Failed to seed product cosmetics-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-1",
+          name: "Uniqlo COSMETICS 1",
+          description: "This is a unique green cosmetics from Uniqlo.",
+          gradedBy: "1",
+          price: 27,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XXL",
+          category: "COSMETICS",
+          subCategoryId: "4943442c-fa06-40df-a6a5-9dbc5ca630dc",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "999a148e-26dd-4974-9e3e-1390fd66e9b0"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-2",
+          name: "Primark COSMETICS 2",
+          description: "This is a unique green cosmetics from Primark.",
+          gradedBy: "1",
+          price: 38,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XS",
+          category: "COSMETICS",
+          subCategoryId: "860fc70a-76c1-4c26-8c01-3dba9adeeda3",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f5839ba2-a7bb-4cf9-bf34-3fe9a65b82b5"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-3",
+          name: "Chanel COSMETICS 3",
+          description: "This is a unique white cosmetics from Chanel.",
+          gradedBy: "1",
+          price: 114,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "S",
+          category: "COSMETICS",
+          subCategoryId: "4943442c-fa06-40df-a6a5-9dbc5ca630dc",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "d13be3ab-b183-4950-a26d-f6a2c4041f2d"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-4",
+          name: "Patagonia COSMETICS 4",
+          description: "This is a unique green cosmetics from Patagonia.",
+          gradedBy: "1",
+          price: 10,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "L",
+          category: "COSMETICS",
+          subCategoryId: "5b0d07ed-bd69-46ac-8e97-5d7073dc1b41",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "7a64a462-eecb-44f6-8728-997d58f157f7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-5",
+          name: "Chanel COSMETICS 5",
+          description: "This is a unique purple cosmetics from Chanel.",
+          gradedBy: "1",
+          price: 179,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "M",
+          category: "COSMETICS",
+          subCategoryId: "4943442c-fa06-40df-a6a5-9dbc5ca630dc",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "d13be3ab-b183-4950-a26d-f6a2c4041f2d"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: HOUSE_ITEMS
+Failed to seed product house-items-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-1",
+          name: "Uniqlo HOUSE_ITEMS 1",
+          description: "This is a unique mint house_items from Uniqlo.",
+          gradedBy: "1",
+          price: 131,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "S",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "b4bdefae-3e9f-474b-b39e-d4169a7fbbbd",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "999a148e-26dd-4974-9e3e-1390fd66e9b0"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-2",
+          name: "Gucci HOUSE_ITEMS 2",
+          description: "This is a unique red house_items from Gucci.",
+          gradedBy: "1",
+          price: 179,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "6bdb40c4-20ff-4b1b-8fa4-4951cadadaf0",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "b9357054-9dc6-4362-b30a-7cc3ec988385"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-3",
+          name: "Adidas HOUSE_ITEMS 3",
+          description: "This is a unique mint house_items from Adidas.",
+          gradedBy: "1",
+          price: 181,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "M",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "6bdb40c4-20ff-4b1b-8fa4-4951cadadaf0",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "a0cc9ec5-5d90-45b6-b5e8-c27b9624d8d7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-4",
+          name: "Gucci HOUSE_ITEMS 4",
+          description: "This is a unique blue house_items from Gucci.",
+          gradedBy: "1",
+          price: 193,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "S",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "a80132ca-bca3-4f7e-8770-a848d1ac05dc",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "b9357054-9dc6-4362-b30a-7cc3ec988385"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-5",
+          name: "Adidas HOUSE_ITEMS 5",
+          description: "This is a unique grayblue house_items from Adidas.",
+          gradedBy: "1",
+          price: 53,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "L",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "b4bdefae-3e9f-474b-b39e-d4169a7fbbbd",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "a0cc9ec5-5d90-45b6-b5e8-c27b9624d8d7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: KIDS
+Failed to seed product kids-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-1",
+          name: "Gucci KIDS 1",
+          description: "This is a unique white kids from Gucci.",
+          gradedBy: "1",
+          price: 205,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XL",
+          category: "KIDS",
+          subCategoryId: "920b5384-da41-44f0-9f08-1709c6596f58",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "b9357054-9dc6-4362-b30a-7cc3ec988385"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-2",
+          name: "Louis Vuitton KIDS 2",
+          description: "This is a unique green kids from Louis Vuitton.",
+          gradedBy: "1",
+          price: 107,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "S",
+          category: "KIDS",
+          subCategoryId: "920b5384-da41-44f0-9f08-1709c6596f58",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "183fb9f7-7568-454a-8f0b-7595503aa927"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-3",
+          name: "H&M KIDS 3",
+          description: "This is a unique mint kids from H&M.",
+          gradedBy: "1",
+          price: 58,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "KIDS",
+          subCategoryId: "9f51bf92-c121-437a-b1c8-4960d5f0e046",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f1329c08-e659-45d4-b744-7cb1e222b053"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-4",
+          name: "Primark KIDS 4",
+          description: "This is a unique pink kids from Primark.",
+          gradedBy: "1",
+          price: 132,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XL",
+          category: "KIDS",
+          subCategoryId: "e973d12e-7947-4fb9-96d0-c54d58a6fd08",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "f5839ba2-a7bb-4cf9-bf34-3fe9a65b82b5"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:231:46
+
+  228   productData.brandId = brand.id;
+  229 }
+  230 
+→ 231 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-5",
+          name: "Patagonia KIDS 5",
+          description: "This is a unique pink kids from Patagonia.",
+          gradedBy: "1",
+          price: 25,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XS",
+          category: "KIDS",
+          subCategoryId: "9f51bf92-c121-437a-b1c8-4960d5f0e046",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: undefined
+            }
+            ~~~~~~~~~~~~~~~
+          },
+          brandId: "7a64a462-eecb-44f6-8728-997d58f157f7"
+        }
+      })
+
+Argument `connect`: Invalid value provided. Expected ColorWhereUniqueInput[], provided Object.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Product clothing-1 not found for swap, skipping seedSwap
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Failed to seed product clothing-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-1",
+          name: "Gucci CLOTHING 1",
+          description: "This is a unique orange clothing from Gucci.",
+          gradedBy: "1",
+          price: 96,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XXL",
+          category: "CLOTHING",
+          subCategoryId: "8d2e0c51-ac30-41b2-9402-d78785251560",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "f710c397-6443-4287-8c01-6ae1b6287627",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "2e2ab911-1052-4e9f-8faa-cca2e2034e43"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-2",
+          name: "The North Face CLOTHING 2",
+          description: "This is a unique red clothing from The North Face.",
+          gradedBy: "1",
+          price: 38,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "CLOTHING",
+          subCategoryId: "1246ef90-a4ec-473e-bb02-58f9c9c1a965",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "abed92c2-c61d-4f91-bace-fae2aac4bc76",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ce3f409-4fdb-40bb-b8c4-bb18364b7e55"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-3",
+          name: "Nike CLOTHING 3",
+          description: "This is a unique grayblue clothing from Nike.",
+          gradedBy: "1",
+          price: 206,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XXL",
+          category: "CLOTHING",
+          subCategoryId: "78c41c7b-f758-463a-a46d-fa56d59bc456",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "69182f8f-30ff-492e-86a4-ede088cdc25a",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "5e6985eb-f6a4-414b-94b9-0225a6d8d828"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-4",
+          name: "Gucci CLOTHING 4",
+          description: "This is a unique lavender clothing from Gucci.",
+          gradedBy: "1",
+          price: 61,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "M",
+          category: "CLOTHING",
+          subCategoryId: "a9ffc3cb-f5a9-4a10-a97f-5fc3359e9cbf",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "33aa5a23-feaa-45c0-a09a-d64eaf80266b",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "2e2ab911-1052-4e9f-8faa-cca2e2034e43"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product clothing-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "clothing-5",
+          name: "Adidas CLOTHING 5",
+          description: "This is a unique green clothing from Adidas.",
+          gradedBy: "1",
+          price: 134,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "S",
+          category: "CLOTHING",
+          subCategoryId: "6a5d6cc9-d890-476c-bffb-6697c333e63e",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "853c1f28-9850-404f-a306-c67fb1c18cd3",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "9268d791-50ee-4c7e-bc68-b79d06929c91"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: SHOES
+Failed to seed product shoes-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-1",
+          name: "Zara SHOES 1",
+          description: "This is a unique lavender shoes from Zara.",
+          gradedBy: "1",
+          price: 81,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "SHOES",
+          subCategoryId: "e321ed9d-5799-4265-b25c-8911f76e41b0",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "33aa5a23-feaa-45c0-a09a-d64eaf80266b",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "c8336e10-889b-445b-9445-57dc10bd3159"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-2",
+          name: "Louis Vuitton SHOES 2",
+          description: "This is a unique grey shoes from Louis Vuitton.",
+          gradedBy: "1",
+          price: 163,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "L",
+          category: "SHOES",
+          subCategoryId: "680958ec-c857-469a-ad5f-1ac1ce72e33d",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "c1242c3a-7c33-44ba-be90-8ef2edec806b",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "def72f1f-3809-4a6e-bb1d-f3c8347fa5ef"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-3",
+          name: "Primark SHOES 3",
+          description: "This is a unique blue shoes from Primark.",
+          gradedBy: "1",
+          price: 75,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "M",
+          category: "SHOES",
+          subCategoryId: "e321ed9d-5799-4265-b25c-8911f76e41b0",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "cb334035-901b-4073-8a33-e441768ddb23",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "671bf1f0-2424-4300-b8c6-0aab919906e3"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-4",
+          name: "Louis Vuitton SHOES 4",
+          description: "This is a unique black shoes from Louis Vuitton.",
+          gradedBy: "1",
+          price: 53,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "S",
+          category: "SHOES",
+          subCategoryId: "993f07d5-f71e-4f9d-b2ad-dbfd14c9512f",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "4343c622-bcd6-4609-97c2-9dc9938cfa1d",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "def72f1f-3809-4a6e-bb1d-f3c8347fa5ef"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product shoes-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "shoes-5",
+          name: "Shein SHOES 5",
+          description: "This is a unique yellow shoes from Shein.",
+          gradedBy: "1",
+          price: 140,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "SHOES",
+          subCategoryId: "e321ed9d-5799-4265-b25c-8911f76e41b0",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "6db712ab-0a31-465b-b003-f9617fcf7535",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "e9e902da-98b8-492c-8754-4b19ae180130"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: ACCESSORIES
+Failed to seed product accessories-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-1",
+          name: "Zara ACCESSORIES 1",
+          description: "This is a unique yellow accessories from Zara.",
+          gradedBy: "1",
+          price: 108,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "ACCESSORIES",
+          subCategoryId: "66ade1a5-569b-4362-b3d2-879bb18c36b7",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "6db712ab-0a31-465b-b003-f9617fcf7535",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "c8336e10-889b-445b-9445-57dc10bd3159"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-2",
+          name: "Uniqlo ACCESSORIES 2",
+          description: "This is a unique red accessories from Uniqlo.",
+          gradedBy: "1",
+          price: 126,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "ACCESSORIES",
+          subCategoryId: "ed36ea29-1736-4e9c-87eb-1db32d82378f",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "abed92c2-c61d-4f91-bace-fae2aac4bc76",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "26ac6b36-671f-4693-8039-7e78223defdd"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-3",
+          name: "Chanel ACCESSORIES 3",
+          description: "This is a unique yellow accessories from Chanel.",
+          gradedBy: "1",
+          price: 143,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XXL",
+          category: "ACCESSORIES",
+          subCategoryId: "ee81cbc4-2cb4-4058-8e12-0ef6813653a8",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "6db712ab-0a31-465b-b003-f9617fcf7535",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "56f1c3b4-bd45-481e-a9d2-ffdc90ae8bc5"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-4",
+          name: "Uniqlo ACCESSORIES 4",
+          description: "This is a unique black accessories from Uniqlo.",
+          gradedBy: "1",
+          price: 182,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XXL",
+          category: "ACCESSORIES",
+          subCategoryId: "ee81cbc4-2cb4-4058-8e12-0ef6813653a8",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "4343c622-bcd6-4609-97c2-9dc9938cfa1d",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "26ac6b36-671f-4693-8039-7e78223defdd"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product accessories-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "accessories-5",
+          name: "Shein ACCESSORIES 5",
+          description: "This is a unique mint accessories from Shein.",
+          gradedBy: "1",
+          price: 47,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "ACCESSORIES",
+          subCategoryId: "3d5ec2a4-6734-4e38-b8d6-bb98a5ead160",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "664f5c69-a22f-40ab-b71c-0a2ba3e23e29",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "e9e902da-98b8-492c-8754-4b19ae180130"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: BOOKS_AND_GAMES
+Failed to seed product books-and-games-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-1",
+          name: "Shein BOOKS_AND_GAMES 1",
+          description: "This is a unique white books_and_games from Shein.",
+          gradedBy: "1",
+          price: 14,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "519d005e-c4a6-4795-a812-d69eb34ac95a",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "57bb36df-6aed-4254-ac8c-6aa20afaf810",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "e9e902da-98b8-492c-8754-4b19ae180130"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-2",
+          name: "Prada BOOKS_AND_GAMES 2",
+          description: "This is a unique mint books_and_games from Prada.",
+          gradedBy: "1",
+          price: 13,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XL",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "1c4a13e8-5c21-4cbf-9239-d950aa7cdfb5",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "664f5c69-a22f-40ab-b71c-0a2ba3e23e29",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ad0328b-8f72-4f5a-ad66-293661d29ff1"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-3",
+          name: "The North Face BOOKS_AND_GAMES 3",
+          description: "This is a unique white books_and_games from The North Face.",
+          gradedBy: "1",
+          price: 148,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XS",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "1c4a13e8-5c21-4cbf-9239-d950aa7cdfb5",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "57bb36df-6aed-4254-ac8c-6aa20afaf810",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ce3f409-4fdb-40bb-b8c4-bb18364b7e55"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-4",
+          name: "Zara BOOKS_AND_GAMES 4",
+          description: "This is a unique white books_and_games from Zara.",
+          gradedBy: "1",
+          price: 11,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "923401c8-b8c1-4669-b444-bc7eda1d96b7",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "57bb36df-6aed-4254-ac8c-6aa20afaf810",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "c8336e10-889b-445b-9445-57dc10bd3159"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product books-and-games-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "books-and-games-5",
+          name: "Adidas BOOKS_AND_GAMES 5",
+          description: "This is a unique green books_and_games from Adidas.",
+          gradedBy: "1",
+          price: 82,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XL",
+          category: "BOOKS_AND_GAMES",
+          subCategoryId: "6e56367a-2fa5-4075-aad0-29b21d6db6c3",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "853c1f28-9850-404f-a306-c67fb1c18cd3",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "9268d791-50ee-4c7e-bc68-b79d06929c91"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: COSMETICS
+Failed to seed product cosmetics-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-1",
+          name: "Adidas COSMETICS 1",
+          description: "This is a unique white cosmetics from Adidas.",
+          gradedBy: "1",
+          price: 101,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "S",
+          category: "COSMETICS",
+          subCategoryId: "eb570cfe-093e-467a-b257-e75008f19672",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "57bb36df-6aed-4254-ac8c-6aa20afaf810",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "9268d791-50ee-4c7e-bc68-b79d06929c91"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-2",
+          name: "Nike COSMETICS 2",
+          description: "This is a unique pink cosmetics from Nike.",
+          gradedBy: "1",
+          price: 79,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "COSMETICS",
+          subCategoryId: "31dc6195-ad75-4869-ba0b-247e1d78828b",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "56810340-22d3-4892-972b-3191736fed0c",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "5e6985eb-f6a4-414b-94b9-0225a6d8d828"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-3",
+          name: "H&M COSMETICS 3",
+          description: "This is a unique purple cosmetics from H&M.",
+          gradedBy: "1",
+          price: 105,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "COSMETICS",
+          subCategoryId: "31dc6195-ad75-4869-ba0b-247e1d78828b",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "851cf154-eefb-4dbb-99c8-943c4d2563ea",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "aafe6dec-8d66-4368-ba6f-db4545a2f50a"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-4",
+          name: "The North Face COSMETICS 4",
+          description: "This is a unique grey cosmetics from The North Face.",
+          gradedBy: "1",
+          price: 178,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "L",
+          category: "COSMETICS",
+          subCategoryId: "5e4eaa67-f732-4212-a57e-9069d6430e2b",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "c1242c3a-7c33-44ba-be90-8ef2edec806b",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ce3f409-4fdb-40bb-b8c4-bb18364b7e55"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product cosmetics-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "cosmetics-5",
+          name: "Patagonia COSMETICS 5",
+          description: "This is a unique yellow cosmetics from Patagonia.",
+          gradedBy: "1",
+          price: 159,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "S",
+          category: "COSMETICS",
+          subCategoryId: "31dc6195-ad75-4869-ba0b-247e1d78828b",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "6db712ab-0a31-465b-b003-f9617fcf7535",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "36ea06f1-639e-4060-93ba-e2fc0d783c74"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: HOUSE_ITEMS
+Failed to seed product house-items-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-1",
+          name: "Prada HOUSE_ITEMS 1",
+          description: "This is a unique green house_items from Prada.",
+          gradedBy: "1",
+          price: 17,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "XL",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "232aa703-18cd-42ef-8117-95dccbab8a73",
+          address: "654 Commerce Rd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "853c1f28-9850-404f-a306-c67fb1c18cd3",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ad0328b-8f72-4f5a-ad66-293661d29ff1"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-2",
+          name: "Prada HOUSE_ITEMS 2",
+          description: "This is a unique orange house_items from Prada.",
+          gradedBy: "1",
+          price: 110,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XXL",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "35531623-96ae-4cc0-9425-ba7b895c9281",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "f710c397-6443-4287-8c01-6ae1b6287627",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ad0328b-8f72-4f5a-ad66-293661d29ff1"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-3",
+          name: "Gucci HOUSE_ITEMS 3",
+          description: "This is a unique grayblue house_items from Gucci.",
+          gradedBy: "1",
+          price: 188,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XXL",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "818b2542-60f2-48ef-99c4-45e62f9b563b",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "69182f8f-30ff-492e-86a4-ede088cdc25a",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "2e2ab911-1052-4e9f-8faa-cca2e2034e43"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-4",
+          name: "Shein HOUSE_ITEMS 4",
+          description: "This is a unique purple house_items from Shein.",
+          gradedBy: "1",
+          price: 167,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "L",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "76814b0c-6cd9-4212-9de2-fe340c8a48ac",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "851cf154-eefb-4dbb-99c8-943c4d2563ea",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "e9e902da-98b8-492c-8754-4b19ae180130"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product house-items-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "house-items-5",
+          name: "Prada HOUSE_ITEMS 5",
+          description: "This is a unique grayblue house_items from Prada.",
+          gradedBy: "1",
+          price: 18,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "FEMALE",
+          size: "L",
+          category: "HOUSE_ITEMS",
+          subCategoryId: "232aa703-18cd-42ef-8117-95dccbab8a73",
+          address: "321 Barter Ln",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "69182f8f-30ff-492e-86a4-ede088cdc25a",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ad0328b-8f72-4f5a-ad66-293661d29ff1"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Seeding category: KIDS
+Failed to seed product kids-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-1",
+          name: "Chanel KIDS 1",
+          description: "This is a unique black kids from Chanel.",
+          gradedBy: "1",
+          price: 47,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "L",
+          category: "KIDS",
+          subCategoryId: "519fa5eb-1fbf-46ae-b6fe-7255014246d1",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "4343c622-bcd6-4609-97c2-9dc9938cfa1d",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "56f1c3b4-bd45-481e-a9d2-ffdc90ae8bc5"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-2",
+          name: "H&M KIDS 2",
+          description: "This is a unique pink kids from H&M.",
+          gradedBy: "1",
+          price: 179,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "XS",
+          category: "KIDS",
+          subCategoryId: "b17522fc-424d-4512-bf17-c1410af099b6",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "56810340-22d3-4892-972b-3191736fed0c",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "aafe6dec-8d66-4368-ba6f-db4545a2f50a"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-3",
+          name: "Uniqlo KIDS 3",
+          description: "This is a unique grey kids from Uniqlo.",
+          gradedBy: "1",
+          price: 106,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "XS",
+          category: "KIDS",
+          subCategoryId: "09516054-8bdd-4ba7-b5cb-f61eee58e781",
+          address: "789 Trade Blvd",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "c1242c3a-7c33-44ba-be90-8ef2edec806b",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "26ac6b36-671f-4693-8039-7e78223defdd"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-4",
+          name: "The North Face KIDS 4",
+          description: "This is a unique yellow kids from The North Face.",
+          gradedBy: "1",
+          price: 77,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "MALE",
+          size: "S",
+          category: "KIDS",
+          subCategoryId: "519fa5eb-1fbf-46ae-b6fe-7255014246d1",
+          address: "123 Swap St",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "6db712ab-0a31-465b-b003-f9617fcf7535",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "3ce3f409-4fdb-40bb-b8c4-bb18364b7e55"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Failed to seed product kids-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:232:46
+
+  229   productData.brandId = brand.id;
+  230 }
+  231 
+→ 232 const product = await prisma.product.create({
+        data: {
+          licensePlate: "kids-5",
+          name: "Adidas KIDS 5",
+          description: "This is a unique pink kids from Adidas.",
+          gradedBy: "1",
+          price: 31,
+          pictures: [
+            "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"
+          ],
+          gender: "UNISEX",
+          size: "S",
+          category: "KIDS",
+          subCategoryId: "09516054-8bdd-4ba7-b5cb-f61eee58e781",
+          address: "456 Exchange Ave",
+          walletNumber: "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+          status: "IN_STOCK",
+          colors: {
+            connect: {
+              id: "56810340-22d3-4892-972b-3191736fed0c",
+              ~~
+      ?       name?: String,
+      ?       AND?: ColorWhereInput | ColorWhereInput[],
+      ?       OR?: ColorWhereInput[],
+      ?       NOT?: ColorWhereInput | ColorWhereInput[],
+      ?       colorCode?: StringFilter | String,
+      ?       products?: ProductListRelationFilter
+            }
+          },
+          brandId: "9268d791-50ee-4c7e-bc68-b79d06929c91"
+        }
+      })
+
+Unknown argument `id`. Did you mean `OR`? Available options are marked with ?.
+{
+  "name": "PrismaClientValidationError",
+  "clientVersion": "6.19.0"
+}
+Product clothing-1 not found for swap, skipping seedSwap
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Error seeding colors: 
+Invalid `prisma.color.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:488:26
+
+  485 for (const c of allColors) {
+  486   const exists = await prisma.color.findFirst({ where: { name: c.name } });
+  487   if (!exists) {
+→ 488     await prisma.color.create(
+Null constraint violation on the fields: (`id`)
+SubCategories seeded.
+Seeding category: CLOTHING
+Failed to seed product clothing-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product clothing-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: SHOES
+Failed to seed product shoes-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product shoes-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: ACCESSORIES
+Failed to seed product accessories-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product accessories-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: BOOKS_AND_GAMES
+Failed to seed product books-and-games-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product books-and-games-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: COSMETICS
+Failed to seed product cosmetics-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product cosmetics-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: HOUSE_ITEMS
+Failed to seed product house-items-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product house-items-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Seeding category: KIDS
+Failed to seed product kids-1: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-2: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-3: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-4: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Failed to seed product kids-5: 
+Invalid `prisma.product.create()` invocation in
+/Users/batuhanarslan/swapclub/prisma/seed.ts:233:46
+
+  230   productData.brandId = brand.id;
+  231 }
+  232 
+→ 233 const product = await prisma.product.create(
+An operation failed because it depends on one or more records that were required but not found. Expected 1 records to be connected, found only 0.
+{
+  "code": "P2025",
+  "meta": {
+    "modelName": "Product",
+    "cause": "Expected 1 records to be connected, found only 0."
+  },
+  "clientVersion": "6.19.0",
+  "name": "PrismaClientKnownRequestError"
+}
+Product clothing-1 not found for swap, skipping seedSwap
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
