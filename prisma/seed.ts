@@ -1,6 +1,7 @@
 import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size, Brand } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import * as fs from 'fs';
+import * as crypto from 'crypto';
 
 const prisma = new PrismaClient();
 
@@ -201,6 +202,8 @@ async function seedProduct(): Promise<void> {
       // Prepare color
       // const colorCode = colorCodes[randomColorName] || "#000000"; // No longer needed
 
+
+
       try {
         const productData: any = {
           licensePlate: productCode,
@@ -220,7 +223,7 @@ async function seedProduct(): Promise<void> {
             connect: {
               name: randomColorData.name
             }
-          }
+          },
         };
 
         if (brand) {
@@ -285,7 +288,7 @@ async function seedSwap(): Promise<void> {
   const swap = await prisma.swap.create({
     data: {
       productLicensePlate: productCode,
-      buyerId: "1",
+      buyerId: (await prisma.customer.findFirst())?.customerId || "1",
       swapTime: new Date(),
     },
   });
@@ -480,7 +483,7 @@ async function seedSubCategories(): Promise<void> {
 
 async function seedColors(): Promise<void> {
   for (const c of allColors) {
-    const exists = await prisma.color.findUnique({ where: { name: c.name } });
+    const exists = await prisma.color.findFirst({ where: { name: c.name } });
     if (!exists) {
       await prisma.color.create({ data: { name: c.name, colorCode: c.code } });
     }
