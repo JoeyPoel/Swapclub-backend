@@ -79,7 +79,7 @@ export class GradingService {
         where: { name: product.color }
       });
       if (colorRecord) {
-        colorsConnection = { connect: [{ id: colorRecord.id }] };
+        colorsConnection = { connect: [{ id: colorRecord.name }] };
       }
     }
 
