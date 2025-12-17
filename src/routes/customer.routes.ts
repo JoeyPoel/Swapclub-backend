@@ -1,13 +1,21 @@
 import { Router } from "express";
-import {getCustomersHandler, deleteCustomerHandler, addCustomerHandler, editCustomerHandler} from "../controllers/customer.controller";
-import {CustomerLookupByWalletHandler } from "../controllers/customer.controller"
+import {CustomerController} from "../controllers/customer.controller";
 
-const router = Router();
+export class CustomerRoutes {
+    public router: Router;
+    private controller: CustomerController;
+    
+    constructor(controller: CustomerController) {
+        this.controller = controller;
+        this.router = Router();
+        this.initializeRoutes();
+    }
 
-router.get("/GetCustomerByWallet", CustomerLookupByWalletHandler);
-router.get("/getCustomers", getCustomersHandler);
-router.delete("/deleteCustomer", deleteCustomerHandler);
-router.post("/addCustomer", addCustomerHandler);
-router.put("/editCustomer", editCustomerHandler);
-
-export default router;
+    private initializeRoutes() {
+        this.router.get("/getCustomerByWallet", this.controller.CustomerLookupByWalletHandler);
+        this.router.get("/getCustomers", this.controller.getCustomersHandler);
+        this.router.delete("/deleteCustomer", this.controller.deleteCustomerHandler);
+        this.router.post("/addCustomer", this.controller.addCustomerHandler);
+        this.router.put("/editCustomer", this.controller.editCustomerHandler);
+    }
+}

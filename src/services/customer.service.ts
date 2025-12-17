@@ -43,6 +43,7 @@ export async function GetCustomerByWallet(input: CustomerLookupByWalletInput) {
   */
 
 export class CustomerService {
+  constructor(private customerRepository: CustomerRepository) {}
   public async getCustomers(input: string = "", start: number = 0, count: boolean = false) {
     const filters: any[] = [];
 
@@ -60,7 +61,7 @@ export class CustomerService {
         },
       });
     }
-    return customerRepository.getCustomers(count, filters, start);
+    return this.customerRepository.getCustomers(count, filters, start);
   }
   public async addCustomer(customerName: string, email: string, phoneNumber: string, walletNumber: string) {
     inputCheck(customerName, email, phoneNumber, walletNumber);
@@ -69,17 +70,17 @@ export class CustomerService {
 
     const wallet = await addWallet(walletNumber);
 
-    const newCustomer = customerRepository.addCustomer(customerName, email, phoneNumber, wallet.walletNumber, passwordHash);
+    const newCustomer = this.customerRepository.addCustomer(customerName, email, phoneNumber, wallet.walletNumber, passwordHash);
     await sendWelcomeEmail(email, customerName, password);
     return newCustomer;
 
   }
   public async editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
     inputCheck(customerName, email, phoneNumber, walletNumber);
-    return customerRepository.editCustomer(customerId, customerName, email, phoneNumber, walletNumber);
+    return this.customerRepository.editCustomer(customerId, customerName, email, phoneNumber, walletNumber);
   }
   public async deleteCustomer(customerId: string) {
-    return customerRepository.deleteCustomer(customerId);
+    return this.customerRepository.deleteCustomer(customerId);
   }
 
 }

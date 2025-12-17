@@ -22,4 +22,11 @@ export class PointActivityService implements PointActivityServiceInterface {
 
         return await this.pointActivityRepository.getActivitiesByWalletId(walletNumber);
     }
+    public async getTotalPointActivity(type: string): Promise<number> {
+            return  await this.pointActivityRepository.getTotalPointActivity(type);
+        } 
+    public async getPointActivityByWallet(walletNumber: string, type: string): Promise<number> { 
+        return await this.pointActivityRepository.getPointActivityByWallet(walletNumber, type);
+    }
+
 }
