@@ -49,9 +49,11 @@ describe('OpenAIService', () => {
 
     describe('askQuestion (AAA & BICEP)', () => {
 
-        // Happy Path
+        // Happy Path - The standard execution flow
         it('should return a valid answer when products are found', async () => {
-            // Arrange
+            // [ARRANGE]: Set up the precise conditions for the test.
+            // We define the inputs (question) and the expected outputs (mockKeywords, mockAnswer).
+            // We also configure our mock dependencies to behave exactly as we need them to for this scenario.
             const question = "Do you have any red t-shirts?";
             const mockKeywords = "red t-shirt";
             const mockAnswer = "Yes, we have a red t-shirt.";
@@ -60,12 +62,12 @@ describe('OpenAIService', () => {
             mockColorRepository.findAll.mockResolvedValue([{ name: 'Red' } as any]);
             mockSubCategoryRepository.findAll.mockResolvedValue([{ name: 'T-Shirts' } as any]);
 
-            // Mock Keyword Extraction
+            // Mocking the external OpenAI service to return structured data we can control.
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
                 choices: [{ message: { content: mockKeywords } }]
             });
 
-            // Mock Product Search
+            // Mocking the database response to simulate finding a matching product.
             const mockProducts = [{
                 name: 'Red Tee',
                 brand: { name: 'Nike' },
@@ -77,28 +79,31 @@ describe('OpenAIService', () => {
             }];
             mockProductRepository.getAllProducts.mockResolvedValue(mockProducts as any);
 
-            // Mock Final Answer Generation
+            // Mocking the final AI response generation.
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
                 choices: [{ message: { content: mockAnswer } }]
             });
 
-            // Act
+            // [ACT]: Execute the specific function we are testing.
+            // This is the trigger for the logic we set up in the Arrange phase.
             const result = await openAIService.askQuestion(question);
 
-            // Assert
+            // [ASSERT]: Verify that the result matches our expectations and that side effects (like service calls) happened correctly.
+            // We check if the return value is correct AND if the mocked dependencies were called with the expected arguments.
             expect(result).toBe(mockAnswer);
             expect(mockBrandRepository.findAll).toHaveBeenCalled();
             expect(mockColorRepository.findAll).toHaveBeenCalled();
             expect(mockSubCategoryRepository.findAll).toHaveBeenCalled();
-            expect(mockOpenAI.chat.completions.create).toHaveBeenCalledTimes(2);
+            expect(mockOpenAI.chat.completions.create).toHaveBeenCalledTimes(2); // Verified logic: Extraction + Generation calls
             expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(
                 undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, mockKeywords
             );
         });
 
-        // Boundary / B - Boundary: No matches found
+        // [BICEP] - Boundary: Testing edge cases on the boundaries of valid input/state.
+        // Here we test the "Zero Results" boundary - what happens when the DB is empty?
         it('should handle cases where no products are found', async () => {
-            // Arrange
+            // [ARRANGE]
             const question = "Do you have a spaceship?";
 
             mockBrandRepository.findAll.mockResolvedValue([]);
@@ -109,33 +114,37 @@ describe('OpenAIService', () => {
                 choices: [{ message: { content: "spaceship" } }]
             });
 
+            // Boundary Condition: Repository returns an empty array.
             mockProductRepository.getAllProducts.mockResolvedValue([]);
 
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
                 choices: [{ message: { content: "No, we don't have that." } }]
             });
 
-            // Act
+            // [ACT]
             const result = await openAIService.askQuestion(question);
 
-            // Assert
+            // [ASSERT]
             expect(result).toBe("No, we don't have that.");
-            // Check that context passed contained NO_MATCHING_PRODUCTS_FOUND (implicit via formatProductContext logic, but verified by flow)
         });
 
-        // Error / E - Error: External service failure
+        // [BICEP] - Error: Forcing error conditions to verify robust handling.
+        // We simulate an external failure (DB or API error) to ensure the service fails gracefully or throws the expected error.
         it('should throw an error if OpenAI fails', async () => {
-            // Arrange
+            // [ARRANGE]
             const question = "Hello";
+            // Forcing an error in a dependency
             mockBrandRepository.findAll.mockRejectedValue(new Error("DB Error"));
 
-            // Act & Assert
+            // [ACT] & [ASSERT]
+            // We verify that the service catches the internal error and re-throws a standardized application error.
             await expect(openAIService.askQuestion(question)).rejects.toThrow("Failed to process chat request.");
         });
 
-        // Cross-check / C - Cross-check: Verify sanitization
+        // [BICEP] - Cross-check: Verifying logic using other means or checking internal transformations.
+        // Here we cross-check that the 'cleanKeywords' utility was actually applied to the input before it hit the repository.
         it('should clean keywords before searching', async () => {
-            // Arrange
+            // [ARRANGE]
             const question = "Search";
             const dirtyKeywords = "  dirty, keywords  ";
 
@@ -143,6 +152,7 @@ describe('OpenAIService', () => {
             mockColorRepository.findAll.mockResolvedValue([]);
             mockSubCategoryRepository.findAll.mockResolvedValue([]);
 
+            // We return "dirty" data from the first AI step
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
                 choices: [{ message: { content: dirtyKeywords } }]
             });
@@ -152,12 +162,12 @@ describe('OpenAIService', () => {
                 choices: [{ message: { content: "Response" } }]
             });
 
-            // Act
+            // [ACT]
             await openAIService.askQuestion(question);
 
-            // Assert
-            // "dirty keywords" is the expected result after cleanKeywords("  dirty, keywords  ")
-            // Expecting implementation to use the cleaned version
+            // [ASSERT]
+            // We Verify that the repository was called with the CLEANED version ("dirty keywords"), not the original ("  dirty, keywords  ").
+            // This confirms the internal data processing logic works as intended.
             expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(
                 undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, "dirty keywords"
             );
