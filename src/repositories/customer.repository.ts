@@ -14,7 +14,16 @@ export class CustomerRepository implements CustomerRepositoryInterface {
 
     getCustomerById(id: string): Promise<Customer | null> {
         try {
-            return prisma.customer.findUnique({where: {customerId: id}})
+            return prisma.customer.findUnique({
+                where: {customerId: id},
+                include: {
+                    wallet: {
+                        select: {
+                            points: true,
+                        },
+                    },
+                },
+            })
         } catch (error) {
             throw new InternalServerError("Failed to retrieve customer by customerId!")
         }
