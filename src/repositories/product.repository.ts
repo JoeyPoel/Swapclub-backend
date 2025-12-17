@@ -1,8 +1,7 @@
-import { Product, Status } from "@prisma/client";
+import { Category, Condition, Gender, Product, Size, Grade, Brand, SubCategory, Color, Status } from "@prisma/client";
 import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
-import { Category, Condition, Gender, Product, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
 
 export class ProductRepository implements ProductRepositoryInterface {
     /**
@@ -23,9 +22,14 @@ export class ProductRepository implements ProductRepositoryInterface {
         try {
             const where: any = {
                 category: category || undefined,
-                condition: condition || undefined,
                 size: size || undefined,
             };
+
+            if (condition) {
+                where.grade = {
+                    condition: condition
+                };
+            }
 
             if (color) {
                 const colors = (Array.isArray(color) ? color : [color]).filter((c: any) => c && c !== "");
@@ -110,8 +114,8 @@ export class ProductRepository implements ProductRepositoryInterface {
             await prisma.product.update({
                 data: {
                     status: Status.LISTEDFORSALE,
-                } ,
-                where: { licensePlate: productData.licensePlate}
+                },
+                where: { licensePlate: productData.licensePlate }
             })
             return true;
         }
