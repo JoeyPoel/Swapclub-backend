@@ -63,10 +63,19 @@ export class ProductRepository implements ProductRepositoryInterface {
             }
 
             if (keyword) {
-                where.OR = [
-                    { name: { contains: keyword, mode: 'insensitive' } },
-                    { brand: { name: { contains: keyword, mode: 'insensitive' } } }
-                ];
+                const terms = keyword.trim().split(/\s+/);
+                if (terms.length > 0) {
+                    where.AND = [
+                        ...(where.AND || []),
+                        ...terms.map(term => ({
+                            OR: [
+                                { name: { contains: term, mode: 'insensitive' } },
+                                { brand: { name: { contains: term, mode: 'insensitive' } } },
+                                { description: { contains: term, mode: 'insensitive' } } // Added description for better reach
+                            ]
+                        }))
+                    ];
+                }
             }
 
             return await prisma.product.findMany({
