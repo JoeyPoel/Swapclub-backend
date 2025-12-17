@@ -1,10 +1,16 @@
 import OpenAI from "openai";
 import { ProductRepository } from "../repositories/product.repository";
+import { BrandRepository } from "../repositories/brand.repository";
+import { ColorRepository } from "../repositories/color.repository";
+import { SubCategoryRepository } from "../repositories/subcategory.repository";
 import { Product } from "@prisma/client";
 
 export class OpenAIService {
     private openai: OpenAI;
     private productRepository: ProductRepository;
+    private brandRepository: BrandRepository;
+    private colorRepository: ColorRepository;
+    private subCategoryRepository: SubCategoryRepository;
 
     constructor() {
         if (!process.env.OPENAI_API_KEY) {
@@ -14,6 +20,9 @@ export class OpenAIService {
             apiKey: process.env.OPENAI_API_KEY,
         });
         this.productRepository = new ProductRepository();
+        this.brandRepository = new BrandRepository();
+        this.colorRepository = new ColorRepository();
+        this.subCategoryRepository = new SubCategoryRepository();
     }
 
     /**
@@ -31,14 +40,39 @@ export class OpenAIService {
             // OR: Fetch a list of available products and context inject.
 
             // 1. IMPROVED: Use OpenAI to extract keywords first
+            // Inject valid brands and colors to help extraction (RAG for Extraction)
+            const allBrands = await this.brandRepository.findAll();
+            const allColors = await this.colorRepository.findAll();
+            const allSubCategories = await this.subCategoryRepository.findAll();
+
+            const validBrands = allBrands.map(b => b.name).join(", ");
+            const validColors = allColors.map(c => c.name).join(", ");
+            const validSubCategories = allSubCategories.map(s => s.name).join(", ");
+            const validCategories = "Clothing, Shoes, Accessories, Books and Games, Cosmetics, House Items, Kids";
+
             const keywordExtraction = await this.openai.chat.completions.create({
                 messages: [
-                    { role: "system", content: "Extract the most important search keywords from the user's question about clothing products."
-                        + "Return ONLY the keywords separated by spaces. Do NOT use commas or other punctuation." +
-                        "If no specific product is mentioned, return empty string." },
+                    {
+                        role: "system", content: `Extract the most important search keywords (like brand, color, or product type) from the user's question. 
+                        
+                        Context:
+                        Valid Brands in Database: ${validBrands}
+                        Valid Colors in Database: ${validColors}
+                        Valid Product Types (SubCategories): ${validSubCategories}
+                        Valid Categories: ${validCategories}
+                        
+                        Instructions:
+                        - Return ONLY the keywords separated by spaces. 
+                        - Do NOT use commas. 
+                        - If the user mentions a known brand, color, or product type, prioritize using the exact name from the list.
+                        - Exclude generic words like "color", "price", "cost", "size", "information", "products", "item", "show", "me", "brands", "there".
+                        - Example: 'adidas sweater color' -> 'adidas sweater'
+                        - Example: 'which brands are there sweaters' -> 'sweaters'
+                        - If no specific product is mentioned, return empty string.`
+                    },
                     { role: "user", content: question },
                 ],
-                model: "gpt-3.5-turbo",
+                model: "gpt-4o-mini",
             });
 
             let keywords = keywordExtraction.choices[0].message.content?.trim() || "";
@@ -81,6 +115,8 @@ export class OpenAIService {
                 }).join("\n");
             }
 
+            console.log(`[OpenAI] Generated Context:\n${productContext}`);
+
             const systemPrompt = `You are a helpful and enthusiastic assistant for "Swap Club", a marketplace for swapping clothing items.
             
             Context:
@@ -89,8 +125,9 @@ export class OpenAIService {
             
             Important Instructions:
             1. Use ONLY the products provided in the list above to answer the question.
-            2. If the context says matches "NO_MATCHING_PRODUCTS_FOUND", you MUST state that no products were found. Do NOT invent products. Do NOT list generic prices.
-            3. Be concise and friendly.`;
+            2. When listing products, use the EXACT description provided in the context. Do not summarize, rewrite, or assume the type of clothing (e.g. do not change "clothing" to "sweater" unless explicitly stated).
+            3. If the context says matches "NO_MATCHING_PRODUCTS_FOUND", you MUST state that no products were found. Do NOT invent products. Do NOT list generic prices.
+            4. Be concise and friendly.`;
 
             const completion = await this.openai.chat.completions.create({
                 messages: [

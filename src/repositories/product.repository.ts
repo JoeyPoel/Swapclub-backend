@@ -71,7 +71,9 @@ export class ProductRepository implements ProductRepositoryInterface {
                             OR: [
                                 { name: { contains: term, mode: 'insensitive' } },
                                 { brand: { name: { contains: term, mode: 'insensitive' } } },
-                                { description: { contains: term, mode: 'insensitive' } } // Added description for better reach
+                                { description: { contains: term, mode: 'insensitive' } },
+                                { subCategory: { name: { contains: term, mode: 'insensitive' } } },
+                                { category: { contains: term, mode: 'insensitive' } }
                             ]
                         }))
                     ];
