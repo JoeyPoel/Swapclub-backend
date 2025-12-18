@@ -1,11 +1,12 @@
 import prisma from "../config/prisma";
 import {Customer} from "@prisma/client";
 import {CustomerRepository} from "../repositories/customer.repository";
-import {InternalServerError} from "../errors/AppError";
+import {InternalServerError, NotFoundError} from "../errors/AppError";
 import bcrypt from "bcryptjs";
 import { createJWT } from "../middlewares/jwt";
 import nodemailer from "nodemailer";
 import { Actor } from "../types/actor";
+import {CustomerProfileDto, CustomerWithWallet, toCustomerProfileDto} from "../dto/customer.profile.dto";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -117,8 +118,14 @@ export const CustomerLogin = {
         return { token, customer };
     },
 
-    getProfile: async (customerId: string): Promise<Customer | null> => {
-        return await customerRepository.getCustomerById(customerId);
+    getProfile: async (customerId: string): Promise<CustomerProfileDto> => {
+        const customer: CustomerWithWallet | null = await customerRepository.getCustomerById(customerId);
+
+        if (!customer) {
+            throw new NotFoundError("No customer found");
+        }
+
+        return toCustomerProfileDto(customer);
     },
 };
 
