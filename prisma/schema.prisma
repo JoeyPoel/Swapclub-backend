@@ -209,13 +209,15 @@ model LikedProduct {
 }
 
 model Event {
-  id          String   @id @default(uuid())
-  title       String
-  description String?
-  startTime   DateTime
-  endTime     DateTime
-  location    String
-  imageUrl    String
+  id              String   @id @default(uuid())
+  title           String
+  aboutText       String?
+  startTime       DateTime
+  endTime         DateTime
+  location        String
+  imageUrl        String
+  mapsUrl         String?
+  registrationUrl String?
 }
 
 model SubCategory {

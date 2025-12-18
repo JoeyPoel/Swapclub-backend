@@ -211,3 +211,62 @@ Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
 Grades are now seeded within seedProduct.
 PointActivities created.
 Events created.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+/Users/abdullahdasar/IdeaProjects/UpdateEventsBackend/swapclub/prisma/seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
