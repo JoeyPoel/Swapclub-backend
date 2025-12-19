@@ -2,7 +2,7 @@ import {CustomerRepositoryInterface} from "./interfaces/customer.repository.inte
 import {Customer} from "@prisma/client";
 import prisma from "../config/prisma";
 import {InternalServerError} from "../errors/AppError";
-import { CustomerWithWallet } from "../dto/customer.profile.dto";
+import {CustomerWithWallet} from "../dto/customer.profile.dto";
 
 export class CustomerRepository implements CustomerRepositoryInterface {
     getCustomerByEmail(email: string): Promise<Customer | null> {
@@ -54,6 +54,24 @@ export class CustomerRepository implements CustomerRepositoryInterface {
   });
   return newCustomer;
 }
+async newAddCustomer(
+    customerName: string,
+    email: string,
+    phoneNumber: string | null,
+    walletNumber: string,
+    passwordHash: string
+) {
+    return await prisma.customer.create({
+            data: {
+                customerName: customerName,
+                email: email,
+                phoneNumber: phoneNumber,
+                walletNumber: walletNumber,
+                passwordHash: passwordHash,
+            }
+        });
+}
+
 async editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   const updatedCustomer = await prisma.customer.update({
     where: { customerId: customerId },
