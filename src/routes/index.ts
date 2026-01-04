@@ -14,6 +14,8 @@ import { EventController } from "../controllers/event.controller";
 import { EventRoutes } from "./event.routes";
 import { SubCategoryController } from "../controllers/subcategory.controller";
 import { SubCategoryRoutes } from "./subcategory.routes";
+import { SwapRoutes } from "./swap.routes";
+import { SwapController } from "../controllers/swap.controller";
 import { ColorController } from "../controllers/color.controller";
 import { ColorRoutes } from "./color.routes";
 import { BrandController } from "../controllers/brand.controller";
@@ -28,6 +30,7 @@ export interface ServerDependencies {
     likeController: LikeController;
     eventController: EventController;
     subCategoryController: SubCategoryController;
+    swapController: SwapController;
     colorController: ColorController;
     brandController: BrandController;
     customerController: CustomerController;
@@ -53,6 +56,7 @@ export class RouteHandler {
         router.use("/likes", new LikeRoutes(serverDependencies.likeController).router);
         router.use("/events", new EventRoutes(serverDependencies.eventController).router);
         router.use("/subcategories", new SubCategoryRoutes(serverDependencies.subCategoryController).router);
+        router.use("/swaps", new SwapRoutes(serverDependencies.swapController).router);
         router.use("/colors", new ColorRoutes(serverDependencies.colorController).router);
         router.use("/brands", new BrandRoutes(serverDependencies.brandController).router);
         router.use("/point-activity", new PointActivityRoutes(serverDependencies.pointActivityController).router);
