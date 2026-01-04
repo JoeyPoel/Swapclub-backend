@@ -24,6 +24,12 @@ import { ColorRepository } from "./repositories/color.repository";
 import { ColorController } from "./controllers/color.controller";
 import { BrandRepository } from "./repositories/brand.repository";
 import { BrandController } from "./controllers/brand.controller";
+import { CustomerController } from "./controllers/customer.controller";
+import { CustomerRepository } from "./repositories/customer.repository";
+import { CustomerService } from "./services/customer.service";
+import { SwapController } from "./controllers/swap.controller";
+import { SwapRepository } from "./repositories/swap.repository";
+import { SwapService } from "./services/swap.service";
 import morgan from "morgan";
 import { VERBOSE_LOGGING } from "./config/env";
 
@@ -34,6 +40,10 @@ const app = express();
 const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
 const pointActivityController = new PointActivityController(pointActivityService);
+
+const customerRepository = new CustomerRepository();
+const customerService = new CustomerService(customerRepository);
+const customerController = new CustomerController(customerService);
 
 const gradeRepository = new GradeRepository()
 const gradeService = new GradingService(gradeRepository);
@@ -54,16 +64,20 @@ const eventController = new EventController(eventService);
 const subCategoryRepository = new SubCategoryRepository();
 const subCategoryController = new SubCategoryController(subCategoryRepository);
 
+const swapRepository = new SwapRepository();
+const swapService = new SwapService(swapRepository);
+const swapController = new SwapController(swapService);
+
 const colorRepository = new ColorRepository();
 const colorController = new ColorController(colorRepository);
 
 const brandRepository = new BrandRepository();
 const brandController = new BrandController(brandRepository);
 
-const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController };
+const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController, customerController, swapController };
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json()); 
 
 // conditional request logging for development/verbose troubleshooting
 if (VERBOSE_LOGGING) {
