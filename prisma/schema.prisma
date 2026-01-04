@@ -27,17 +27,17 @@ model Customer {
   customerId   String         @id @default(uuid())
   customerName String
   passwordHash String
-  email        String @unique
-  phoneNumber  String? @unique
-  dateCreated  DateTime @default(now())
-  walletNumber String @unique
-  wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
+  email        String         @unique
+  phoneNumber  String?        @unique
+  dateCreated  DateTime       @default(now())
+  walletNumber String         @unique
+  wallet       Wallet         @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
   swaps        Swap[]
   likes        LikedProduct[]
 }
 
 model Wallet {
-  walletNumber    String @id @default(uuid())
+  walletNumber    String          @id @default(uuid())
   points          Int
   customer        Customer?
   pointActivities PointActivity[]
@@ -210,13 +210,15 @@ model LikedProduct {
 }
 
 model Event {
-  id          String   @id @default(uuid())
-  title       String
-  description String?
-  startTime   DateTime
-  endTime     DateTime
-  location    String
-  imageUrl    String
+  id              String   @id @default(uuid())
+  title           String
+  aboutText       String?
+  startTime       DateTime
+  endTime         DateTime
+  location        String
+  imageUrl        String
+  mapsUrl         String?
+  registrationUrl String?
 }
 
 model SubCategory {
@@ -227,15 +229,14 @@ model SubCategory {
 }
 
 model Color {
-  id        String    @id @default(uuid())
-  name      String
+  name      String    @id
   colorCode String
   products  Product[]
 }
 
 model Brand {
-  id       String     @id @default(uuid())
-  name     String
-  products Product[]
+  id        String    @id @default(uuid())
+  name      String
+  products  Product[]
   brandTier BrandTier
 }

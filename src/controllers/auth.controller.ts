@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { loginUser } from "../services/auth.service";
 import { CustomerLogin } from "../services/customer.service";
 import {InternalServerError} from "../errors/AppError";
-import {CustomerAuthRequest} from "../middlewares/auth";
+import { CustomerProfileDto } from "../dto/customer.profile.dto";
 
 /**
  * @author Joris Mioulet
@@ -52,25 +52,32 @@ export const CustomerLoginHandler = {
         }
     },
 
-    getCustomer: async (req: CustomerAuthRequest, res: Response) => {
+    getCustomer: async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const customerId = (req as any).user?.id;
+            const customerId: string | undefined = req.user?.sub;
 
             if (!customerId) {
-                // return res.status(401).json({ error: "Not authorized" });
-                return
+                return res.status(401).json({ error: "No customerId found" });
             }
 
-            const customer = await CustomerLogin.getProfile(customerId);
-
-            if (!customer) {
-                return res.status(404).json({ error: "Customer not found" });
-            }
+            const customer: CustomerProfileDto = await CustomerLogin.getProfile(customerId);
 
             return res.json(customer);
-
-        } catch (error: any) {
-            return res.status(400).json({ error: error.message });
+        } catch(err) {
+            next(err);
         }
     },
 };
+
+export async function me(req: Request, res: Response) {
+    if (!req.user) {
+        return res.json(null);
+    }
+
+    return res.json({
+      id: req.user.sub,
+      type: req.user.type,
+      email: req.user.email,
+      permissionLevel: req.user.permissionLevel,
+    });
+  }

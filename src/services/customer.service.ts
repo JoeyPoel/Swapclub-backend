@@ -4,7 +4,11 @@ import { CustomerRepository } from "../repositories/customer.repository";
 import { InternalServerError } from "../errors/AppError";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import { createJWT } from "../middlewares/jwt";
 import nodemailer from "nodemailer";
+import { Actor } from "../types/actor";
+import {CustomerProfileDto, CustomerWithWallet, toCustomerProfileDto} from "../dto/customer.profile.dto";
+import {randomUUID} from "node:crypto";
 
 const customerRepository = new CustomerRepository();
 
@@ -110,6 +114,32 @@ export class CustomerService {
     return this.customerRepository.deleteCustomer(customerId);
   }
 }
+export async function newAddCustomer(
+    customerName: string,
+    email: string,
+    password: string,
+    phoneNumber?: string | null
+) {
+    await newInputCheck(customerName, email, password);
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const walletNumber = randomUUID();
+
+    const wallet = await addWallet(walletNumber);
+
+    const newCustomer = await customerRepository.newAddCustomer(
+        customerName,
+        email,
+        phoneNumber ?? null,
+        wallet.walletNumber,
+        passwordHash
+    );
+
+    await sendWelcomeEmail(email, customerName, password);
+
+    return newCustomer;
+}
 export const CustomerLogin = {
   login: async ({
     email,
@@ -143,6 +173,7 @@ export const CustomerLogin = {
     return await customerRepository.getCustomerById(customerId);
   },
 };
+
 async function addWallet(walletNumber: string) {
   try {
     const existingWallet = await prisma.wallet.findUnique({

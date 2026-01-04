@@ -14,7 +14,7 @@ CREATE TYPE "Size" AS ENUM ('XS', 'S', 'M', 'L', 'XL', 'XXL');
 CREATE TYPE "Condition" AS ENUM ('LIKE_NEW', 'NEW', 'WORN', 'USED');
 
 -- CreateEnum
-CREATE TYPE "Status" AS ENUM ('IN_STOCK', 'SOLD');
+CREATE TYPE "Status" AS ENUM ('IN_STOCK', 'SOLD', 'UNGRADED', 'GRADED', 'LISTEDFORSALE');
 
 -- CreateEnum
 CREATE TYPE "DefectLevel" AS ENUM ('NONE', 'MINOR', 'MAJOR');
@@ -45,7 +45,7 @@ CREATE TABLE "Customer" (
     "customerName" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
     "email" TEXT NOT NULL,
-    "phoneNumber" INTEGER NOT NULL,
+    "phoneNumber" TEXT,
     "dateCreated" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "walletNumber" TEXT NOT NULL,
 
@@ -75,17 +75,17 @@ CREATE TABLE "PointActivity" (
 -- CreateTable
 CREATE TABLE "Product" (
     "licensePlate" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
+    "name" TEXT,
     "description" TEXT,
-    "brand" TEXT,
     "gender" TEXT NOT NULL,
-    "size" TEXT NOT NULL,
+    "size" TEXT,
     "category" TEXT NOT NULL,
-    "color" TEXT,
+    "subCategoryId" TEXT,
+    "brandId" TEXT,
     "pictures" TEXT[],
     "price" INTEGER NOT NULL,
     "status" "Status" NOT NULL,
-    "address" TEXT NOT NULL,
+    "address" TEXT,
     "walletNumber" TEXT NOT NULL,
     "gradedBy" TEXT,
 
@@ -126,12 +126,12 @@ CREATE TABLE "Swap" (
 );
 
 -- CreateTable
-CREATE TABLE "Like" (
-    "userId" TEXT NOT NULL,
+CREATE TABLE "LikedProduct" (
+    "customerId" TEXT NOT NULL,
     "productLicensePlate" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT "Like_pkey" PRIMARY KEY ("userId","productLicensePlate")
+    CONSTRAINT "LikedProduct_pkey" PRIMARY KEY ("customerId","productLicensePlate")
 );
 
 -- CreateTable
@@ -145,6 +145,40 @@ CREATE TABLE "Event" (
     "imageUrl" TEXT NOT NULL,
 
     CONSTRAINT "Event_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "SubCategory" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "category" "Category" NOT NULL,
+
+    CONSTRAINT "SubCategory_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Color" (
+    "name" TEXT NOT NULL,
+    "colorCode" TEXT NOT NULL,
+
+    CONSTRAINT "Color_pkey" PRIMARY KEY ("name")
+);
+
+-- CreateTable
+CREATE TABLE "Brand" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "brandTier" "BrandTier" NOT NULL,
+
+    CONSTRAINT "Brand_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "_ColorToProduct" (
+    "A" TEXT NOT NULL,
+    "B" TEXT NOT NULL,
+
+    CONSTRAINT "_ColorToProduct_AB_pkey" PRIMARY KEY ("A","B")
 );
 
 -- CreateIndex
@@ -162,11 +196,20 @@ CREATE UNIQUE INDEX "Customer_walletNumber_key" ON "Customer"("walletNumber");
 -- CreateIndex
 CREATE UNIQUE INDEX "Grade_productLicensePlate_key" ON "Grade"("productLicensePlate");
 
+-- CreateIndex
+CREATE INDEX "_ColorToProduct_B_index" ON "_ColorToProduct"("B");
+
 -- AddForeignKey
 ALTER TABLE "Customer" ADD CONSTRAINT "Customer_walletNumber_fkey" FOREIGN KEY ("walletNumber") REFERENCES "Wallet"("walletNumber") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "PointActivity" ADD CONSTRAINT "PointActivity_walletNumber_fkey" FOREIGN KEY ("walletNumber") REFERENCES "Wallet"("walletNumber") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Product" ADD CONSTRAINT "Product_subCategoryId_fkey" FOREIGN KEY ("subCategoryId") REFERENCES "SubCategory"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Product" ADD CONSTRAINT "Product_brandId_fkey" FOREIGN KEY ("brandId") REFERENCES "Brand"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Product" ADD CONSTRAINT "Product_walletNumber_fkey" FOREIGN KEY ("walletNumber") REFERENCES "Wallet"("walletNumber") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -190,7 +233,13 @@ ALTER TABLE "Swap" ADD CONSTRAINT "Swap_productLicensePlate_fkey" FOREIGN KEY ("
 ALTER TABLE "Swap" ADD CONSTRAINT "Swap_buyerId_fkey" FOREIGN KEY ("buyerId") REFERENCES "Customer"("customerId") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Like" ADD CONSTRAINT "Like_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("userId") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "LikedProduct" ADD CONSTRAINT "LikedProduct_customerId_fkey" FOREIGN KEY ("customerId") REFERENCES "Customer"("customerId") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Like" ADD CONSTRAINT "Like_productLicensePlate_fkey" FOREIGN KEY ("productLicensePlate") REFERENCES "Product"("licensePlate") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "LikedProduct" ADD CONSTRAINT "LikedProduct_productLicensePlate_fkey" FOREIGN KEY ("productLicensePlate") REFERENCES "Product"("licensePlate") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_ColorToProduct" ADD CONSTRAINT "_ColorToProduct_A_fkey" FOREIGN KEY ("A") REFERENCES "Color"("name") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_ColorToProduct" ADD CONSTRAINT "_ColorToProduct_B_fkey" FOREIGN KEY ("B") REFERENCES "Product"("licensePlate") ON DELETE CASCADE ON UPDATE CASCADE;

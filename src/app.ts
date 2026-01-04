@@ -7,7 +7,6 @@ import { PointActivityService } from "./services/pointActivity.service";
 import { PointActivityController } from "./controllers/pointActivity.controller";
 import { ProductService } from "./services/product.service";
 import { ProductController } from "./controllers/product.controller";
-import prisma from "./config/prisma";
 import { GradeController } from "./controllers/grade.controller";
 import { GradingService } from "./services/grade.service";
 import { GradeRepository } from "./repositories/grade.repository";

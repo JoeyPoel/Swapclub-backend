@@ -344,13 +344,13 @@ async function seedProduct(): Promise<void> {
       }
 
       // Prepare color
-      const colorCode = colorCodes[randomColorName] || "#000000";
+      // const colorCode = colorCodes[randomColorName] || "#000000"; // No longer needed
 
       try {
         const productData: any = {
           licensePlate: productCode,
           name: productName,
-          description: `This is a unique ${randomColorName.toLowerCase()} ${category.toLowerCase()} from ${randomBrandName}.`,
+          description: `This is a unique ${randomColorData.name.toLowerCase()} ${category.toLowerCase()} from ${randomBrandName}.`,
           gradedBy: "1",
           price: randomPrice,
           pictures: [
@@ -480,19 +480,19 @@ async function seedPointActivities(): Promise<void> {
 }
 
 async function seedEvents(): Promise<void> {
-  const existingEvents = await prisma.event.findMany();
+    const existingEvents = await prisma.event.findMany();
 
-  if (existingEvents.length > 0) {
-    log("Events already exist, skipping seed");
-    return;
-  }
+    if (existingEvents.length > 0) {
+        log("Events already exist, skipping seed");
+        return;
+    }
 
-  const now = new Date();
-  const nextWeek = new Date();
-  nextWeek.setDate(now.getDate() + 7);
+    const now = new Date();
+    const nextWeek = new Date();
+    nextWeek.setDate(now.getDate() + 7);
 
-  const twoWeeks = new Date();
-  twoWeeks.setDate(now.getDate() + 14);
+    const twoWeeks = new Date();
+    twoWeeks.setDate(now.getDate() + 14);
 
   await prisma.event.createMany({
     data: [
@@ -565,7 +565,7 @@ async function seedEvents(): Promise<void> {
     ],
   });
 
-  log("Events created.");
+    log("Events created.");
 }
 
 async function seedSubCategories(): Promise<void> {
@@ -718,21 +718,8 @@ async function seedSubCategories(): Promise<void> {
 }
 
 async function seedColors(): Promise<void> {
-  // Using the new colorCodes map to keep things consistent
-  const colorsData = [
-    { name: "Lavender", code: "#E6E6FA" },
-    { name: "Blue", code: "#0000FF" },
-    { name: "Pink", code: "#FFC0CB" },
-    { name: "Mint", code: "#98FF98" },
-    { name: "Green", code: "#008000" },
-    { name: "Red", code: "#FF0000" },
-    { name: "Yellow", code: "#FFFF00" },
-    { name: "Gray", code: "#808080" },
-    { name: "GrayBlue", code: "#8A9EA8" },
-  ];
-
-  for (const c of colorsData) {
-    const exists = await prisma.color.findFirst({ where: { name: c.name } });
+  for (const c of allColors) {
+    const exists = await prisma.color.findUnique({ where: { name: c.name } });
     if (!exists) {
       await prisma.color.create({ data: { name: c.name, colorCode: c.code } });
     }

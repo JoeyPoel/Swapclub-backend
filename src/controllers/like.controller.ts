@@ -22,7 +22,7 @@ export class LikeController {
     public toggleLike = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
             const { id } = req.params; // productLicensePlate
-            const customerId = (req as any).user?.id;
+            const customerId = (req as any).user?.sub;
 
             if (!customerId) {
                 throw new BadRequestError("User not authorized");

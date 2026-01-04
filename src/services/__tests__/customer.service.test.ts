@@ -1,4 +1,4 @@
-import { GetCustomerByWallet } from "../../services/customer.service";
+import { GetCustomerByWallet } from "../customer.service";
 
 //mock the prisma client
 jest.mock("../../config/prisma", () => {

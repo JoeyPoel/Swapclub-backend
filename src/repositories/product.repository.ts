@@ -23,9 +23,14 @@ export class ProductRepository implements ProductRepositoryInterface {
         try {
             const where: any = {
                 category: category || undefined,
-                condition: condition || undefined,
                 size: size || undefined,
             };
+
+            if (condition) {
+                where.grade = {
+                    condition: condition
+                };
+            }
 
             if (color) {
                 const colors = (Array.isArray(color) ? color : [color]).filter((c: any) => c && c !== "");
