@@ -26,8 +26,9 @@ export class PointActivityController {
     }
     public getTotalPointActivityHandler = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
-              const type = req.query.type as string;
-            const pointActivityType = type === 'CONTRIBUTION' ? PointActivityType.CONTRIBUTION : type === 'BONUS' ? PointActivityType.BONUS : PointActivityType.CLAIM; 
+            const type = req.query.type as string;
+            const types = type.split(",") ?? [];
+            const pointActivityType: PointActivityType[] = types.map(t => t as PointActivityType);
             const totalPoints: number = await this.pointActivityService.getTotalPointActivity(pointActivityType);
             res.status(200).json({ totalPoints });
         } catch (err) {
@@ -40,9 +41,10 @@ export class PointActivityController {
         try {
             const walletNumber: string = req.query.walletNumber as string;
             const type = req.query.type as string;
-            const pointActivityType = type === 'CONTRIBUTION' ? PointActivityType.CONTRIBUTION : type === 'BONUS' ? PointActivityType.BONUS : PointActivityType.CLAIM; 
-            const pointsSpent: number = await this.pointActivityService.getPointActivityByWallet(walletNumber, pointActivityType);
-            res.status(200).json({ pointsSpent });
+            const types = type.split(",") ?? [];
+            const pointActivityType: PointActivityType[] = types.map(t => t as PointActivityType);
+            const totalPoints: number = await this.pointActivityService.getPointActivityByWallet(walletNumber, pointActivityType);
+            res.status(200).json({totalPoints});
         } catch (err) {
             next(err);
         }

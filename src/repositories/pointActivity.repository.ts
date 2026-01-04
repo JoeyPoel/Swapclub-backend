@@ -22,10 +22,12 @@ export class PointActivityRepository implements PointActivityRepositoryInterface
         }
     }
 
-    public async getTotalPointActivity(type: PointActivityType): Promise<number> {
+    public async getTotalPointActivity(type: PointActivityType[]): Promise<number> {
         try {
             const result = await prisma.pointActivity.aggregate({
-                where: {type: type === PointActivityType.CONTRIBUTION ? {in: [PointActivityType.CONTRIBUTION, PointActivityType.BONUS]} : type },
+                where: {
+                    type: type ? { in: Array.isArray(type) ? type : [type] } : undefined,
+                },
                 _sum: { points: true }
             });
             return result._sum.points || 0;
@@ -35,10 +37,13 @@ export class PointActivityRepository implements PointActivityRepositoryInterface
     }
 
 
-    public async getPointActivityByWallet(walletNumber: string, type: PointActivityType): Promise<number> {
+    public async getPointActivityByWallet(walletNumber: string, type: PointActivityType[]): Promise<number> {
         try {
             const result = await prisma.pointActivity.aggregate({
-                where: {walletNumber: walletNumber,  type: type === PointActivityType.CONTRIBUTION ? {in: [PointActivityType.CONTRIBUTION, PointActivityType.BONUS]} : type },
+                where: {
+                    walletNumber: walletNumber,
+                    type: type ? { in: Array.isArray(type) ? type : [type] } : undefined,
+                },
                 _sum: { points: true }
             });
             return result._sum.points || 0;
@@ -46,6 +51,4 @@ export class PointActivityRepository implements PointActivityRepositoryInterface
             throw new InternalServerError("Failed to retrieve point activity by wallet.")
         }
     }
-
-
 }
