@@ -15,21 +15,31 @@ public getCustomersHandler = async (
   try {
     const input = req.query.input || "";
     const start = req.query.start || 0; 
-    const countMode = req.query.count === "true";
-    const result = await this.customerService.getCustomers(input as string, Number(start), countMode);
+    const result = await this.customerService.getCustomers(input as string, Number(start));
      if (Array.isArray(result)) {
       for (const customer of result) {
         const points = await walletService.getWalletPointsById(customer.walletNumber);
-        (customer as any).points = points ?? 0; // add the field safely
+        (customer as any).points = points ?? 0; 
       }
-    } else {
-      console.log("Count:", result);
     }
 
     res.json(result);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "An error occurred while fetching customers." });
+  }
+}
+public getCustomerCountHandler = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const input = req.query.input || "";
+    const count = await this.customerService.getCustomerCount(input as string);
+    res.json({ count });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "An error occurred while fetching customer count." });
   }
 }
 public CustomerLookupByWalletHandler = async (

@@ -13,9 +13,10 @@ export class CustomerRoutes {
 
     private initializeRoutes() {
         this.router.get("/getCustomerByWallet", this.controller.CustomerLookupByWalletHandler);
-        this.router.get("/getCustomers", this.controller.getCustomersHandler);
-        this.router.delete("/deleteCustomer", this.controller.deleteCustomerHandler);
-        this.router.post("/addCustomer", this.controller.addCustomerHandler);
-        this.router.put("/editCustomer", this.controller.editCustomerHandler);
+        this.router.get("/get", this.controller.getCustomersHandler);
+        this.router.get("/count", this.controller.getCustomerCountHandler);
+        this.router.delete("/delete", this.controller.deleteCustomerHandler);
+        this.router.post("/add", this.controller.addCustomerHandler);
+        this.router.put("/edit", this.controller.editCustomerHandler);
     }
-}
+} 
