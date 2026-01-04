@@ -1,4 +1,4 @@
-import { PointActivity, PointActivityType } from "@prisma/client";
+import { PointActivity } from "@prisma/client";
 import { PointActivityRepositoryInterface } from "../repositories/interfaces/pointActivity.repository.interface"
 import { PointActivityServiceInterface } from "./interfaces/pointActivity.service.interface"
 import { BadRequestError } from "../errors/AppError";
@@ -22,11 +22,4 @@ export class PointActivityService implements PointActivityServiceInterface {
 
         return await this.pointActivityRepository.getActivitiesByWalletId(walletNumber);
     }
-    public async getTotalPointActivity(type: PointActivityType[]): Promise<number> {
-            return  await this.pointActivityRepository.getTotalPointActivity(type);
-        } 
-    public async getPointActivityByWallet(walletNumber: string, type: PointActivityType[]): Promise<number> { 
-        return await this.pointActivityRepository.getPointActivityByWallet(walletNumber, type);
-    }
-
 }

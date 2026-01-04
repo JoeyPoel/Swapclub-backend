@@ -1,28 +1,20 @@
 import { Router } from "express";
-import {CustomerController} from "../controllers/customer.controller";
+import {CustomerLookupByWalletHandler, newAddCustomerHandler} from "../controllers/customer.controller"
 import { requireActor } from "../middlewares/requireActor";
+import {getCustomersHandler, deleteCustomerHandler, addCustomerHandler, editCustomerHandler} from "../controllers/customer.controller";
 import { authMiddleware } from "../middlewares/auth";
 import { requirePermissionLevel } from "../middlewares/requirePermissionLevel";
 import { Permission } from "../types/permission";
 import { Actor } from "../types/actor";
 
-export class CustomerRoutes {
-    public router: Router;
-    private controller: CustomerController;
-    
-    constructor(controller: CustomerController) {
-        this.controller = controller;
-        this.router = Router();
-        this.initializeRoutes();
-    }
+const router = Router();
 
-    private initializeRoutes() {
-        this.router.get("/getCustomerByWallet", requireActor(Actor.USER), this.controller.CustomerLookupByWalletHandler);
-        this.router.get("/get", this.controller.getCustomersHandler);
-        this.router.get("/count", this.controller.getCustomerCountHandler);
-        this.router.delete("/delete", authMiddleware,  requireActor(Actor.USER), requirePermissionLevel(Permission.ADMIN), this.controller.deleteCustomerHandler);
-        this.router.post("/add", authMiddleware,  requireActor(Actor.USER), this.controller.addCustomerHandler);
-        this.router.put("/edit", authMiddleware,  requireActor(Actor.USER), this.controller.editCustomerHandler);
-    }
-} 
+router.post("/GetCustomerByWallet", requireActor(Actor.USER), CustomerLookupByWalletHandler);
+router.get("/GetCustomerByWallet", CustomerLookupByWalletHandler);
+router.get("/getCustomers", getCustomersHandler);
+router.delete("/deleteCustomer", authMiddleware, requireActor(Actor.USER), requirePermissionLevel(Permission.ADMIN), deleteCustomerHandler);
+router.post("/addCustomer", authMiddleware, requireActor(Actor.USER), addCustomerHandler);
+router.post("/newAddCustomer", newAddCustomerHandler)
+router.put("/editCustomer", authMiddleware, requireActor(Actor.USER), editCustomerHandler);
 
+export default router;

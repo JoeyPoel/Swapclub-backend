@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { ProductService } from "../services/product.service";
-import { Condition, Category, Gender, Size, Brand, SubCategory, Color, Status} from "@prisma/client";
+import { Condition, Category, Gender, Size, Brand, SubCategory, Color } from "@prisma/client";
 
 export class ProductController {
   private productService: ProductService;
@@ -45,16 +45,6 @@ export class ProductController {
     }
   }
 
-  public getProductCount = async (req: Request, res: Response) => {
-    try {
-      const count = await this.productService.getProductCount();  
-      return res.status(200).json({ count });  
-    } catch (error) {
-      console.error("Error fetching product count:", error);
-      return res.status(500).json({ message: "Internal server error" });
-    }
-}
-
   /**
    * Create a product
    * @author Joris Mioulet
@@ -92,24 +82,4 @@ export class ProductController {
       res.status(500).json({ message: "Internal server error" });
     }
   }
-    public getProductsByWalletNumber = async (req: Request, res: Response): Promise<void> => {
-        try {
-          const { walletNumber, status } = req.query as { walletNumber: string; status?: Status };
-          const products = await this.productService.getProductsByWalletNumber(walletNumber, status);
-          res.status(200).json(products);
-        } catch (error) {
-            console.error("Error fetching products by wallet number:", error);
-            res.status(500).json({ message: "Internal server error" });
-        }
-    }
-    public getProductCountByWalletNumber = async (req: Request, res: Response): Promise<void> => {
-        try {
-            const { walletNumber, status } = req.query as { walletNumber: string; status?: Status };
-            const count = await this.productService.getProductCountByWalletNumber(walletNumber, status);
-            res.status(200).json(count); 
-        } catch (error) {
-            console.error("Error fetching product count by wallet number:", error);
-            res.status(500).json({ message: "Internal server error" });
-        }
-    }
 }

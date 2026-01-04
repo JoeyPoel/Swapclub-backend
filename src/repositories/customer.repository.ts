@@ -1,97 +1,95 @@
-import { CustomerRepositoryInterface } from "./interfaces/customer.repository.interface";
-import { Customer } from "@prisma/client";
+import {CustomerRepositoryInterface} from "./interfaces/customer.repository.interface";
+import {Customer} from "@prisma/client";
 import prisma from "../config/prisma";
-import { InternalServerError } from "../errors/AppError";
+import {InternalServerError} from "../errors/AppError";
+import {CustomerWithWallet} from "../dto/customer.profile.dto";
 
 export class CustomerRepository implements CustomerRepositoryInterface {
-  getCustomerByEmail(email: string): Promise<Customer | null> {
-    try {
-      return prisma.customer.findUnique({ where: { email: email } });
-    } catch (error) {
-      throw new InternalServerError("Failed to retrieve customer by email!");
+    getCustomerByEmail(email: string): Promise<Customer | null> {
+        try {
+            return prisma.customer.findUnique({where: {email: email}})
+        } catch (error) {
+            throw new InternalServerError("Failed to retrieve customer by email!")
+        }
     }
-  }
 
-  getCustomerById(id: string): Promise<Customer | null> {
-    try {
-      return prisma.customer.findUnique({ where: { customerId: id } });
-    } catch (error) {
-      throw new InternalServerError(
-        "Failed to retrieve customer by customerId!"
-      );
+    getCustomerById(id: string): Promise<CustomerWithWallet | null> {
+        try {
+            return prisma.customer.findUnique({
+                where: {customerId: id},
+                include: {
+                    wallet: true
+                },
+            })
+        } catch (error) {
+            throw new InternalServerError("Failed to retrieve customer by customerId!")
+        }
     }
-  }
 
-  getCustomers(filters: any[], start: number = 0) { 
-    try {
-      const customers = prisma.customer.findMany({
-        where: { OR: filters },
-        skip: start,
-        take: 5,
-      });
-      return customers;
-    } catch (error) {
-      throw new InternalServerError("Failed to retrieve customers!");
+    async getCustomers(count: boolean, filters: any[], start: number = 0) {
+        if (count) {
+            const count = await prisma.customer.count({
+            where: { OR: filters },
+            skip: start,
+            });
+            return count;
+        } else {
+            const customers = await prisma.customer.findMany({
+            where: { OR: filters },
+            skip: start,
+            take: 5,
+            });
+            return customers;
+        }
     }
-  }
-  getCustomerCount(filters: any[]): Promise<number> {
-    try {
-      return prisma.customer.count({ where: { OR: filters } });
-    } catch (error) {
-      throw new InternalServerError("Failed to retrieve customer count!");
+    async addCustomer(customerName: string, email: string, phoneNumber: string, walletNumber: string, passwordHash: string) {
+  const newCustomer = await prisma.customer.create({
+    data: {
+      email: email,
+      phoneNumber: phoneNumber,
+      customerName: customerName,
+      passwordHash:  passwordHash,
+      walletNumber: walletNumber,
     }
-  }
-  addCustomer(
+  });
+  return newCustomer;
+}
+async newAddCustomer(
     customerName: string,
     email: string,
-    phoneNumber: string,
+    phoneNumber: string | null,
     walletNumber: string,
     passwordHash: string
-  ) {
-    try {
-      const newCustomer = prisma.customer.create({
-        data: {
-          email: email,
-          phoneNumber: phoneNumber,
-          customerName: customerName,
-          passwordHash: passwordHash,
-          walletNumber: walletNumber,
-        },
-      });
-      return newCustomer;
-    } catch (error) {
-      throw new InternalServerError("Failed to add customer!");
+) {
+    return await prisma.customer.create({
+            data: {
+                customerName: customerName,
+                email: email,
+                phoneNumber: phoneNumber,
+                walletNumber: walletNumber,
+                passwordHash: passwordHash,
+            }
+        });
+}
+
+async editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
+  const updatedCustomer = await prisma.customer.update({
+    where: { customerId: customerId },
+    data: {
+      customerName: customerName,
+      email: email,
+      phoneNumber: phoneNumber,
+      walletNumber: walletNumber,
     }
-  }
-  editCustomer(
-    customerId: string,
-    customerName: string,
-    email: string,
-    phoneNumber: string,
-    walletNumber: string
-  ) {
-    try {
-      const updatedCustomer = prisma.customer.update({
-        where: { customerId: customerId },
-        data: {
-          customerName: customerName,
-          email: email,
-          phoneNumber: phoneNumber,
-          walletNumber: walletNumber,
-        },
-      });
-      return updatedCustomer;
-    } catch (error) {
-      throw new InternalServerError("Failed to edit customer!");
-    }
-  }
-  deleteCustomer(customerId: string) {
-    try {
-      return prisma.customer.delete({
-        where: { customerId },
-      });
-    } catch (error) {
-      throw new InternalServerError("Failed to delete customer!");
-    }
-  }
+  });
+  return updatedCustomer;
+}
+    async deleteCustomer(customerId: string) {
+  await prisma.swap.deleteMany({
+    where: { buyerId: customerId }
+  });
+  return prisma.customer.delete({
+    where: { customerId }
+  });
+}
 }

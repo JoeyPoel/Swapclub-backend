@@ -1,4 +1,4 @@
-import { Condition, Product, Category, Gender, Size, Grade, Brand, SubCategory, Color, Status} from "@prisma/client";
+import { Condition, Product, Category, Gender, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
 
 export interface ProductRepositoryInterface {
     getAllProducts(category?: Category,
@@ -14,9 +14,6 @@ export interface ProductRepositoryInterface {
     getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null>;
     create(data: Product): Promise<Product>;
     getAllProducts(): Promise<Product[]>;
-    getProductCount(): Promise<number>;
     getProductById(id: string): Promise<Product | null>;
     publishProduct(productData: Partial<Product>): Promise<boolean>;
-    getProductsByWalletNumber(walletNumber: string, status?: Status): Promise<Product[]>;
-    getProductCountByWalletNumber(walletNumber: string, status?: Status): Promise<number>;
 }

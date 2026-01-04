@@ -1,4 +1,4 @@
-import { Product, Condition, Category, Gender, Size, Grade, Brand, SubCategory, Color, Status } from "@prisma/client";
+import { Product, Condition, Category, Gender, Size, Grade, Brand, SubCategory, Color } from "@prisma/client";
 import { ProductRepositoryInterface } from "../repositories/interfaces/product.repository.interface";
 import { BadRequestError } from "../errors/AppError";
 
@@ -39,9 +39,6 @@ export class ProductService {
 
         return await this.productRepository.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword);
     }
-    public async getProductCount(): Promise<number> {
-        return await this.productRepository.getProductCount();
-    }
 
     public async getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null> {
         return await this.productRepository.getProductById(id);
@@ -49,11 +46,5 @@ export class ProductService {
 
     public async publishProduct(productData: Partial<Product>): Promise<boolean> {
         return await this.productRepository.publishProduct(productData);
-    }
-    public async getProductsByWalletNumber(walletNumber: string, status?: Status): Promise<Product[]> {
-        return await this.productRepository.getProductsByWalletNumber(walletNumber, status);
-    }
-    public async getProductCountByWalletNumber(walletNumber: string, status?: Status): Promise<number> {
-        return await this.productRepository.getProductCountByWalletNumber(walletNumber, status);
     }
 }

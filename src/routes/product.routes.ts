@@ -16,9 +16,6 @@ export class ProductRoutes {
 
     private initializeRoutes() {
         this.router.get("/", this.controller.getAll);
-        this.router.get("/count", this.controller.getProductCount); 
-        this.router.get("/countByWallet", this.controller.getProductCountByWalletNumber);
-        this.router.get("/getByWallet", this.controller.getProductsByWalletNumber);
         this.router.get("/:id", this.controller.getById);
         this.router.post("/", authMiddleware, requireActor(Actor.USER), this.controller.postProduct)
         this.router.post("/publish", authMiddleware, requireActor(Actor.USER), this.controller.publishProduct);
