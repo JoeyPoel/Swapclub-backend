@@ -2,6 +2,7 @@ import prisma from "../config/prisma";
 import { ProductRepositoryInterface } from "./interfaces/product.repository.interface";
 import { InternalServerError } from "../errors/AppError";
 import { Category, Condition, Gender, Product, Size, Grade, Brand, SubCategory, Color, Status } from "@prisma/client";
+import e from "express";
 
 export class ProductRepository implements ProductRepositoryInterface {
     /**
@@ -73,6 +74,13 @@ export class ProductRepository implements ProductRepositoryInterface {
             throw new InternalServerError("Failed to retrieve products.");
         }
     }
+    public async getProductCount(): Promise<number> {
+        try {
+            return await prisma.product.count();
+        } catch (error) {
+            throw new InternalServerError("Failed to retrieve product count.");
+        }
+    }
 
     /**
      * Retrieves a product by id from the prisma database.
@@ -97,6 +105,37 @@ export class ProductRepository implements ProductRepositoryInterface {
             }
         })
     }
+    public async getProductsByWalletNumber(walletNumber: string, status?: Status): Promise<Product[]> {
+        try {
+            if (!status) {
+                return await prisma.product.findMany({
+                    where: { walletNumber }
+                });
+            } else {
+
+                return await prisma.product.findMany({
+                    where: { walletNumber, status }
+                });
+            }
+        } catch (error) {
+            throw new InternalServerError("Failed to retrieve products by wallet number.");
+        }
+    }
+    public async getProductCountByWalletNumber(walletNumber: string, status?: Status): Promise<number> {
+        try {
+            if (!status) {
+                return await prisma.product.count({
+                    where: { walletNumber }
+                });
+            } else {
+                return await prisma.product.count({  
+                    where: { walletNumber, status }
+                });
+            }
+        } catch (error) {
+            throw new InternalServerError("Failed to retrieve product count by wallet number.");
+        }
+    }
 
 
     /**
@@ -117,7 +156,6 @@ export class ProductRepository implements ProductRepositoryInterface {
         catch (error) {
             console.error("Error publishing product:", error);
             throw new InternalServerError("Failed to publish product.");
-            return false;
         }
     }
 }
