@@ -75,24 +75,6 @@ public CustomerLookupByWalletHandler = async (
       res.status(500).json({ error: "An error occurred while adding the customer." });
     } 
   }
-  async newAddCustomer(
-    customerName: string,
-    email: string,
-    phoneNumber: string | null,
-    walletNumber: string,
-    passwordHash: string
-) {
-    return await prisma.customer.create({
-            data: {
-                customerName: customerName,
-                email: email,
-                phoneNumber: phoneNumber,
-                walletNumber: walletNumber,
-                passwordHash: passwordHash,
-            }
-        });
-}
-
   public editCustomerHandler = async (
     req: Request,
     res: Response,

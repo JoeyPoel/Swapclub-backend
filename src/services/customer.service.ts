@@ -114,32 +114,6 @@ export class CustomerService {
     return this.customerRepository.deleteCustomer(customerId);
   }
 }
-export async function newAddCustomer(
-    customerName: string,
-    email: string,
-    password: string,
-    phoneNumber?: string | null
-) {
-    await newInputCheck(customerName, email, password);
-
-    const passwordHash = await bcrypt.hash(password, 10);
-
-    const walletNumber = randomUUID();
-
-    const wallet = await addWallet(walletNumber);
-
-    const newCustomer = await customerRepository.newAddCustomer(
-        customerName,
-        email,
-        phoneNumber ?? null,
-        wallet.walletNumber,
-        passwordHash
-    );
-
-    await sendWelcomeEmail(email, customerName, password);
-
-    return newCustomer;
-}
 export const CustomerLogin = {
   login: async ({
     email,

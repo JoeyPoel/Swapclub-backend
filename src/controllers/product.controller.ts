@@ -91,7 +91,7 @@ export class ProductController {
       console.error("Error publishing product:", error);
       res.status(500).json({ message: "Internal server error" });
     }
-
+  }
     public getProductsByWalletNumber = async (req: Request, res: Response): Promise<void> => {
         try {
           const { walletNumber, status } = req.query as { walletNumber: string; status?: Status };

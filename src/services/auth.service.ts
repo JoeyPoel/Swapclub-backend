@@ -39,12 +39,12 @@ export async function loginUser(input: LoginInput) {
     (error as any).status = 401;
     throw error;
   }
-  //sign employee data to the jwt token
+  //sign user data to the jwt token
   const token: string = createJWT({
-      sub: employee.userId,
+      sub: user.userId,
       type: Actor.USER,
-      email: employee.email,
-      permissionLevel: employee.permissionLevel as PermissionLevel
+      email: user.email,
+      permissionLevel: user.permissionLevel as PermissionLevel
   })
   return {
     token,
