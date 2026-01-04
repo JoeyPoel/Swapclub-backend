@@ -498,8 +498,6 @@ async function seedEvents(): Promise<void> {
     data: [
       {
         title: "First Saturdays - Gallery Tour",
-        description:
-          "Guided tour through the gallery district with focus on sustainable fashion.",
         startTime: new Date(
           now.getFullYear(),
           now.getMonth(),
@@ -520,8 +518,6 @@ async function seedEvents(): Promise<void> {
       },
       {
         title: "Downtown Clothing Swap",
-        description:
-          "Bring your clothes and swap them with others in the community.",
         startTime: new Date(
           nextWeek.getFullYear(),
           nextWeek.getMonth(),
@@ -542,8 +538,6 @@ async function seedEvents(): Promise<void> {
       },
       {
         title: "Sustainable Fashion Meetup",
-        description:
-          "Meet like-minded people and discuss sustainable fashion trends.",
         startTime: new Date(
           twoWeeks.getFullYear(),
           twoWeeks.getMonth(),

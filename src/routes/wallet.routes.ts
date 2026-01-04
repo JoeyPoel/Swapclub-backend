@@ -6,6 +6,7 @@ import {CustomerLogin} from "../services/customer.service";
 import { requireActor } from "../middlewares/requireActor";
 import { Actor } from "../types/actor";
 
+
 /**
  * Routes of endpoints connected to the wallet are defined in this class.
  * @author Rowen Zaal.
@@ -41,10 +42,12 @@ export class WalletRoutes {
             try {
                 const customerId = (req as any).user?.id; // JWT middleware zet req.user
                 if (!customerId) return res.status(401).json({ error: "Unauthorized" });
-
+                
                 const customer = await CustomerLogin.getProfile(customerId);
-
-                return res.json(customer.wallet.points);
+                if (!customer) return res.status(404).json({ error: "Customer not found" });
+        
+                const walletPoints = await walletController.getWalletPointsById.bind(customer.walletNumber);
+                return res.json(walletPoints);
             } catch (error: any) {
                 return res.status(500).json({ error: error.message });
             }

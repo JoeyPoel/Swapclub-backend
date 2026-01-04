@@ -19,6 +19,9 @@ describe('ProductService', () => {
             getProductById: jest.fn(),
             create: jest.fn(),
             publishProduct: jest.fn(),
+            getProductCount: jest.fn(),
+            getProductsByWalletNumber: jest.fn(),
+            getProductCountByWalletNumber: jest.fn(),
         };
 
         // L - Liskov Substitution Principle: The mock object can be substituted for the real ProductRepository

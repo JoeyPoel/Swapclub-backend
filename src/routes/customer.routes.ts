@@ -17,7 +17,7 @@ export class CustomerRoutes {
     }
 
     private initializeRoutes() {
-        this.router.get("/getCustomerByWallet", requireActor(Actor.USER), this.controller.CustomerLookupByWalletHandler);
+        this.router.post("/getCustomerByWallet", requireActor(Actor.USER), this.controller.CustomerLookupByWalletHandler);
         this.router.get("/get", this.controller.getCustomersHandler);
         this.router.get("/count", this.controller.getCustomerCountHandler);
         this.router.delete("/delete", authMiddleware,  requireActor(Actor.USER), requirePermissionLevel(Permission.ADMIN), this.controller.deleteCustomerHandler);

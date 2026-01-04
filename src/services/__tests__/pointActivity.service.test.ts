@@ -12,53 +12,56 @@ import { BadRequestError } from "../../errors/AppError";
 
 // Mock repository (FAST, REPEATABLE – FIRST)
 const mockRepo = {
-    getActivitiesByWalletId: jest.fn(),
+  getActivitiesByWalletId: jest.fn(),
+  getPointActivityByWallet: jest.fn(),
+  getTotalPointActivity: jest.fn(),
 };
 
 describe("PointActivityService", () => {
+  // RIGHT: Test correct functional behavior
+  // BICEP: Boundary = missing walletNumber
+  test("should throw BadRequestError when walletNumber is missing", async () => {
+    // AAA: Arrange
+    const service = new PointActivityService(mockRepo);
 
-    // RIGHT: Test correct functional behavior
-    // BICEP: Boundary = missing walletNumber
-    test("should throw BadRequestError when walletNumber is missing", async () => {
-        // AAA: Arrange
-        const service = new PointActivityService(mockRepo);
+    // AAA: Act + Assert (self-validating)
+    await expect(service.getActivitiesByWalletId("")).rejects.toThrow(
+      BadRequestError
+    );
+  });
 
-        // AAA: Act + Assert (self-validating)
-        await expect(service.getActivitiesByWalletId(""))
-            .rejects.toThrow(BadRequestError);
-    });
+  // RIGHT: Happy path (Good path)
+  test("should return activities for a valid walletNumber", async () => {
+    // AAA: Arrange
+    const service = new PointActivityService(mockRepo);
+    const fakeActivities = [
+      { id: "1", walletNumber: "abc", points: 20, createdAt: new Date() },
+    ];
 
-    // RIGHT: Happy path (Good path)
-    test("should return activities for a valid walletNumber", async () => {
-        // AAA: Arrange
-        const service = new PointActivityService(mockRepo);
-        const fakeActivities = [
-            { id: "1", walletNumber: "abc", points: 20, createdAt: new Date() },
-        ];
+    // BICEP: Cross-check through mock return
+    mockRepo.getActivitiesByWalletId.mockResolvedValue(fakeActivities);
 
-        // BICEP: Cross-check through mock return
-        mockRepo.getActivitiesByWalletId.mockResolvedValue(fakeActivities);
+    // AAA: Act
+    const result = await service.getActivitiesByWalletId("abc");
 
-        // AAA: Act
-        const result = await service.getActivitiesByWalletId("abc");
+    // AAA: Assert
+    expect(result).toEqual(fakeActivities);
+    expect(mockRepo.getActivitiesByWalletId).toHaveBeenCalledWith("abc"); // INVERSE CHECK
+  });
 
-        // AAA: Assert
-        expect(result).toEqual(fakeActivities);
-        expect(mockRepo.getActivitiesByWalletId).toHaveBeenCalledWith("abc"); // INVERSE CHECK
-    });
+  // RIGHT: Hard path (error from repository)
+  // BICEP: Error case
+  test("should rethrow repository errors", async () => {
+    // AAA: Arrange
+    const service = new PointActivityService(mockRepo);
 
-    // RIGHT: Hard path (error from repository)
-    // BICEP: Error case
-    test("should rethrow repository errors", async () => {
-        // AAA: Arrange
-        const service = new PointActivityService(mockRepo);
+    mockRepo.getActivitiesByWalletId.mockRejectedValue(
+      new Error("DB exploded")
+    );
 
-        mockRepo.getActivitiesByWalletId.mockRejectedValue(
-            new Error("DB exploded")
-        );
-
-        // AAA: Act + Assert
-        await expect(service.getActivitiesByWalletId("abc"))
-            .rejects.toThrow("DB exploded");
-    });
+    // AAA: Act + Assert
+    await expect(service.getActivitiesByWalletId("abc")).rejects.toThrow(
+      "DB exploded"
+    );
+  });
 });

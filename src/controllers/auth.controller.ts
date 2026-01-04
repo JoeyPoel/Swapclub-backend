@@ -2,8 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { loginUser } from "../services/auth.service";
 import { CustomerLogin } from "../services/customer.service";
 import {InternalServerError} from "../errors/AppError";
-import { CustomerProfileDto } from "../dto/customer.profile.dto";
-
+import { Customer } from "@prisma/client";
 /**
  * @author Joris Mioulet
  * @param req request data
@@ -60,7 +59,7 @@ export const CustomerLoginHandler = {
                 return res.status(401).json({ error: "No customerId found" });
             }
 
-            const customer: CustomerProfileDto = await CustomerLogin.getProfile(customerId);
+            const customer: Customer | null = await CustomerLogin.getProfile(customerId);
 
             return res.json(customer);
         } catch(err) {

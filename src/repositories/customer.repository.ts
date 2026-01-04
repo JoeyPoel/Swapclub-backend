@@ -12,9 +12,9 @@ export class CustomerRepository implements CustomerRepositoryInterface {
     }
   }
 
-  getCustomerById(id: string): Promise<Customer | null> {
+  async getCustomerById(id: string): Promise<Customer | null> {
     try {
-      return prisma.customer.findUnique({ where: { customerId: id } });
+      return await prisma.customer.findUnique({ where: { customerId: id }, include: { wallet: true } });;
     } catch (error) {
       throw new InternalServerError(
         "Failed to retrieve customer by customerId!"
