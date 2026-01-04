@@ -78,7 +78,8 @@ model Product {
   price         Int
   status        Status
 
-  address String?
+  address      String?
+  createdAt    DateTime @default(now())
 
   walletNumber String
   wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber])
