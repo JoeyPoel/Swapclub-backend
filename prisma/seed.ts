@@ -59,90 +59,86 @@ async function seedUser(): Promise<void> {
   log(JSON.stringify({ email: admin.email }));
 }
 const walletNumber = [
-    "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e", 
-    "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6", 
-    "z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4", 
-    "q1w2e3r4-t5y6-u7i8-o9p0-a1s2d3f4g5h6", 
-    "j1k2l3m4-n5b6-v7c8-x9z0-a1q2w3e4r5t6"
+  "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e",
+  "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6",
+  "z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4",
+  "q1w2e3r4-t5y6-u7i8-o9p0-a1s2d3f4g5h6",
+  "j1k2l3m4-n5b6-v7c8-x9z0-a1q2w3e4r5t6"
 ];
 async function seedWallet(): Promise<void> {
-    const points = [100, 200, 300, 400, 500];
+  const points = [100, 200, 300, 400, 500];
 
-    for (let i = 0; i < walletNumber.length; i++) {
-        const walletNum = walletNumber[i];
-        const existingWallet = await prisma.wallet.findUnique({ where: { walletNumber: walletNum } });
-        if (existingWallet) {
-        console.log("Wallet already exists, skipping seed");
-        continue;
-        }
-        await prisma.wallet.create({
-        data: {
-            walletNumber: walletNum,
-            points: points[i],
-        }
-        });
-        console.log("Wallet created:", { walletNumber: walletNum, points: points[i] });
+  for (let i = 0; i < walletNumber.length; i++) {
+    const walletNum = walletNumber[i];
+    const existingWallet = await prisma.wallet.findUnique({ where: { walletNumber: walletNum } });
+    if (existingWallet) {
+      console.log("Wallet already exists, skipping seed");
+      continue;
     }
+    await prisma.wallet.create({
+      data: {
+        walletNumber: walletNum,
+        points: points[i],
+      }
+    });
+    console.log("Wallet created:", { walletNumber: walletNum, points: points[i] });
+  }
 }
 
 
 async function seedCustomer(): Promise<void> {
-    const customerName = ["John Doe", "Bob Smith", "Alice Jones", "Simon Baker", "Karen Pots"];
-    const customerEmail = ["JohnDoe@email.com", "BobSmith@email.com", "AliceJones@email.com", "SimonBaker@email.com", "KarenPots@email.com"]
-    const customerId = [
-      "2n3ij4n3-dcm7-32mc-m4k6-23n4k5m6c7v8", "3m4n5b6v-c7d8-e9f0-g1h2-34j5k6l7m8n9", 
-      "4o5p6q7r-s8t9-u0v1-w2x3-45y6z7a8b9c0", "5d6e7f8g-h9i0-j1k2-l3m4-56n7o8p9q0r1", 
-      "6s7t8u9v-w0x1-y2z3-a4b5-67c8d9e0f1g2"
-    ];
-    const phoneNumber = ["+31 6 34567890", "0631231231", "020-2334455", "+31 6 98765432", "06 13141516"];
-    const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
+  const customerName = ["John Doe", "Bob Smith", "Alice Jones", "Simon Baker", "Karen Pots"];
+  const customerEmail = ["JohnDoe@email.com", "BobSmith@email.com", "AliceJones@email.com", "SimonBaker@email.com", "KarenPots@email.com"]
+  const customerId = [
+    "2n3ij4n3-dcm7-32mc-m4k6-23n4k5m6c7v8", "3m4n5b6v-c7d8-e9f0-g1h2-34j5k6l7m8n9",
+    "4o5p6q7r-s8t9-u0v1-w2x3-45y6z7a8b9c0", "5d6e7f8g-h9i0-j1k2-l3m4-56n7o8p9q0r1",
+    "6s7t8u9v-w0x1-y2z3-a4b5-67c8d9e0f1g2"
+  ];
+  const phoneNumber = ["+31 6 34567890", "0631231231", "020-2334455", "+31 6 98765432", "06 13141516"];
+  const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
 
-     for (let i = 0; i < customerEmail.length; i++){
-    const existingCustomer = await prisma.customer.findUnique({where: { email: customerEmail[i] }});
+  for (let i = 0; i < customerEmail.length; i++) {
+    const existingCustomer = await prisma.customer.findUnique({ where: { email: customerEmail[i] } });
     if (existingCustomer) {
-        console.log("Customer already exists, skipping seed");
+      console.log("Customer already exists, skipping seed");
     }
-    else
-    {
-        const customerPasswordHash = await bcrypt.hash(customerPassword[i], 10);
-        await prisma.customer.create({
-            data: {
-                customerId: customerId[i],
-                email: customerEmail[i],
-                phoneNumber: phoneNumber[i],
-                customerName: customerName[i],
-                passwordHash: customerPasswordHash,
-                walletNumber: walletNumber[i],
-            }
-        });
-        console.log('Customer created');
-        console.log({email: customerEmail[i], password: customerPassword[i], wallet: walletNumber[i] });
-    }}
+    else {
+      const customerPasswordHash = await bcrypt.hash(customerPassword[i], 10);
+      await prisma.customer.create({
+        data: {
+          customerId: customerId[i],
+          email: customerEmail[i],
+          phoneNumber: phoneNumber[i],
+          customerName: customerName[i],
+          passwordHash: customerPasswordHash,
+          walletNumber: walletNumber[i],
+        }
+      });
+      console.log('Customer created');
+      console.log({ email: customerEmail[i], password: customerPassword[i], wallet: walletNumber[i] });
+    }
+  }
 }
 
 const brandsList = [
   "Chanel", "Gucci", "Prada", "Louis Vuitton", "The North Face", "Patagonia", "Nike", "Adidas", "Zara", "H&M", "Uniqlo", "Primark", "Shein"
 ];
 
-const colorsList = [
-  "Black", "White", "Red", "Blue", "Green", "Yellow", "Purple", "Pink", "Orange", "Grey"
+const allColors = [
+  { name: "Black", code: "#000000" },
+  { name: "White", code: "#FFFFFF" },
+  { name: "Red", code: "#FF0000" },
+  { name: "Blue", code: "#0000FF" },
+  { name: "Green", code: "#008000" },
+  { name: "Yellow", code: "#FFFF00" },
+  { name: "Purple", code: "#800080" },
+  { name: "Pink", code: "#FFC0CB" },
+  { name: "Orange", code: "#FFA500" },
+  { name: "Grey", code: "#808080" },
+  { name: "Lavender", code: "#E6E6FA" },
+  { name: "Mint", code: "#98FF98" },
+  { name: "GrayBlue", code: "#8A9EA8" }
 ];
-
-const colorCodes: Record<string, string> = {
-  "Black": "#000000",
-  "White": "#FFFFFF",
-  "Red": "#FF0000",
-  "Blue": "#0000FF",
-  "Green": "#008000",
-  "Yellow": "#FFFF00",
-  "Purple": "#800080",
-  "Pink": "#FFC0CB",
-  "Orange": "#FFA500",
-  "Grey": "#808080",
-  "Lavender": "#E6E6FA",
-  "Mint": "#98FF98",
-  "GrayBlue": "#8A9EA8"
-};
 
 const locations = [
   "123 Swap St", "456 Exchange Ave", "789 Trade Blvd", "321 Barter Ln", "654 Commerce Rd"
@@ -184,7 +180,7 @@ async function seedProduct(): Promise<void> {
       }
 
       const randomBrandName = brandsList[Math.floor(Math.random() * brandsList.length)];
-      const randomColorName = colorsList[Math.floor(Math.random() * colorsList.length)];
+      const randomColorData = allColors[Math.floor(Math.random() * allColors.length)];
       const randomLocation = locations[Math.floor(Math.random() * locations.length)];
       const randomPrice = Math.floor(Math.random() * 200) + 10;
       const randomSize = Object.values(Size)[Math.floor(Math.random() * Object.values(Size).length)];
@@ -203,13 +199,13 @@ async function seedProduct(): Promise<void> {
       }
 
       // Prepare color
-      const colorCode = colorCodes[randomColorName] || "#000000";
+      // const colorCode = colorCodes[randomColorName] || "#000000"; // No longer needed
 
       try {
         const productData: any = {
           licensePlate: productCode,
           name: productName,
-          description: `This is a unique ${randomColorName.toLowerCase()} ${category.toLowerCase()} from ${randomBrandName}.`,
+          description: `This is a unique ${randomColorData.name.toLowerCase()} ${category.toLowerCase()} from ${randomBrandName}.`,
           gradedBy: "1",
           price: randomPrice,
           pictures: ["https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg"],
@@ -221,9 +217,8 @@ async function seedProduct(): Promise<void> {
           walletNumber: walletNumber,
           status: Status.IN_STOCK,
           colors: {
-            create: {
-              name: randomColorName,
-              colorCode: colorCode
+            connect: {
+              name: randomColorData.name
             }
           }
         };
@@ -352,50 +347,70 @@ async function seedPointActivities(): Promise<void> {
 }
 
 async function seedEvents(): Promise<void> {
-  const existingEvents = await prisma.event.findMany();
+    const existingEvents = await prisma.event.findMany();
 
-  if (existingEvents.length > 0) {
-    log("Events already exist, skipping seed");
-    return;
-  }
+    if (existingEvents.length > 0) {
+        log("Events already exist, skipping seed");
+        return;
+    }
 
-  const now = new Date();
-  const nextWeek = new Date();
-  nextWeek.setDate(now.getDate() + 7);
+    const now = new Date();
+    const nextWeek = new Date();
+    nextWeek.setDate(now.getDate() + 7);
 
-  const twoWeeks = new Date();
-  twoWeeks.setDate(now.getDate() + 14);
+    const twoWeeks = new Date();
+    twoWeeks.setDate(now.getDate() + 14);
 
-  await prisma.event.createMany({
-    data: [
-      {
-        title: "First Saturdays - Gallery Tour",
-        description: "Guided tour through the gallery district with focus on sustainable fashion.",
-        startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
-        endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
-        location: "Gallery District",
-        imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
-      },
-      {
-        title: "Downtown Clothing Swap",
-        description: "Bring your clothes and swap them with others in the community.",
-        startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
-        endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
-        location: "Community Center, Downtown",
-        imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
-      },
-      {
-        title: "Sustainable Fashion Meetup",
-        description: "Meet like-minded people and discuss sustainable fashion trends.",
-        startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
-        endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
-        location: "Swap Club HQ",
-        imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
-      },
-    ],
-  });
+    await prisma.event.createMany({
+        data: [
+            {
+                title: "First Saturdays - Gallery Tour",
+                aboutText:
+                    "Do you enjoy visiting galleries but hesitate to step inside on your own?\nOr do you want to catch up on the latest exhibitions while meeting new people?",
+                startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
+                endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
+                location: "Gallery District",
+                imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
+                mapsUrl: "https://maps.app.goo.gl/2miN1AEcRY9CFhGKA",
+                registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+            },
+            {
+                title: "Downtown Clothing Swap",
+                aboutText:
+                    "Bring your best pieces and discover new favorites. Swap in a relaxed community setting.",
+                startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
+                endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
+                location: "Community Center, Downtown",
+                imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
+                mapsUrl: "https://maps.app.goo.gl/2wxuVZPSzTENrB1s6",
+                registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+            },
+            {
+                title: "Sustainable Fashion Meetup",
+                aboutText:
+                    "Meet like-minded people and discuss sustainable fashion trends.",
+                startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
+                endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
+                location: "Swap Club HQ",
+                imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
+                mapsUrl: "https://maps.app.goo.gl/x4rUX2FuiNQZaz8G9",
+                registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+            },
+            {
+                title: "Book Swap & Reading Night",
+                aboutText:
+                    "Whether you’re a lifelong book lover or just looking for the perfect opportunity to start a new read, this event offers the ideal space!",
+                startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 18, 0),
+                endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 20, 0),
+                location: "Zoku Amsterdam",
+                imageUrl: "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1170821445%2F2097159609773%2F1%2Foriginal.20251112-204546?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.479&fp-y=0.496&s=e2a904c3deddbad49b19e0a13f469262",
+                mapsUrl: "https://maps.app.goo.gl/WJnsEvR4es64tocC8",
+                registrationUrl: "https://www.eventbrite.nl/e/book-swap-reading-night-tickets-1968842740637?viewDetails=true",
+            },
+        ],
+    });
 
-  log("Events created.");
+    log("Events created.");
 }
 
 async function seedSubCategories(): Promise<void> {
@@ -484,21 +499,8 @@ async function seedSubCategories(): Promise<void> {
 }
 
 async function seedColors(): Promise<void> {
-  // Using the new colorCodes map to keep things consistent
-  const colorsData = [
-    { name: "Lavender", code: "#E6E6FA" },
-    { name: "Blue", code: "#0000FF" },
-    { name: "Pink", code: "#FFC0CB" },
-    { name: "Mint", code: "#98FF98" },
-    { name: "Green", code: "#008000" },
-    { name: "Red", code: "#FF0000" },
-    { name: "Yellow", code: "#FFFF00" },
-    { name: "Gray", code: "#808080" },
-    { name: "GrayBlue", code: "#8A9EA8" },
-  ];
-
-  for (const c of colorsData) {
-    const exists = await prisma.color.findFirst({ where: { name: c.name } });
+  for (const c of allColors) {
+    const exists = await prisma.color.findUnique({ where: { name: c.name } });
     if (!exists) {
       await prisma.color.create({ data: { name: c.name, colorCode: c.code } });
     }

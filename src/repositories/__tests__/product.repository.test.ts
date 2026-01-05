@@ -129,7 +129,7 @@ describe('ProductRepository', () => {
             expect(mockFindMany).toHaveBeenCalledWith({
                 where: {
                     category: category,
-                    condition: condition,
+                    grade: {condition},
                     size: size,
                     gender: { in: [Gender.FEMALE, Gender.UNISEX] },
                 },

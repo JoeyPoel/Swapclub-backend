@@ -158,11 +158,10 @@ CREATE TABLE "SubCategory" (
 
 -- CreateTable
 CREATE TABLE "Color" (
-    "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "colorCode" TEXT NOT NULL,
 
-    CONSTRAINT "Color_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "Color_pkey" PRIMARY KEY ("name")
 );
 
 -- CreateTable
@@ -240,7 +239,7 @@ ALTER TABLE "LikedProduct" ADD CONSTRAINT "LikedProduct_customerId_fkey" FOREIGN
 ALTER TABLE "LikedProduct" ADD CONSTRAINT "LikedProduct_productLicensePlate_fkey" FOREIGN KEY ("productLicensePlate") REFERENCES "Product"("licensePlate") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "_ColorToProduct" ADD CONSTRAINT "_ColorToProduct_A_fkey" FOREIGN KEY ("A") REFERENCES "Color"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "_ColorToProduct" ADD CONSTRAINT "_ColorToProduct_A_fkey" FOREIGN KEY ("A") REFERENCES "Color"("name") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "_ColorToProduct" ADD CONSTRAINT "_ColorToProduct_B_fkey" FOREIGN KEY ("B") REFERENCES "Product"("licensePlate") ON DELETE CASCADE ON UPDATE CASCADE;

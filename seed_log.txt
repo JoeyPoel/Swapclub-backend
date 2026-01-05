@@ -58,3 +58,544 @@ Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
 Grades are now seeded within seedProduct.
 PointActivities created.
 Events created.
+Starting seed script...
+Error seeding user: 
+Invalid `prisma.user.findUnique()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:40:38
+
+  37 const email = "admin@swapclub.local";
+  38 const password = "theSwapClub!@#";
+  39 
+→ 40 const existing = await prisma.user.findUnique(
+The table `public.User` does not exist in the current database.
+Error seeding wallet: 
+Invalid `prisma.wallet.findUnique()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:73:48
+
+  70 
+  71 for (let i = 0; i < walletNumber.length; i++) {
+  72   const walletNum = walletNumber[i];
+→ 73   const existingWallet = await prisma.wallet.findUnique(
+The table `public.Wallet` does not exist in the current database.
+Error seeding customer: 
+Invalid `prisma.customer.findUnique()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:101:52
+
+   98 const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
+   99 
+  100 for (let i = 0; i < customerEmail.length; i++) {
+→ 101   const existingCustomer = await prisma.customer.findUnique(
+The table `public.Customer` does not exist in the current database.
+Error seeding brands: 
+Invalid `prisma.brand.findFirst()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:614:39
+
+  611 ];
+  612 
+  613 for (const b of allBrands) {
+→ 614   const exists = await prisma.brand.findFirst(
+The table `public.Brand` does not exist in the current database.
+Error seeding colors: 
+Invalid `prisma.color.findUnique()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:483:39
+
+  480 
+  481 async function seedColors(): Promise<void> {
+  482   for (const c of allColors) {
+→ 483     const exists = await prisma.color.findUnique(
+The table `public.Color` does not exist in the current database.
+Error seeding subcategories: 
+Invalid `prisma.subCategory.findFirst()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:425:45
+
+  422 
+  423 // Seed clothing
+  424 for (const name of clothing) {
+→ 425   const exists = await prisma.subCategory.findFirst(
+The table `public.SubCategory` does not exist in the current database.
+Seeding category: CLOTHING
+Error seeding product: 
+Invalid `prisma.subCategory.findMany()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:157:52
+
+  154 
+  155 log(`Seeding category: ${category}`);
+  156 
+→ 157 const subCategories = await prisma.subCategory.findMany(
+The table `public.SubCategory` does not exist in the current database.
+Error seeding swap: 
+Invalid `prisma.swap.findFirst()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:270:42
+
+  267 async function seedSwap(): Promise<void> {
+  268   const productCode = "clothing-1";
+  269 
+→ 270   const existingSwap = await prisma.swap.findFirst(
+The table `public.Swap` does not exist in the current database.
+Grades are now seeded within seedProduct.
+Error seeding point activities: 
+Invalid `prisma.pointActivity.create()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:335:32
+
+  332 ];
+  333 
+  334 for (const activity of activities) {
+→ 335   await prisma.pointActivity.create(
+The table `public.PointActivity` does not exist in the current database.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:350:45
+
+  347 }
+  348 
+  349 async function seedEvents(): Promise<void> {
+→ 350   const existingEvents = await prisma.event.findMany(
+The table `public.Event` does not exist in the current database.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+C:\Users\rowen\IdeaProjects\backend-swap-club\swapclub\prisma\seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+/Users/abdullahdasar/IdeaProjects/UpdateEventsBackend/swapclub/prisma/seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:350:47
+
+  347 }
+  348 
+  349 async function seedEvents(): Promise<void> {
+→ 350     const existingEvents = await prisma.event.findMany(
+The column `Event.aboutText` does not exist in the current database.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:350:47
+
+  347 }
+  348 
+  349 async function seedEvents(): Promise<void> {
+→ 350     const existingEvents = await prisma.event.findMany(
+The column `Event.aboutText` does not exist in the current database.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:350:47
+
+  347 }
+  348 
+  349 async function seedEvents(): Promise<void> {
+→ 350     const existingEvents = await prisma.event.findMany(
+The column `Event.aboutText` does not exist in the current database.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:350:47
+
+  347 }
+  348 
+  349 async function seedEvents(): Promise<void> {
+→ 350     const existingEvents = await prisma.event.findMany(
+The column `Event.aboutText` does not exist in the current database.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Error seeding swap: 
+Invalid `prisma.swap.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:285:34
+
+  282   return;
+  283 }
+  284 
+→ 285 const swap = await prisma.swap.create(
+Foreign key constraint violated on the constraint: `Swap_buyerId_fkey`
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.

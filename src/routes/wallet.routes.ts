@@ -44,8 +44,7 @@ export class WalletRoutes {
 
                 const customer = await CustomerLogin.getProfile(customerId);
 
-                const points = await walletController.getWalletPointsByCustomerId(customer!.walletNumber);
-                return res.json({ points });
+                return res.json(customer.wallet.points);
             } catch (error: any) {
                 return res.status(500).json({ error: error.message });
             }

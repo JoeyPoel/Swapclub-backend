@@ -1,5 +1,12 @@
 import e, { Request, Response, NextFunction } from "express";
-import {GetCustomerByWallet, getCustomers, deleteCustomer, addCustomer, editCustomer} from "../services/customer.service"
+import {
+    GetCustomerByWallet,
+    getCustomers,
+    deleteCustomer,
+    addCustomer,
+    editCustomer,
+    newAddCustomer
+} from "../services/customer.service"
 import { WalletService } from "../services/wallet.service";
 
 export async function CustomerLookupByWalletHandler(
@@ -60,6 +67,24 @@ export async function addCustomerHandler(
     console.error(err);
     res.status(500).json({ error: "An error occurred while adding the customer." });
   } 
+}
+
+export async function newAddCustomerHandler(
+    req: Request,
+    res: Response,
+) {
+    try {
+        const { customerName, email, password, phoneNumber  } = req.body;
+        console.log(customerName, email, password);
+        if (!customerName || !email || !password) {
+            return res.status(400).json({ error: "Name, email, password is required" });
+        }
+        const result = await newAddCustomer(customerName, email, password, phoneNumber);
+        res.status(201).json(result);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "An error occurred while adding the customer." });
+    }
 }
 
 export async function editCustomerHandler(
