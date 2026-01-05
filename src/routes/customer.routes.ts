@@ -9,8 +9,8 @@ import { Actor } from "../types/actor";
 
 const router = Router();
 
-router.post("/GetCustomerByWallet", requireActor(Actor.USER), CustomerLookupByWalletHandler);
-router.get("/GetCustomerByWallet", CustomerLookupByWalletHandler);
+router.post("/GetCustomerByWallet", authMiddleware, requireActor(Actor.USER), CustomerLookupByWalletHandler);
+router.get("/GetCustomerByWallet", authMiddleware, requireActor(Actor.USER), CustomerLookupByWalletHandler);
 router.get("/getCustomers", getCustomersHandler);
 router.delete("/deleteCustomer", authMiddleware, requireActor(Actor.USER), requirePermissionLevel(Permission.ADMIN), deleteCustomerHandler);
 router.post("/addCustomer", authMiddleware, requireActor(Actor.USER), addCustomerHandler);
