@@ -49,13 +49,6 @@ export class WalletRoutes {
                 return res.status(500).json({ error: error.message });
             }
         });
-
-        this.router.get(
-            "/stats",
-            authMiddleware,
-            requireActor(Actor.CUSTOMER),
-            walletController.getWalletStats.bind(walletController)
-        )
     }
 
 }

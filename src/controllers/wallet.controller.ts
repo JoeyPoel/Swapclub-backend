@@ -19,14 +19,4 @@ export class WalletController {
     public async getWalletPointsByCustomerId(customerId: string) {
         return await walletService.getWalletPointsById(customerId);
     }
-
-    public async getWalletStats(req: Request, res: Response, next: NextFunction) {
-        try {
-            const walletNumber: string = req.query.walletNumber as string;
-
-            res.status(200).json("test");
-        } catch (error) {
-            next(error);
-        }
-    }
 }
