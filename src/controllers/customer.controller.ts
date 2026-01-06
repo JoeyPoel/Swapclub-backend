@@ -8,6 +8,7 @@ import {
     newAddCustomer
 } from "../services/customer.service"
 import { WalletService } from "../services/wallet.service";
+import { WalletRepository } from "../repositories/wallet.repository";
 
 export async function CustomerLookupByWalletHandler(
     req: Request,
@@ -26,7 +27,9 @@ export async function CustomerLookupByWalletHandler(
         next(err);
     }
 }
-const walletService = new WalletService();
+
+const walletRepository = new WalletRepository();
+const walletService = new WalletService(walletRepository);
 
 export async function getCustomersHandler(
   req: Request,
