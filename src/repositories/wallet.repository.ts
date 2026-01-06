@@ -15,4 +15,13 @@ export class WalletRepository implements WalletRepositoryInterface {
             throw new InternalServerError("Failed to retrieve wallet points!")
         }
     }
+
+    public async getWalletWithPointActivities(walletNumber: string): Promise<Wallet | null> {
+        return await prisma.wallet.findUnique({
+            where : { walletNumber },
+            include: {
+                pointActivities: true
+            }
+        })
+    }
 }

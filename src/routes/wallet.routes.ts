@@ -56,7 +56,7 @@ export class WalletRoutes {
             "/stats",
             authMiddleware,
             requireActor(Actor.CUSTOMER),
-            this.walletController.getWalletStats.bind(this.walletController)
+            this.walletController.getWalletStatsById.bind(this.walletController)
         );
     }
 }

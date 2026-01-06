@@ -22,11 +22,13 @@ export class WalletController {
         return await this.walletService.getWalletPointsById(customerId);
     }
 
-    public async getWalletStats(req: Request, res: Response, next: NextFunction): Promise<void> {
+    public async getWalletStatsById(req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
             const walletNumber: string = req.query.walletNumber as string;
 
-            res.status(200).json(walletNumber);
+            const walletStats = await this.walletService.getWalletStatsById(walletNumber)
+
+            res.status(200).json(walletStats);
         } catch (error) {
             next(error);
         }
