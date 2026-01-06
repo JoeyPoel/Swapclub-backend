@@ -15,15 +15,17 @@ public getCustomersHandler = async (
   try {
     const input = req.query.input || "";
     const start = req.query.start || 0; 
-    const result = await this.customerService.getCustomers(input as string, Number(start));
-     if (Array.isArray(result)) {
-      for (const customer of result) {
-        const points = await walletService.getWalletPointsById(customer.walletNumber);
-        (customer as any).points = points ?? 0; 
-      }
-    }
-
-    res.json(result);
+    const customers = await this.customerService.getCustomers(input as string, Number(start));
+      const customersWithPoints = await Promise.all(
+        customers.map(async (customer) => {
+          const points = (await walletService.getWalletPointsById(customer.walletNumber)) ?? 0;
+          return {
+            ...customer,
+            points,
+          };
+        })
+      );
+    res.json(customersWithPoints);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "An error occurred while fetching customers." });
@@ -75,7 +77,7 @@ public CustomerLookupByWalletHandler = async (
       res.status(500).json({ error: "An error occurred while adding the customer." });
     } 
   }
-  public editCustomerHandler = async (
+  public editCustomerHandler = async (    
     req: Request,
     res: Response,
   ) => {

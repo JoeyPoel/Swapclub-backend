@@ -19,8 +19,8 @@ model User {
   email           String    @unique
   passwordHash    String
   permissionLevel Int
-  products        Product[]
   grades          Grade[]
+  products        Product[]
 }
 
 model Customer {
@@ -31,102 +31,134 @@ model Customer {
   phoneNumber  String?        @unique
   dateCreated  DateTime       @default(now())
   walletNumber String         @unique
-  wallet       Wallet         @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
-  swaps        Swap[]
+  wallet       Wallet         @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade)
   likes        LikedProduct[]
+  swaps        Swap[]
 }
 
 model Wallet {
   walletNumber    String          @id @default(uuid())
   points          Int
   customer        Customer?
-  pointActivities PointActivity[]
   grades          Grade[]
+  pointActivities PointActivity[]
   products        Product[]
+}
+
+model PointActivity {
+  id           String            @id @default(uuid())
+  walletNumber String
+  points       Int
+  title        String
+  type         PointActivityType
+  timestamp    DateTime          @default(now())
+  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
+}
+
+model Product {
+  licensePlate  String         @id @default(uuid())
+  name          String?
+  description   String?
+  gender        String
+  size          String?
+  category      String
+  subCategoryId String?
+  brandId       String?
+  pictures      String[]
+  price         Int
+  status        Status
+  address       String?
+  createdAt     DateTime       @default(now())
+  walletNumber  String
+  gradedBy      String?
+  grade         Grade?
+  likedProducts LikedProduct[]
+  brand         Brand?         @relation(fields: [brandId], references: [id])
+  grader        User?          @relation(fields: [gradedBy], references: [userId])
+  subCategory   SubCategory?   @relation(fields: [subCategoryId], references: [id])
+  wallet        Wallet         @relation(fields: [walletNumber], references: [walletNumber])
+  swaps         Swap[]
+  colors        Color[]        @relation("ColorToProduct")
+}
+
+model Grade {
+  gradeId             String       @id @default(uuid())
+  productLicensePlate String       @unique
+  gradedByUserId      String
+  gradeDate           DateTime     @default(now())
+  condition           Condition
+  defectLevel         DefectLevel
+  fabricTier          FabricTier
+  brandTier           BrandTier
+  productState        ProductState
+  basePoints          Int
+  totalMultiplier     Float
+  finalScore          Float
+  formula             String
+  answers             Json
+  selections          Json
+  createdAt           DateTime     @default(now())
+  walletWalletNumber  String?
+  gradedByUser        User         @relation(fields: [gradedByUserId], references: [userId])
+  product             Product      @relation(fields: [productLicensePlate], references: [licensePlate])
+  wallet              Wallet?      @relation(fields: [walletWalletNumber], references: [walletNumber])
+}
+
+model Swap {
+  swapId              Int      @id @default(autoincrement())
+  productLicensePlate String
+  buyerId             String
+  swapTime            DateTime
+  buyer               Customer @relation(fields: [buyerId], references: [customerId])
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+}
+
+model LikedProduct {
+  customerId          String
+  productLicensePlate String
+  createdAt           DateTime @default(now())
+  customer            Customer @relation(fields: [customerId], references: [customerId])
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+
+  @@id([customerId, productLicensePlate])
+}
+
+model Event {
+  id              String   @id @default(uuid())
+  title           String
+  aboutText       String?
+  startTime       DateTime
+  endTime         DateTime
+  location        String
+  imageUrl        String
+  mapsUrl         String?
+  registrationUrl String?
+}
+
+model SubCategory {
+  id       String    @id @default(uuid())
+  name     String
+  category Category
+  products Product[]
+}
+
+model Color {
+  name      String    @id
+  colorCode String
+  products  Product[] @relation("ColorToProduct")
+}
+
+model Brand {
+  id        String    @id @default(uuid())
+  name      String
+  brandTier BrandTier
+  products  Product[]
 }
 
 enum PointActivityType {
   CONTRIBUTION
   CLAIM
   BONUS
-}
-
-model PointActivity {
-  id           String            @id @default(uuid())
-  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
-  walletNumber String
-  points       Int
-  title        String
-  type         PointActivityType
-  timestamp    DateTime          @default(now())
-}
-
-model Product {
-  licensePlate String  @id @default(uuid())
-  name         String?
-  description  String?
-  gender       String
-  size         String?
-
-  category      String
-  subCategoryId String?
-  subCategory   SubCategory? @relation(fields: [subCategoryId], references: [id])
-  colors        Color[]
-  brandId       String?
-  brand         Brand?       @relation(fields: [brandId], references: [id])
-  pictures      String[]
-  price         Int
-  status        Status
-
-  address      String?
-  createdAt    DateTime @default(now())
-
-  walletNumber String
-  wallet       Wallet @relation(fields: [walletNumber], references: [walletNumber])
-
-  gradedBy String?
-  grader   User?   @relation(fields: [gradedBy], references: [userId])
-
-  swaps         Swap[]
-  grade         Grade?
-  likedProducts LikedProduct[]
-}
-
-model Grade {
-  gradeId String @id @default(uuid())
-
-  product             Product @relation(fields: [productLicensePlate], references: [licensePlate])
-  productLicensePlate String  @unique
-
-  gradedByUser   User   @relation(fields: [gradedByUserId], references: [userId])
-  gradedByUserId String
-
-  gradeDate    DateTime     @default(now())
-  condition    Condition
-  defectLevel  DefectLevel
-  fabricTier   FabricTier
-  brandTier    BrandTier
-  productState ProductState
-
-  basePoints      Int
-  totalMultiplier Float
-  finalScore      Float
-  formula         String
-  answers         Json
-  selections      Json
-
-  createdAt          DateTime @default(now())
-  wallet             Wallet?  @relation(fields: [walletWalletNumber], references: [walletNumber])
-  walletWalletNumber String?
-}
-
-model Swap {
-  swapId              Int      @id @default(autoincrement())
-  productLicensePlate String
-  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
-  buyer               Customer @relation(fields: [buyerId], references: [customerId])
-  buyerId             String
-  swapTime            DateTime
 }
 
 enum Category {
@@ -197,46 +229,4 @@ enum ProductState {
   SWAPPED
   INSTORAGE
   LISTEDFORSALE
-}
-
-model LikedProduct {
-  customer            Customer @relation(fields: [customerId], references: [customerId])
-  customerId          String
-  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
-  productLicensePlate String
-  createdAt           DateTime @default(now())
-
-  @@id([customerId, productLicensePlate])
-}
-
-model Event {
-  id              String   @id @default(uuid())
-  title           String
-  aboutText       String?
-  startTime       DateTime
-  endTime         DateTime
-  location        String
-  imageUrl        String
-  mapsUrl         String?
-  registrationUrl String?
-}
-
-model SubCategory {
-  id       String    @id @default(uuid())
-  name     String
-  category Category
-  products Product[]
-}
-
-model Color {
-  name      String    @id
-  colorCode String
-  products  Product[]
-}
-
-model Brand {
-  id        String    @id @default(uuid())
-  name      String
-  products  Product[]
-  brandTier BrandTier
 }
