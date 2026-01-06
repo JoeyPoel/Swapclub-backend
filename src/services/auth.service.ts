@@ -2,7 +2,8 @@ import prisma from "../config/prisma";
 import bcrypt from "bcryptjs";
 import { createJWT } from "../middlewares/jwt";
 import { Actor } from "../types/actor";
-import { PermissionLevel } from "../types/permission";
+import { Permission, PermissionLevel } from "../types/permission";
+import e from "express";
 
 export interface LoginInput {
   email: string;
@@ -33,9 +34,28 @@ export async function loginEmployee(input: LoginInput) {
   }
 
   //this indicates a volunteer
-  if(user.permissionLevel == 3)
+  if(employee.permissionLevel == Permission.VOLUNTEER)
   {
-    if(user.)
+    if(employee.volunteerExpirationDate != null)
+    {
+      if(employee.volunteerExpirationDate > new Date())
+      {
+        //volunteer access is still valid
+        
+      }
+      else
+      {
+        const error = new Error("Volunteer access expired");
+        (error as any).status = 403;
+        throw error;
+      }
+    }
+    else
+    {
+      const error = new Error("Volunteer access expired");
+        (error as any).status = 403;
+        throw error;
+    }
   }
   //use bcrypt to check against passwordhash
   const isValid = await bcrypt.compare(input.password, employee.passwordHash);

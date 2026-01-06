@@ -285,7 +285,7 @@ async function seedSwap(): Promise<void> {
   const swap = await prisma.swap.create({
     data: {
       productLicensePlate: productCode,
-      buyerId: "1",
+      buyerId: "2n3ij4n3-dcm7-32mc-m4k6-23n4k5m6c7v8",
       swapTime: new Date(),
     },
   });
