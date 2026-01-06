@@ -10,11 +10,13 @@ import { Actor } from "../types/actor";
  * Routes of endpoints connected to the wallet are defined in this class.
  * @author Rowen Zaal.
  */
-const walletController = new WalletController();
 export class WalletRoutes {
     public router: Router = Router();
 
-    public constructor(private pointActivityController: PointActivityController) {
+    public constructor(
+        private walletController: WalletController,
+        private pointActivityController: PointActivityController
+    ) {
         this.setRoutes();
     }
 
@@ -30,7 +32,7 @@ export class WalletRoutes {
             "/:walletNumber/points",
             authMiddleware,
             requireActor(Actor.CUSTOMER),
-            walletController.getWalletPointsById.bind(walletController)
+            this.walletController.getWalletPointsById.bind(this.walletController)
         );
 
         this.router.get(
@@ -54,8 +56,7 @@ export class WalletRoutes {
             "/stats",
             authMiddleware,
             requireActor(Actor.CUSTOMER),
-            walletController.getWalletStats.bind(walletController)
+            this.walletController.getWalletStats.bind(this.walletController)
         );
     }
-
 }
