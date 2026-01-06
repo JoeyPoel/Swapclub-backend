@@ -42,7 +42,7 @@ export class WalletService {
     }
 
     /**
-     * Maps a WalletStatsReadModel to a WalletStats DTO.
+     * Calculates wallet stats and maps a WalletStatsReadModel to a WalletStats DTO.
      * @param walletStatsReadModel is a WalletStatsReadModel containing walletNumber and point activities.
      * @author Rowen Zaal.
      */
