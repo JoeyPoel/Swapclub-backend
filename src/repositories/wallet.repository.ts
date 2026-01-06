@@ -2,7 +2,7 @@ import {WalletRepositoryInterface} from "./interfaces/wallet.repository.interfac
 import {Wallet} from "@prisma/client";
 import prisma from "../config/prisma";
 import {InternalServerError} from "../errors/AppError";
-
+import { WalletStatsReadModel } from "../dto/wallet/wallet.stats.read.model";
 
 export class WalletRepository implements WalletRepositoryInterface {
 
@@ -16,12 +16,23 @@ export class WalletRepository implements WalletRepositoryInterface {
         }
     }
 
-    public async getWalletWithPointActivities(walletNumber: string): Promise<Wallet | null> {
+    /**
+     * Retrieves a wallet with only the data required to calculate wallet statistics.
+     * @param walletNumber is the unique wallet id.
+     * @author Rowen Zaal.
+     */
+    public async findWalletWithActivitiesForStats(walletNumber: string): Promise<WalletStatsReadModel | null> {
         return await prisma.wallet.findUnique({
             where : { walletNumber },
-            include: {
-                pointActivities: true
-            }
-        })
+            select: {
+                walletNumber: true,
+                pointActivities: {
+                    select: {
+                        points: true,
+                        type: true,
+                    },
+                },
+            },
+        });
     }
 }
