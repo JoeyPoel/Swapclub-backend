@@ -30,6 +30,12 @@ export async function loginUser(input: LoginInput) {
     (error as any).status = 403;
     throw error;
   }
+
+  //this indicates a volunteer
+  if(user.permissionLevel == 3)
+  {
+    if(user.)
+  }
   //use bcrypt to check against passwordhash
   const isValid = await bcrypt.compare(input.password, user.passwordHash);
 
