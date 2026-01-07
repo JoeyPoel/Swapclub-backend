@@ -53,9 +53,10 @@ export class OpenAIService {
      * 3. Generate Answer (using retrieved product context).
      * 
      * @param question The user's natural language question.
+     * @param history Optional conversation history.
      * @returns The AI's generated response string.
      */
-    public async askQuestion(question: string): Promise<string> {
+    public async askQuestion(question: string, history: { role: 'user' | 'assistant', content: string }[] = []): Promise<string> {
         try {
             // STEP 1: Retrieval-Augmented Keyword Extraction
             // We fetch valid entities (Brands, Colors, Types) to guide the AI in extracting relevant search terms.
@@ -126,9 +127,10 @@ export class OpenAIService {
             const completion = await this.openai.chat.completions.create({
                 messages: [
                     { role: "system", content: systemPrompt },
+                    ...history,
                     { role: "user", content: question },
                 ],
-                model: "gpt-3.5-turbo", // Cost-effective model for response generation
+                model: "gpt-4o-mini", // Upgraded to 4o-mini for better context handling
             });
 
             return completion.choices[0].message.content || "I'm sorry, I couldn't generate a response.";

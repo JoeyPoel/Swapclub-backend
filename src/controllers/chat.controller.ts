@@ -15,13 +15,13 @@ export class ChatController {
      */
     public chat = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
-            const { question } = req.body;
+            const { question, history } = req.body;
 
             if (!question || typeof question !== 'string') {
                 throw new BadRequestError("Question is required and must be a string.");
             }
 
-            const answer = await this.openAIService.askQuestion(question.trim());
+            const answer = await this.openAIService.askQuestion(question.trim(), history || []);
 
             res.status(200).json({ answer });
         } catch (error) {
