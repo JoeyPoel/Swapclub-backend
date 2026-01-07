@@ -18,6 +18,8 @@ import { ColorRoutes } from "./color.routes";
 import { BrandController } from "../controllers/brand.controller";
 import { BrandRoutes } from "./brand.routes";
 import { WalletController } from "../controllers/wallet.controller";
+import { VolunteerController } from "../controllers/volunteer.controller";
+import { VolunteerRoutes } from "./volunteer.routes";
 
 // TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
@@ -30,6 +32,7 @@ export interface ServerDependencies {
     subCategoryController: SubCategoryController;
     colorController: ColorController;
     brandController: BrandController;
+    volunteerController: VolunteerController;
 }
 
 export class RouteHandler {
@@ -53,6 +56,7 @@ export class RouteHandler {
         router.use("/subcategories", new SubCategoryRoutes(serverDependencies.subCategoryController).router);
         router.use("/colors", new ColorRoutes(serverDependencies.colorController).router);
         router.use("/brands", new BrandRoutes(serverDependencies.brandController).router);
+        router.use("/volunteers", new VolunteerRoutes(serverDependencies.volunteerController).router);
 
         return router;
     }
