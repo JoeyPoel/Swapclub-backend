@@ -36,25 +36,11 @@ export async function loginEmployee(input: LoginInput) {
   //this indicates a volunteer
   if(employee.permissionLevel == Permission.VOLUNTEER)
   {
-    if(employee.volunteerExpirationDate != null)
-    {
-      if(employee.volunteerExpirationDate > new Date())
-      {
-        //volunteer access is still valid
-        
-      }
-      else
-      {
-        const error = new Error("Volunteer access expired");
-        (error as any).status = 403;
-        throw error;
-      }
-    }
-    else
+    if(employee.volunteerExpirationDate! < new Date())
     {
       const error = new Error("Volunteer access expired");
-        (error as any).status = 403;
-        throw error;
+      (error as any).status = 403;
+      throw error;
     }
   }
   //use bcrypt to check against passwordhash
