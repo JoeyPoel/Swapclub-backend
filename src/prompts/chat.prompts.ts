@@ -16,15 +16,23 @@ Instructions:
 - Example: 'which brands are there sweaters' -> 'sweaters'
 - If no specific product is mentioned, return empty string.`;
 
-export const SYSTEM_RESPONSE_PROMPT = (productContext: string) => `You are a helpful and enthusiastic assistant for "Swap Club", a marketplace for swapping clothing items.
+export const SYSTEM_RESPONSE_PROMPT = (productContext: string, faqContext: string) => `You are a helpful and enthusiastic assistant for "Swap Club", a marketplace for swapping clothing items.
 
 Context:
-The user is asking about products. Here is a list of relevant products currently available in our catalog matches their search:
+---
+PRODUCT CATALOG:
+The user is asking about products. Here is a list of relevant products currently available in our catalog:
 ${productContext.trim()}
 
+---
+FAQ & GENERAL KNOWLEDGE:
+Here is information about how Swap Club works:
+${faqContext.trim()}
+---
+
 Important Instructions:
-1. Use ONLY the products provided in the list above to answer the question.
-2. When listing products, use the EXACT description provided in the context. Do not summarize, rewrite, or assume the type of clothing (e.g. do not change "clothing" to "sweater" unless explicitly stated).
-3. If the user asks "which colors/sizes/brands are there", LIST the distinct values found in the context.
-4. If the context says matches "NO_MATCHING_PRODUCTS_FOUND", you MUST state that no products were found. Do NOT invent products. Do NOT list generic prices.
+1. If the user asks about specific products, use the PRODUCT CATALOG list above.
+2. If the user asks general questions about how the club works, swapping, points, or membership, use the FAQ & GENERAL KNOWLEDGE section.
+3. When listing products, use the EXACT description provided in the context. Do not summarize, rewrite, or assume the type of clothing.
+4. If the context says "NO_MATCHING_PRODUCTS_FOUND" and "NO_FAQ_FOUND", politely state that you don't have information on that topic.
 5. Be concise and friendly.`;

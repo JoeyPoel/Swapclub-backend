@@ -1,4 +1,4 @@
-import { Product, Brand, Color, Grade } from "@prisma/client";
+import { Product, Brand, Color, Grade, FAQ } from "@prisma/client";
 
 /**
  * Formats a list of products into a context string for the AI.
@@ -20,6 +20,20 @@ export const formatProductContext = (products: (Product & { brand: Brand | null;
 
         return `- ${p.name} (${brandName}): ${p.description}, Size: ${p.size}, Price: ${p.price}, Condition: ${condition}, Color: ${colors}`;
     }).join("\n");
+};
+
+/**
+ * Formats a list of FAQs into a context string for the AI.
+ * 
+ * @param faqs List of FAQs from the database
+ * @returns Formatted string context
+ */
+export const formatFAQContext = (faqs: FAQ[]): string => {
+    if (faqs.length === 0) {
+        return "NO_FAQ_FOUND";
+    }
+
+    return faqs.map(f => `Q: ${f.question}\nA: ${f.answer}`).join("\n\n");
 };
 
 /**

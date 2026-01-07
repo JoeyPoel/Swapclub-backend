@@ -3,9 +3,10 @@ import { ProductRepository } from "../repositories/product.repository";
 import { BrandRepository } from "../repositories/brand.repository";
 import { ColorRepository } from "../repositories/color.repository";
 import { SubCategoryRepository } from "../repositories/subcategory.repository";
+import { FAQRepository } from "../repositories/faq.repository";
 import { Product } from "@prisma/client";
 import { KEYWORD_EXTRACTION_PROMPT, SYSTEM_RESPONSE_PROMPT } from "../prompts/chat.prompts";
-import { formatProductContext, cleanKeywords } from "../utils/chat.utils";
+import { formatProductContext, formatFAQContext, cleanKeywords } from "../utils/chat.utils";
 
 /**
  * Service responsible for Natural Language Processing (NLP) interactions using OpenAI.
@@ -23,6 +24,7 @@ export class OpenAIService {
     private brandRepository: BrandRepository;
     private colorRepository: ColorRepository;
     private subCategoryRepository: SubCategoryRepository;
+    private faqRepository: FAQRepository;
 
     constructor() {
         if (!process.env.OPENAI_API_KEY) {
@@ -40,6 +42,7 @@ export class OpenAIService {
         this.brandRepository = new BrandRepository();
         this.colorRepository = new ColorRepository();
         this.subCategoryRepository = new SubCategoryRepository();
+        this.faqRepository = new FAQRepository();
     }
 
     /**
@@ -104,15 +107,21 @@ export class OpenAIService {
             const contextProducts = products.slice(0, 10);
 
             // STEP 3: Context Preparation
-            // Format the retrieved data into a clear string for the AI.
-            // Crucial: Handle the "Zero Results" case explicitly to prevent hallucinations.
-            const productContext = formatProductContext(contextProducts);
+            // We fetch all FAQs to give the AI general knowledge about Swap Club.
+            // For larger FAQ sets, we would use semantic search (embeddings), 
+            // but for a small set, providing all is more reliable.
+            const faqs = await this.faqRepository.findAll();
 
-            console.log(`[OpenAI] Generated Context:\n${productContext}`);
+            // Format the retrieved data into clear strings for the AI.
+            const productContext = formatProductContext(contextProducts);
+            const faqContext = formatFAQContext(faqs);
+
+            console.log(`[OpenAI] Generated Product Context:\n${productContext}`);
+            console.log(`[OpenAI] Generated FAQ Context:\n${faqContext}`);
 
             // STEP 4: Final Response Generation
             // Send the context and original question to the AI to form a natural language answer.
-            const systemPrompt = SYSTEM_RESPONSE_PROMPT(productContext);
+            const systemPrompt = SYSTEM_RESPONSE_PROMPT(productContext, faqContext);
 
             const completion = await this.openai.chat.completions.create({
                 messages: [
