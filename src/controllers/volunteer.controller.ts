@@ -40,4 +40,13 @@ export class VolunteerController {
             res.status(500).send("Error updating expiration date");
         }
     }
+
+    public async getAllVolunteers(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const volunteers = await this.volunteerService.getAllVolunteers();
+            res.status(200).json(volunteers);
+        } catch (error) {
+            next(error);
+        }
+    }
 }

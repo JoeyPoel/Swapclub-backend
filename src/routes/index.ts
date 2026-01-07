@@ -21,6 +21,8 @@ import { ChatRoutes } from "./chat.routes";
 import { WalletController } from "../controllers/wallet.controller";
 import { UserRoutes } from "./user.routes";
 import { UserController } from "../controllers/user.controller";
+import { VolunteerController } from "../controllers/volunteer.controller";
+import { VolunteerRoutes } from "./volunteer.routes";
 
 // TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
@@ -34,6 +36,7 @@ export interface ServerDependencies {
     colorController: ColorController;
     brandController: BrandController;
     userController: UserController;
+    volunteerController: VolunteerController;
 }
 
 export class RouteHandler {
@@ -59,6 +62,7 @@ export class RouteHandler {
         router.use("/brands", new BrandRoutes(serverDependencies.brandController).router);
         router.use("/users", new UserRoutes(serverDependencies.userController).router);
         router.use("/chat", new ChatRoutes().router);
+        router.use("/volunteers", new VolunteerRoutes(serverDependencies.volunteerController).router);
 
         return router;
     }

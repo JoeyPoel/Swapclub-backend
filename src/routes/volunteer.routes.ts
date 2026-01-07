@@ -30,5 +30,12 @@ export class VolunteerRoutes {
             requireActor(Actor.USER),
             this.volunteerController.updateExpirationDate.bind(this.volunteerController)
         );
+
+        this.router.get(
+            '/',
+            authMiddleware,
+            requireActor(Actor.USER),
+            this.volunteerController.getAllVolunteers.bind(this.volunteerController)
+        );
     }
 }

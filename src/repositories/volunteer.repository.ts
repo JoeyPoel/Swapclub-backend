@@ -39,4 +39,12 @@ export class VolunteerRepository implements IVolunteerRepository {
             }
         });
     }
+
+    public async getAllVolunteers(): Promise<any[]> {
+        return await this.prisma.user.findMany({
+            where: {
+                permissionLevel: Permission.VOLUNTEER
+            }
+        });
+    }
 }
