@@ -10,7 +10,9 @@ export interface ProductRepositoryInterface {
         color?: Color[],
         pointsMin?: number,
         pointsMax?: number,
-        keyword?: string): Promise<(Product & { brand: Brand | null })[]>;
+        keyword?: string,
+        sortBy?: string,
+        sortOrder?: 'asc' | 'desc'): Promise<(Product & { brand: Brand | null })[]>;
     getProductById(id: string): Promise<(Product & { grade: Grade | null; brand: Brand | null }) | null>;
     create(data: Product): Promise<Product>;
     getAllProducts(): Promise<Product[]>;
