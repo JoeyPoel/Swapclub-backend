@@ -1,4 +1,4 @@
-import { loginUser } from "../auth.service";
+import { loginEmployee } from "../auth.service";
 
 // mock prisma
 jest.mock("../../config/prisma", () => {
@@ -59,7 +59,7 @@ describe("loginUser", () => {
     // password correct
     mockedBcrypt.compare.mockResolvedValue(true);
 
-    const result = await loginUser({
+    const result = await loginEmployee({
       email: "admin@swapclub.local",
       password: "theSwapClub!@#",
     });
@@ -77,7 +77,7 @@ describe("loginUser", () => {
 
     expect(result).toEqual({
       token: "fake-jwt-token",
-      user: {
+      employee: {
         userId: 1,
         email: "admin@swapclub.local",
         userName: "Admin",
@@ -89,7 +89,7 @@ describe("loginUser", () => {
     mockedPrisma.user.findUnique.mockResolvedValue(null);
 
     await expect(
-      loginUser({ email: "unknown@example.com", password: "test" })
+      loginEmployee({ email: "unknown@example.com", password: "test" })
     ).rejects.toMatchObject({
       message: "Invalid email or password",
       status: 401,
@@ -103,7 +103,7 @@ describe("loginUser", () => {
     });
 
     await expect(
-      loginUser({ email: baseUser.email, password: "Admin123!" })
+      loginEmployee({ email: baseUser.email, password: "Admin123!" })
     ).rejects.toMatchObject({
       message: "Access denied",
       status: 403,
@@ -115,7 +115,7 @@ describe("loginUser", () => {
     mockedBcrypt.compare.mockResolvedValue(false);
 
     await expect(
-      loginUser({ email: baseUser.email, password: "wrong" })
+      loginEmployee({ email: baseUser.email, password: "wrong" })
     ).rejects.toMatchObject({
       message: "Invalid email or password",
       status: 401,

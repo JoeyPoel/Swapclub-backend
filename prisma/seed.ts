@@ -289,7 +289,7 @@ async function seedSwap(): Promise<void> {
   const swap = await prisma.swap.create({
     data: {
       productLicensePlate: productCode,
-      buyerId: (await prisma.customer.findFirst())?.customerId || "1",
+      buyerId: "2n3ij4n3-dcm7-32mc-m4k6-23n4k5m6c7v8",
       swapTime: new Date(),
     },
   });
@@ -369,27 +369,47 @@ async function seedEvents(): Promise<void> {
     data: [
       {
         title: "First Saturdays - Gallery Tour",
-        description: "Guided tour through the gallery district with focus on sustainable fashion.",
+        aboutText:
+          "Do you enjoy visiting galleries but hesitate to step inside on your own?\nOr do you want to catch up on the latest exhibitions while meeting new people?",
         startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
         endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
         location: "Gallery District",
         imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
+        mapsUrl: "https://maps.app.goo.gl/2miN1AEcRY9CFhGKA",
+        registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
       },
       {
         title: "Downtown Clothing Swap",
-        description: "Bring your clothes and swap them with others in the community.",
+        aboutText:
+          "Bring your best pieces and discover new favorites. Swap in a relaxed community setting.",
         startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
         endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
         location: "Community Center, Downtown",
         imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
+        mapsUrl: "https://maps.app.goo.gl/2wxuVZPSzTENrB1s6",
+        registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
       },
       {
         title: "Sustainable Fashion Meetup",
-        description: "Meet like-minded people and discuss sustainable fashion trends.",
+        aboutText:
+          "Meet like-minded people and discuss sustainable fashion trends.",
         startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
         endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
         location: "Swap Club HQ",
         imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
+        mapsUrl: "https://maps.app.goo.gl/x4rUX2FuiNQZaz8G9",
+        registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+      },
+      {
+        title: "Book Swap & Reading Night",
+        aboutText:
+          "Whether you’re a lifelong book lover or just looking for the perfect opportunity to start a new read, this event offers the ideal space!",
+        startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 18, 0),
+        endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 20, 0),
+        location: "Zoku Amsterdam",
+        imageUrl: "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1170821445%2F2097159609773%2F1%2Foriginal.20251112-204546?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.479&fp-y=0.496&s=e2a904c3deddbad49b19e0a13f469262",
+        mapsUrl: "https://maps.app.goo.gl/WJnsEvR4es64tocC8",
+        registrationUrl: "https://www.eventbrite.nl/e/book-swap-reading-night-tickets-1968842740637?viewDetails=true",
       },
     ],
   });

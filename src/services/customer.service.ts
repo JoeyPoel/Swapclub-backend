@@ -1,11 +1,13 @@
 import prisma from "../config/prisma";
 import {Customer} from "@prisma/client";
 import {CustomerRepository} from "../repositories/customer.repository";
-import {InternalServerError} from "../errors/AppError";
+import {InternalServerError, NotFoundError} from "../errors/AppError";
 import bcrypt from "bcryptjs";
 import { createJWT } from "../middlewares/jwt";
 import nodemailer from "nodemailer";
 import { Actor } from "../types/actor";
+import {CustomerProfileDto, CustomerWithWallet, toCustomerProfileDto} from "../dto/customer.profile.dto";
+import {randomUUID} from "node:crypto";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -73,6 +75,33 @@ export async function addCustomer(customerName: string, email: string, phoneNumb
   return newCustomer;
 
 }
+
+export async function newAddCustomer(
+    customerName: string,
+    email: string,
+    password: string,
+    phoneNumber?: string | null
+) {
+    await newInputCheck(customerName, email, password);
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const walletNumber = randomUUID();
+
+    const wallet = await addWallet(walletNumber);
+
+    const newCustomer = await customerRepository.newAddCustomer(
+        customerName,
+        email,
+        phoneNumber ?? null,
+        wallet.walletNumber,
+        passwordHash
+    );
+
+    await sendWelcomeEmail(email, customerName, password);
+
+    return newCustomer;
+}
 export async function editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   inputCheck(customerName, email, phoneNumber, walletNumber);
   return customerRepository.editCustomer(customerId, customerName, email, phoneNumber, walletNumber);
@@ -117,8 +146,14 @@ export const CustomerLogin = {
         return { token, customer };
     },
 
-    getProfile: async (customerId: string): Promise<Customer | null> => {
-        return await customerRepository.getCustomerById(customerId);
+    getProfile: async (customerId: string): Promise<CustomerProfileDto> => {
+        const customer: CustomerWithWallet | null = await customerRepository.getCustomerById(customerId);
+
+        if (!customer) {
+            throw new NotFoundError("No customer found");
+        }
+
+        return toCustomerProfileDto(customer);
     },
 };
 
@@ -182,5 +217,32 @@ async function inputCheck(customerName: string, email: string, phoneNumber: stri
   if (!/^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$/.test(walletNumber)) {
     throw new Error("Invalid wallet number format");
   }
+}
+
+async function newInputCheck(
+    customerName: string,
+    email: string,
+    password: string,
+    phoneNumber?: string | null
+) {
+    if (!customerName || !email || !password) {
+        throw new Error("Name, email and password are required");
+    }
+
+    if (customerName.length < 3) {
+        throw new Error("Customer name must be at least 3 characters");
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new Error("Invalid email format");
+    }
+
+    if (password.length < 8) {
+        throw new Error("Password must be at least 8 characters");
+    }
+
+    if (phoneNumber && !/^\+?[0-9 \-]{6,14}$/.test(phoneNumber)) {
+        throw new Error("Phone number must be a valid phone number");
+    }
 }
 

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { ActorType } from "./jwt";
+import { ActorType } from "../types/actor";
 
 /**
  * Middleware that authorizes requests based on the actor type in the JWT.

@@ -18,9 +18,11 @@ import { ColorRoutes } from "./color.routes";
 import { BrandController } from "../controllers/brand.controller";
 import { BrandRoutes } from "./brand.routes";
 import { ChatRoutes } from "./chat.routes";
+import { WalletController } from "../controllers/wallet.controller";
 
 // TODO: Expand this interface, add other controller classes.
 export interface ServerDependencies {
+    walletController: WalletController;
     pointActivityController: PointActivityController;
     productController: ProductController;
     gradeController: GradeController;
@@ -42,8 +44,7 @@ export class RouteHandler {
      */
     public static handleRoutes(serverDependencies: ServerDependencies): Router {
         const router: Router = Router();
-        router.use("/wallet", new WalletRoutes(serverDependencies.pointActivityController).router)
-
+        router.use("/wallet", new WalletRoutes(serverDependencies.walletController, serverDependencies.pointActivityController).router)
         router.use("/auth", authRoutes);
         router.use('/customer', customerRoutes);
         router.use("/products", new ProductRoutes(serverDependencies.productController).router);

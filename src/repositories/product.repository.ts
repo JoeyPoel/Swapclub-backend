@@ -18,7 +18,9 @@ export class ProductRepository implements ProductRepositoryInterface {
         color?: Color[],
         pointsMin?: number,
         pointsMax?: number,
-        keyword?: string): Promise<(Product & { brand: Brand | null; grade: Grade | null; colors: Color[] })[]> {
+        keyword?: string,
+        sortBy?: string,
+        sortOrder?: 'asc' | 'desc'): Promise<(Product & { brand: Brand | null; grade: Grade | null; colors: Color[] })[]> {
         try {
             const where: any = {
                 category: category || undefined,
@@ -80,9 +82,19 @@ export class ProductRepository implements ProductRepositoryInterface {
                 }
             }
 
+            let orderBy: any = undefined;
+            if (sortBy) {
+                if (sortBy === 'price') {
+                    orderBy = { price: sortOrder || 'asc' };
+                } else if (sortBy === 'date' || sortBy === 'newest') {
+                    orderBy = { createdAt: sortOrder || 'desc' };
+                }
+            }
+
             return await prisma.product.findMany({
                 where,
-                include: { grade: true, brand: true, colors: true }
+                include: { grade: true, brand: true, colors: true },
+                orderBy
             });
         } catch (error) {
             console.error("Error fetching products:", error);

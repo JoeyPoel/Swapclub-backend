@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { PermissionLevel } from "./jwt";
+import { PermissionLevel } from "../types/permission";
 
 /**
  * Middleware that authorizes requests based on the minimum required permission level.
