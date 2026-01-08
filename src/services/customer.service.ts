@@ -1,13 +1,13 @@
 import prisma from "../config/prisma";
-import {Customer} from "@prisma/client";
-import {CustomerRepository} from "../repositories/customer.repository";
-import {InternalServerError, NotFoundError} from "../errors/AppError";
+import { Customer } from "@prisma/client";
+import { CustomerRepository } from "../repositories/customer.repository";
+import { InternalServerError, NotFoundError } from "../errors/AppError";
 import bcrypt from "bcryptjs";
 import { createJWT } from "../middlewares/jwt";
 import nodemailer from "nodemailer";
 import { Actor } from "../types/actor";
-import {CustomerProfileDto, CustomerWithWallet, toCustomerProfileDto} from "../dto/customer.profile.dto";
-import {randomUUID} from "node:crypto";
+import { CustomerProfileDto, CustomerWithWallet, toCustomerProfileDto } from "../dto/customer.profile.dto";
+import { randomUUID } from "node:crypto";
 
 const customerRepository = new CustomerRepository();
 export interface CustomerLookupByWalletInput {
@@ -16,23 +16,21 @@ export interface CustomerLookupByWalletInput {
 
 export async function GetCustomerByWallet(input: CustomerLookupByWalletInput) {
 
-    console.log("Input: ");
-    console.log(input.walletNumber);
-    const customer = await prisma.customer.findUnique({
-        where: {walletNumber: input.walletNumber},
-        include: {
-            wallet: true,
-        }
-    });
-    
-    if(!customer)
-    { 
-        const error = new Error("No customer found by the given wallet");
-        (error as any).status = 404;
-        throw error;
+
+  const customer = await prisma.customer.findUnique({
+    where: { walletNumber: input.walletNumber },
+    include: {
+      wallet: true,
     }
-    
-    return customer;
+  });
+
+  if (!customer) {
+    const error = new Error("No customer found by the given wallet");
+    (error as any).status = 404;
+    throw error;
+  }
+
+  return customer;
 }
 /**
  * @author Lars Visser
@@ -77,30 +75,30 @@ export async function addCustomer(customerName: string, email: string, phoneNumb
 }
 
 export async function newAddCustomer(
-    customerName: string,
-    email: string,
-    password: string,
-    phoneNumber?: string | null
+  customerName: string,
+  email: string,
+  password: string,
+  phoneNumber?: string | null
 ) {
-    await newInputCheck(customerName, email, password);
+  await newInputCheck(customerName, email, password);
 
-    const passwordHash = await bcrypt.hash(password, 10);
+  const passwordHash = await bcrypt.hash(password, 10);
 
-    const walletNumber = randomUUID();
+  const walletNumber = randomUUID();
 
-    const wallet = await addWallet(walletNumber);
+  const wallet = await addWallet(walletNumber);
 
-    const newCustomer = await customerRepository.newAddCustomer(
-        customerName,
-        email,
-        phoneNumber ?? null,
-        wallet.walletNumber,
-        passwordHash
-    );
+  const newCustomer = await customerRepository.newAddCustomer(
+    customerName,
+    email,
+    phoneNumber ?? null,
+    wallet.walletNumber,
+    passwordHash
+  );
 
-    await sendWelcomeEmail(email, customerName, password);
+  await sendWelcomeEmail(email, customerName, password);
 
-    return newCustomer;
+  return newCustomer;
 }
 export async function editCustomer(customerId: string, customerName: string, email: string, phoneNumber: string, walletNumber: string) {
   inputCheck(customerName, email, phoneNumber, walletNumber);
@@ -111,62 +109,62 @@ export async function deleteCustomer(customerId: string) {
 }
 
 export const CustomerLogin = {
-    login: async ({
-        email,
-        password,
-    }: {
-        email: string;
-        password: string;
-    }): Promise<{ token: string; customer: Customer }> => {
-        const customer = await customerRepository.getCustomerByEmail(email);
+  login: async ({
+    email,
+    password,
+  }: {
+    email: string;
+    password: string;
+  }): Promise<{ token: string; customer: Customer }> => {
+    const customer = await customerRepository.getCustomerByEmail(email);
 
-        if (!customer) {
-            throw new InternalServerError("No customer found!");
-        }
+    if (!customer) {
+      throw new InternalServerError("No customer found!");
+    }
 
-        // Compare bcrypt hashed password with plaintext
-        const match = await bcrypt.compare(password, customer.passwordHash);
+    // Compare bcrypt hashed password with plaintext
+    const match = await bcrypt.compare(password, customer.passwordHash);
 
-        if (!match) {
-            throw new InternalServerError(
-                "No customer found by the given password"
-            );
-        }
+    if (!match) {
+      throw new InternalServerError(
+        "No customer found by the given password"
+      );
+    }
 
-        if (!process.env.JWT_SECRET) {
-            throw new Error("JWT_SECRET is not defined in environment variables");
-        }
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is not defined in environment variables");
+    }
 
-        const token = createJWT({
-            sub: customer.customerId,
-            type: Actor.CUSTOMER,
-            email: customer.email,
-        })
+    const token = createJWT({
+      sub: customer.customerId,
+      type: Actor.CUSTOMER,
+      email: customer.email,
+    })
 
-        return { token, customer };
-    },
+    return { token, customer };
+  },
 
-    getProfile: async (customerId: string): Promise<CustomerProfileDto> => {
-        const customer: CustomerWithWallet | null = await customerRepository.getCustomerById(customerId);
+  getProfile: async (customerId: string): Promise<CustomerProfileDto> => {
+    const customer: CustomerWithWallet | null = await customerRepository.getCustomerById(customerId);
 
-        if (!customer) {
-            throw new NotFoundError("No customer found");
-        }
+    if (!customer) {
+      throw new NotFoundError("No customer found");
+    }
 
-        return toCustomerProfileDto(customer);
-    },
+    return toCustomerProfileDto(customer);
+  },
 };
 
 async function addWallet(walletNumber: string) {
-    try {
-      const existingWallet = await prisma.wallet.findUnique({ where: { walletNumber: walletNumber } });
-      if (existingWallet) {
-          return existingWallet;
-      }
-      return prisma.wallet.create({ data: { walletNumber: walletNumber, points: 0 } });
-    } catch (error) {
-      throw new Error("Failed to create wallet: " + (error as Error).message);
+  try {
+    const existingWallet = await prisma.wallet.findUnique({ where: { walletNumber: walletNumber } });
+    if (existingWallet) {
+      return existingWallet;
     }
+    return prisma.wallet.create({ data: { walletNumber: walletNumber, points: 0 } });
+  } catch (error) {
+    throw new Error("Failed to create wallet: " + (error as Error).message);
+  }
 }
 
 async function sendWelcomeEmail(
@@ -193,15 +191,15 @@ async function sendWelcomeEmail(
       html: `<b>Your account has been created. Your temporary password is: ${password}</b>
       <p>Please change your password after logging in or following this link: 
       <a href="${changePasswordLink}">${changePasswordLink}</a></p>`,
-        });
+    });
 
-    console.log("Message sent:", info.messageId);
+
   } catch (error) {
     console.error("Error sending welcome email:", (error as Error).message);
   }
 }
 async function inputCheck(customerName: string, email: string, phoneNumber: string, walletNumber: string) {
-  if (!customerName || !email || !walletNumber ) {
+  if (!customerName || !email || !walletNumber) {
     throw new Error("Name, email, phone number, and wallet number are required");
   }
   if (customerName.length < 3 || !/^[a-zA-Z]+( [a-zA-Z]+)+$/.test(customerName.trim())) {
@@ -220,29 +218,29 @@ async function inputCheck(customerName: string, email: string, phoneNumber: stri
 }
 
 async function newInputCheck(
-    customerName: string,
-    email: string,
-    password: string,
-    phoneNumber?: string | null
+  customerName: string,
+  email: string,
+  password: string,
+  phoneNumber?: string | null
 ) {
-    if (!customerName || !email || !password) {
-        throw new Error("Name, email and password are required");
-    }
+  if (!customerName || !email || !password) {
+    throw new Error("Name, email and password are required");
+  }
 
-    if (customerName.length < 3) {
-        throw new Error("Customer name must be at least 3 characters");
-    }
+  if (customerName.length < 3) {
+    throw new Error("Customer name must be at least 3 characters");
+  }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        throw new Error("Invalid email format");
-    }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Invalid email format");
+  }
 
-    if (password.length < 8) {
-        throw new Error("Password must be at least 8 characters");
-    }
+  if (password.length < 8) {
+    throw new Error("Password must be at least 8 characters");
+  }
 
-    if (phoneNumber && !/^\+?[0-9 \-]{6,14}$/.test(phoneNumber)) {
-        throw new Error("Phone number must be a valid phone number");
-    }
+  if (phoneNumber && !/^\+?[0-9 \-]{6,14}$/.test(phoneNumber)) {
+    throw new Error("Phone number must be a valid phone number");
+  }
 }
 

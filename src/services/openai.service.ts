@@ -86,7 +86,7 @@ export class OpenAIService {
             // Sanitize extraction output
             keywords = cleanKeywords(keywords);
 
-            console.log(`[OpenAI] Extracted Keywords: "${keywords}"`);
+
 
             let searchTerm = keywords;
 
@@ -101,8 +101,7 @@ export class OpenAIService {
                 searchTerm.length > 2 ? searchTerm : undefined
             );
 
-            console.log(`[OpenAI] User Question: "${question}"`);
-            console.log(`[OpenAI] Found ${products.length} products in DB.`);
+
 
             // Limit context size for performance and token usage
             const contextProducts = products.slice(0, 10);
@@ -117,8 +116,7 @@ export class OpenAIService {
             const productContext = formatProductContext(contextProducts);
             const faqContext = formatFAQContext(faqs);
 
-            console.log(`[OpenAI] Generated Product Context:\n${productContext}`);
-            console.log(`[OpenAI] Generated FAQ Context:\n${faqContext}`);
+
 
             // STEP 4: Final Response Generation
             // Send the context and original question to the AI to form a natural language answer.
