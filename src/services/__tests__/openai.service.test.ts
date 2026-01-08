@@ -4,6 +4,7 @@ import { ProductRepository } from '../../repositories/product.repository';
 import { BrandRepository } from '../../repositories/brand.repository';
 import { ColorRepository } from '../../repositories/color.repository';
 import { SubCategoryRepository } from '../../repositories/subcategory.repository';
+import { FAQRepository } from '../../repositories/faq.repository';
 import * as ChatUtils from '../../utils/chat.utils';
 
 // Mocks
@@ -12,6 +13,7 @@ jest.mock('../../repositories/product.repository');
 jest.mock('../../repositories/brand.repository');
 jest.mock('../../repositories/color.repository');
 jest.mock('../../repositories/subcategory.repository');
+jest.mock('../../repositories/faq.repository');
 
 describe('OpenAIService', () => {
     let openAIService: OpenAIService;
@@ -20,6 +22,7 @@ describe('OpenAIService', () => {
     let mockBrandRepository: jest.Mocked<BrandRepository>;
     let mockColorRepository: jest.Mocked<ColorRepository>;
     let mockSubCategoryRepository: jest.Mocked<SubCategoryRepository>;
+    let mockFAQRepository: jest.Mocked<FAQRepository>;
 
     beforeEach(() => {
         jest.clearAllMocks();
@@ -38,11 +41,13 @@ describe('OpenAIService', () => {
         mockBrandRepository = new BrandRepository() as any;
         mockColorRepository = new ColorRepository() as any;
         mockSubCategoryRepository = new SubCategoryRepository() as any;
+        mockFAQRepository = new FAQRepository() as any;
 
         (ProductRepository as jest.Mock).mockImplementation(() => mockProductRepository);
         (BrandRepository as jest.Mock).mockImplementation(() => mockBrandRepository);
         (ColorRepository as jest.Mock).mockImplementation(() => mockColorRepository);
         (SubCategoryRepository as jest.Mock).mockImplementation(() => mockSubCategoryRepository);
+        (FAQRepository as jest.Mock).mockImplementation(() => mockFAQRepository);
 
         openAIService = new OpenAIService();
     });
@@ -50,8 +55,9 @@ describe('OpenAIService', () => {
     describe('askQuestion (AAA & BICEP)', () => {
 
         // Happy Path - The standard execution flow
+        // AAA Pattern (Arrange-Act-Assert) + FIRST Principle (Independent)
         it('should return a valid answer when products are found', async () => {
-            // [ARRANGE]: Set up the precise conditions for the test.
+            // [ARRANGE] (AAA Principle): Set up the precise conditions for the test.
             // We define the inputs (question) and the expected outputs (mockKeywords, mockAnswer).
             // We also configure our mock dependencies to behave exactly as we need them to for this scenario.
             const question = "Do you have any red t-shirts?";
@@ -61,6 +67,7 @@ describe('OpenAIService', () => {
             mockBrandRepository.findAll.mockResolvedValue([{ name: 'Nike' } as any]);
             mockColorRepository.findAll.mockResolvedValue([{ name: 'Red' } as any]);
             mockSubCategoryRepository.findAll.mockResolvedValue([{ name: 'T-Shirts' } as any]);
+            mockFAQRepository.findAll.mockResolvedValue([]);
 
             // Mocking the external OpenAI service to return structured data we can control.
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
@@ -94,6 +101,7 @@ describe('OpenAIService', () => {
             expect(mockBrandRepository.findAll).toHaveBeenCalled();
             expect(mockColorRepository.findAll).toHaveBeenCalled();
             expect(mockSubCategoryRepository.findAll).toHaveBeenCalled();
+            expect(mockFAQRepository.findAll).toHaveBeenCalled();
             expect(mockOpenAI.chat.completions.create).toHaveBeenCalledTimes(2); // Verified logic: Extraction + Generation calls
             expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(
                 undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, mockKeywords
@@ -109,6 +117,7 @@ describe('OpenAIService', () => {
             mockBrandRepository.findAll.mockResolvedValue([]);
             mockColorRepository.findAll.mockResolvedValue([]);
             mockSubCategoryRepository.findAll.mockResolvedValue([]);
+            mockFAQRepository.findAll.mockResolvedValue([]);
 
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
                 choices: [{ message: { content: "spaceship" } }]
@@ -151,6 +160,7 @@ describe('OpenAIService', () => {
             mockBrandRepository.findAll.mockResolvedValue([]);
             mockColorRepository.findAll.mockResolvedValue([]);
             mockSubCategoryRepository.findAll.mockResolvedValue([]);
+            mockFAQRepository.findAll.mockResolvedValue([]);
 
             // We return "dirty" data from the first AI step
             (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
@@ -169,8 +179,46 @@ describe('OpenAIService', () => {
             // We Verify that the repository was called with the CLEANED version ("dirty keywords"), not the original ("  dirty, keywords  ").
             // This confirms the internal data processing logic works as intended.
             expect(mockProductRepository.getAllProducts).toHaveBeenCalledWith(
-                undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, "dirty keywords"
+                undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, 'dirty keywords'
             );
+        });
+
+        // [FIRST] - Isolated: Verifying that chat history is correctly passed to the OpenAI completion call.
+        // This ensures the bot can handle conversational context (F in FIRST).
+        it('should pass chat history to the OpenAI completion call', async () => {
+            // [ARRANGE]
+            const question = 'Tell me more.';
+            const history: { role: 'user' | 'assistant', content: string }[] = [
+                { role: 'user', content: 'What is Swap Club?' },
+                { role: 'assistant', content: 'Swap Club is a platform for swapping items.' }
+            ];
+            const mockAnswer = 'Sure, I can tell you more.';
+
+            mockBrandRepository.findAll.mockResolvedValue([]);
+            mockColorRepository.findAll.mockResolvedValue([]);
+            mockSubCategoryRepository.findAll.mockResolvedValue([]);
+            mockFAQRepository.findAll.mockResolvedValue([]);
+
+            (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
+                choices: [{ message: { content: 'more' } }]
+            });
+            mockProductRepository.getAllProducts.mockResolvedValue([]);
+            (mockOpenAI.chat.completions.create as jest.Mock).mockResolvedValueOnce({
+                choices: [{ message: { content: mockAnswer } }]
+            });
+
+            // [ACT]
+            const result = await openAIService.askQuestion(question, history);
+
+            // [ASSERT]
+            expect(result).toBe(mockAnswer);
+            // RIGHT-BICEP: Check that the internal history is actually used in the prompt generation
+            expect(mockOpenAI.chat.completions.create).toHaveBeenNthCalledWith(2, expect.objectContaining({
+                messages: expect.arrayContaining([
+                    ...history,
+                    { role: 'user', content: question }
+                ])
+            }));
         });
     });
 });
