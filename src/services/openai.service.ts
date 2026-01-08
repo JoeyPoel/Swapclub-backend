@@ -130,7 +130,7 @@ export class OpenAIService {
                     ...history,
                     { role: "user", content: question },
                 ],
-                model: "gpt-4o-mini", // Upgraded to 4o-mini for better context handling
+                model: "gpt-4o-mini", // using 4o-mini for less tokens and faster response
             });
 
             return completion.choices[0].message.content || "I'm sorry, I couldn't generate a response.";
