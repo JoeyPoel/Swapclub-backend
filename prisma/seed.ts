@@ -90,29 +90,30 @@ main()
     await prisma.$disconnect();
   });
 async function seedUser(): Promise<void> {
-  const email = "admin@swapclub.local";
-  const password = "theSwapClub!@#";
+  const email = ["admin@swapclub.local", "volunteer@swapclub.local", "volunteer2@swapclub.local", "owner@swapclub.local"];
+  const password = ["theSwapClub!@#", "volunteerPass1!", "volunteerPass2!", "ownerPass1!"];
+  const permissionLevels = [1, 2, 2, 1];
 
-  const existing = await prisma.user.findUnique({ where: { email } });
-
+  for (let i = 0; i < email.length; i++) {
+  const existing = await prisma.user.findUnique({ where: { email: email[i] } });
   if (existing) {
     log("Admin already exists, skipping seed");
     return;
   }
 
-  const passwordHash = await bcrypt.hash(password, 10);
+  const passwordHash = await bcrypt.hash(password[i], 10);
   const admin = await prisma.user.create({
     data: {
-      userId: "1",
-      email,
-      userName: "Swapclub Admin",
+      email: email[i],
+      userName: email[i].split("@")[0],
       passwordHash,
-      permissionLevel: 1,
+      permissionLevel: permissionLevels[i],
     },
   });
 
   log("Admin user created:");
   log(JSON.stringify({ email: admin.email }));
+}
 }
 async function seedWallet(): Promise<void> {
   const points = [60, 30, 24, 143, 356, 120, 80, 27, 5, 68];
@@ -317,14 +318,18 @@ async function seedProduct(): Promise<void> {
       const randomSub = subCategories.length > 0 
         ? subCategories[Math.floor(Math.random() * subCategories.length)].id 
         : null;
-
+      const users = await prisma.user.findMany();
+      if (users.length === 0) {
+        throw new Error("No users found to assign gradedByUserId");
+      }
+      const gradedBy = users[Math.floor(Math.random() * users.length)].userId;
       try {
         const product = await prisma.product.create({
           data: {
             licensePlate: productCode,
             name: productName,
             description: `This is a unique ${randomColorName.toLowerCase()} ${category.toLowerCase()} from ${randomBrandName}.`,
-            gradedBy: "1",
+            gradedBy: gradedBy,
             price: randomPrice,
             pictures: [
               "https://cdn.deporvillage.com/cdn-cgi/image/h=605,w=484,dpr=1,f=auto,q=75,fit=contain,background=white/product-vertical/TNF-NF0A88TX21L_001.jpg",
@@ -343,7 +348,7 @@ async function seedProduct(): Promise<void> {
         await prisma.grade.create({
           data: {
             productLicensePlate: product.licensePlate,
-            gradedByUserId: "1",
+            gradedByUserId: gradedBy,
             gradeDate: new Date(),
             condition: randomCondition as Condition,
             defectLevel: DefectLevel.NONE,

@@ -30,6 +30,9 @@ import { CustomerService } from "./services/customer.service";
 import { SwapController } from "./controllers/swap.controller";
 import { SwapRepository } from "./repositories/swap.repository";
 import { SwapService } from "./services/swap.service";
+import { UserController } from "./controllers/user.controller";
+import { UserRepository } from "./repositories/user.repository";
+import { UserService } from "./services/user.service";
 import morgan from "morgan";
 import { VERBOSE_LOGGING } from "./config/env";
 
@@ -68,13 +71,19 @@ const swapRepository = new SwapRepository();
 const swapService = new SwapService(swapRepository);
 const swapController = new SwapController(swapService);
 
+const userRepository = new UserRepository();
+const userService = new UserService(userRepository);
+const userController = new UserController(userService);
+
 const colorRepository = new ColorRepository();
 const colorController = new ColorController(colorRepository);
 
 const brandRepository = new BrandRepository();
 const brandController = new BrandController(brandRepository);
 
-const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController, customerController, swapController };
+
+
+const serverDependencies = { pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController, customerController, swapController, userController };
 
 app.use(cors());
 app.use(express.json()); 

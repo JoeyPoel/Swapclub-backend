@@ -52,7 +52,7 @@ model PointActivity {
   title        String
   type         PointActivityType
   timestamp    DateTime          @default(now())
-  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber])
+  wallet       Wallet            @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade)
 }
 
 model Product {
@@ -76,7 +76,7 @@ model Product {
   brand         Brand?         @relation(fields: [brandId], references: [id])
   grader        User?          @relation(fields: [gradedBy], references: [userId])
   subCategory   SubCategory?   @relation(fields: [subCategoryId], references: [id])
-  wallet        Wallet         @relation(fields: [walletNumber], references: [walletNumber])
+  wallet        Wallet?        @relation(fields: [walletNumber], references: [walletNumber])
   swaps         Swap[]
   colors        Color[]        @relation("ColorToProduct")
 }
@@ -84,7 +84,7 @@ model Product {
 model Grade {
   gradeId             String       @id @default(uuid())
   productLicensePlate String       @unique
-  gradedByUserId      String
+  gradedByUserId      String?
   gradeDate           DateTime     @default(now())
   condition           Condition
   defectLevel         DefectLevel
@@ -99,7 +99,7 @@ model Grade {
   selections          Json
   createdAt           DateTime     @default(now())
   walletWalletNumber  String?
-  gradedByUser        User         @relation(fields: [gradedByUserId], references: [userId])
+  gradedByUser        User?        @relation(fields: [gradedByUserId], references: [userId], onDelete: SetNull)
   product             Product      @relation(fields: [productLicensePlate], references: [licensePlate])
   wallet              Wallet?      @relation(fields: [walletWalletNumber], references: [walletNumber])
 }
@@ -109,16 +109,16 @@ model Swap {
   productLicensePlate String
   buyerId             String
   swapTime            DateTime
-  buyer               Customer @relation(fields: [buyerId], references: [customerId])
-  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+  buyer               Customer @relation(fields: [buyerId], references: [customerId], onDelete: Cascade)
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate], onDelete: Cascade)
 }
 
 model LikedProduct {
   customerId          String
   productLicensePlate String
   createdAt           DateTime @default(now())
-  customer            Customer @relation(fields: [customerId], references: [customerId])
-  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate])
+  customer            Customer @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  product             Product  @relation(fields: [productLicensePlate], references: [licensePlate], onDelete: Cascade)
 
   @@id([customerId, productLicensePlate])
 }

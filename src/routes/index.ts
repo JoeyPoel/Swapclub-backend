@@ -1,5 +1,7 @@
 import { Router } from "express";
 import authRoutes from "./auth.routes"
+import { UserRoutes } from "./user.routes"
+import { UserController } from "../controllers/user.controller";
 import { CustomerRoutes } from "./customer.routes"
 import { CustomerController } from "../controllers/customer.controller";
 import { WalletRoutes } from "./wallet.routes"
@@ -34,6 +36,7 @@ export interface ServerDependencies {
     colorController: ColorController;
     brandController: BrandController;
     customerController: CustomerController;
+    userController: UserController;
 }
 
 export class RouteHandler {
@@ -48,9 +51,9 @@ export class RouteHandler {
     public static handleRoutes(serverDependencies: ServerDependencies): Router {
         const router: Router = Router();
         router.use("/wallet", new WalletRoutes(serverDependencies.pointActivityController).router)
-
         router.use("/auth", authRoutes);
         router.use('/customer', new CustomerRoutes(serverDependencies.customerController).router);
+        router.use("/users", new UserRoutes(serverDependencies.userController).router);
         router.use("/products", new ProductRoutes(serverDependencies.productController).router);
         router.use("/grades", new GradeRoutes(serverDependencies.gradeController).router);
         router.use("/likes", new LikeRoutes(serverDependencies.likeController).router);

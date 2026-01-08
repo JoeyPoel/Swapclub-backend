@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {CustomerController} from "../controllers/customer.controller";
+import { CustomerController } from "../controllers/customer.controller";
 import { requireActor } from "../middlewares/requireActor";
 import { authMiddleware } from "../middlewares/auth";
 import { requirePermissionLevel } from "../middlewares/requirePermissionLevel";
