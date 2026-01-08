@@ -21,6 +21,7 @@ model User {
   permissionLevel Int
   grades          Grade[]
   products        Product[]
+  volunteerExpirationDate DateTime?
 }
 
 model Customer {

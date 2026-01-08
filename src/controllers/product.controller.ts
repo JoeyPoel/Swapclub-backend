@@ -21,8 +21,12 @@ export class ProductController {
       const brand: Brand[] = req.query.brand as Brand[];
       const subcategory: SubCategory[] = req.query.subcategory as SubCategory[];
       const color: Color[] = req.query.color as Color[];
+      const sortBy: string | undefined = req.query.sortBy as string;
+      const sortOrder: 'asc' | 'desc' | undefined = (req.query.sortOrder === 'asc' || req.query.sortOrder === 'desc')
+        ? req.query.sortOrder
+        : undefined;
 
-      const items = await this.productService.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword);
+      const items = await this.productService.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword, sortBy, sortOrder);
       res.status(200).json(items);
     } catch (error) {
       console.error("Error fetching products:", error);

@@ -21,7 +21,9 @@ export class ProductService {
         color?: Color[],
         pointsMin?: number,
         pointsMax?: number,
-        keyword?: string): Promise<(Product & { brand: Brand | null })[]> {
+        keyword?: string,
+        sortBy?: string,
+        sortOrder?: 'asc' | 'desc'): Promise<(Product & { brand: Brand | null })[]> {
 
         if (category && !Object.values(Category).includes(category)) {
             throw new BadRequestError("Invalid category");
@@ -36,8 +38,16 @@ export class ProductService {
             throw new BadRequestError("Invalid condition");
         }
 
+        if (sortBy && !['price', 'date', 'newest'].includes(sortBy)) {
+            throw new BadRequestError("Invalid sort option");
+        }
 
-        return await this.productRepository.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword);
+        if (sortOrder && !['asc', 'desc'].includes(sortOrder)) {
+            throw new BadRequestError("Invalid sort order");
+        }
+
+
+        return await this.productRepository.getAllProducts(category, gender, size, condition, brand, subcategory, color, pointsMin, pointsMax, keyword, sortBy, sortOrder);
     }
     public async getProductCount(): Promise<number> {
         return await this.productRepository.getProductCount();

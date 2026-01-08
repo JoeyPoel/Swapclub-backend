@@ -60,24 +60,51 @@ public CustomerLookupByWalletHandler = async (
     } catch (err) {
         next(err);
     }
-  }
-  public addCustomerHandler = async (
-    req: Request,
-    res: Response,
-  ) => {
-    try {
-      const { customerName, email, phoneNumber, walletNumber } = req.body;
-      if (!customerName || !email || !phoneNumber || !walletNumber ) {
-        return res.status(400).json({ error: "Name, email, phone number, and wallet number are required" });
+}
+const walletService = new WalletService();
+
+export async function getCustomersHandler(
+  req: Request,
+  res: Response,
+) {
+  try {
+    const input = req.query.input || "";
+    const start = req.query.start || 0; 
+    const countMode = req.query.count === "true";
+    const result = await getCustomers(input as string, Number(start), countMode);
+     if (Array.isArray(result)) {
+      for (const customer of result) {
+        const points = await walletService.getWalletPointsById(customer.walletNumber);
+        (customer as any).points = points ?? 0; // add the field safely
       }
-      const result = await this.customerService.addCustomer(customerName, email, phoneNumber, walletNumber);
-      res.status(201).json(result); 
-    } catch (err) { 
-      console.error(err);
-      res.status(500).json({ error: "An error occurred while adding the customer." });
-    } 
+    } else {
+      console.log("Count:", result);
+    }
+
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "An error occurred while fetching customers." });
   }
-  public editCustomerHandler = async (    
+}
+export async function addCustomerHandler(
+  req: Request,
+  res: Response,
+) {
+  try {
+    const { customerName, email, phoneNumber, walletNumber } = req.body;
+    if (!customerName || !email || !phoneNumber || !walletNumber ) {
+      return res.status(400).json({ error: "Name, email, phone number, and wallet number are required" });
+    }
+    const result = await addCustomer(customerName, email, phoneNumber, walletNumber);
+    res.status(201).json(result); 
+  } catch (err) { 
+    console.error(err);
+    res.status(500).json({ error: "An error occurred while adding the customer." });
+  } 
+}
+
+export async function newAddCustomerHandler(
     req: Request,
     res: Response,
   ) => {
