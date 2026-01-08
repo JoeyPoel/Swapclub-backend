@@ -240,3 +240,11 @@ model Brand {
   products  Product[]
   brandTier BrandTier
 }
+
+model FAQ {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

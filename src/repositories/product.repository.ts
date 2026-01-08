@@ -20,7 +20,7 @@ export class ProductRepository implements ProductRepositoryInterface {
         pointsMax?: number,
         keyword?: string,
         sortBy?: string,
-        sortOrder?: 'asc' | 'desc'): Promise<(Product & { brand: Brand | null })[]> {
+        sortOrder?: 'asc' | 'desc'): Promise<(Product & { brand: Brand | null; grade: Grade | null; colors: Color[] })[]> {
         try {
             const where: any = {
                 category: category || undefined,
@@ -65,10 +65,21 @@ export class ProductRepository implements ProductRepositoryInterface {
             }
 
             if (keyword) {
-                where.OR = [
-                    { name: { contains: keyword, mode: 'insensitive' } },
-                    { brand: { name: { contains: keyword, mode: 'insensitive' } } }
-                ];
+                const terms = keyword.trim().split(/\s+/);
+                if (terms.length > 0) {
+                    where.AND = [
+                        ...(where.AND || []),
+                        ...terms.map(term => ({
+                            OR: [
+                                { name: { contains: term, mode: 'insensitive' } },
+                                { brand: { name: { contains: term, mode: 'insensitive' } } },
+                                { description: { contains: term, mode: 'insensitive' } },
+                                { subCategory: { name: { contains: term, mode: 'insensitive' } } },
+                                { category: { contains: term, mode: 'insensitive' } }
+                            ]
+                        }))
+                    ];
+                }
             }
 
             let orderBy: any = undefined;
@@ -82,7 +93,7 @@ export class ProductRepository implements ProductRepositoryInterface {
 
             return await prisma.product.findMany({
                 where,
-                include: { grade: true, brand: true },
+                include: { grade: true, brand: true, colors: true },
                 orderBy
             });
         } catch (error) {

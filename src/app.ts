@@ -30,7 +30,7 @@ import { WalletRepository } from "./repositories/wallet.repository";
 import { WalletService } from "./services/wallet.service";
 import { WalletController } from "./controllers/wallet.controller";
 
-console.log("DATABASE_URL:", process.env.DATABASE_URL);
+
 
 const app = express();
 
