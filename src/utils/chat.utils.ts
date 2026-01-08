@@ -18,7 +18,7 @@ export const formatProductContext = (products: (Product & { brand: Brand | null;
         // Flatten relation data (Colors) for the prompt
         const colors = p.colors?.map(c => c.name).join(", ") || "Unknown Color";
 
-        return `- ${p.name} (${brandName}): ${p.description}, Size: ${p.size}, Price: ${p.price}, Condition: ${condition}, Color: ${colors}`;
+        return `- ${p.name} (ID: ${p.licensePlate}, Brand: ${brandName}): ${p.description}, Size: ${p.size}, Price: ${p.price}, Condition: ${condition}, Color: ${colors}`;
     }).join("\n");
 };
 
