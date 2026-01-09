@@ -1,6 +1,7 @@
 import { PrismaClient, ProductState, PointActivityType, Status, Condition, DefectLevel, FabricTier, BrandTier, Gender, Category, Size, Brand } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import * as fs from 'fs';
+import * as crypto from 'crypto';
 
 const prisma = new PrismaClient();
 
@@ -22,6 +23,7 @@ async function main() {
   try { await seedGrade(); } catch (e: any) { log(`Error seeding grade: ${e.message}`); }
   try { await seedPointActivities(); } catch (e: any) { log(`Error seeding point activities: ${e.message}`); }
   try { await seedEvents(); } catch (e: any) { log(`Error seeding events: ${e.message}`); }
+  try { await seedFAQ(); } catch (e: any) { log(`Error seeding FAQ: ${e.message}`); }
 }
 
 main()
@@ -201,6 +203,8 @@ async function seedProduct(): Promise<void> {
       // Prepare color
       // const colorCode = colorCodes[randomColorName] || "#000000"; // No longer needed
 
+
+
       try {
         const productData: any = {
           licensePlate: productCode,
@@ -220,7 +224,7 @@ async function seedProduct(): Promise<void> {
             connect: {
               name: randomColorData.name
             }
-          }
+          },
         };
 
         if (brand) {
@@ -347,70 +351,70 @@ async function seedPointActivities(): Promise<void> {
 }
 
 async function seedEvents(): Promise<void> {
-    const existingEvents = await prisma.event.findMany();
+  const existingEvents = await prisma.event.findMany();
 
-    if (existingEvents.length > 0) {
-        log("Events already exist, skipping seed");
-        return;
-    }
+  if (existingEvents.length > 0) {
+    log("Events already exist, skipping seed");
+    return;
+  }
 
-    const now = new Date();
-    const nextWeek = new Date();
-    nextWeek.setDate(now.getDate() + 7);
+  const now = new Date();
+  const nextWeek = new Date();
+  nextWeek.setDate(now.getDate() + 7);
 
-    const twoWeeks = new Date();
-    twoWeeks.setDate(now.getDate() + 14);
+  const twoWeeks = new Date();
+  twoWeeks.setDate(now.getDate() + 14);
 
-    await prisma.event.createMany({
-        data: [
-            {
-                title: "First Saturdays - Gallery Tour",
-                aboutText:
-                    "Do you enjoy visiting galleries but hesitate to step inside on your own?\nOr do you want to catch up on the latest exhibitions while meeting new people?",
-                startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
-                endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
-                location: "Gallery District",
-                imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
-                mapsUrl: "https://maps.app.goo.gl/2miN1AEcRY9CFhGKA",
-                registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
-            },
-            {
-                title: "Downtown Clothing Swap",
-                aboutText:
-                    "Bring your best pieces and discover new favorites. Swap in a relaxed community setting.",
-                startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
-                endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
-                location: "Community Center, Downtown",
-                imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
-                mapsUrl: "https://maps.app.goo.gl/2wxuVZPSzTENrB1s6",
-                registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
-            },
-            {
-                title: "Sustainable Fashion Meetup",
-                aboutText:
-                    "Meet like-minded people and discuss sustainable fashion trends.",
-                startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
-                endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
-                location: "Swap Club HQ",
-                imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
-                mapsUrl: "https://maps.app.goo.gl/x4rUX2FuiNQZaz8G9",
-                registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
-            },
-            {
-                title: "Book Swap & Reading Night",
-                aboutText:
-                    "Whether you’re a lifelong book lover or just looking for the perfect opportunity to start a new read, this event offers the ideal space!",
-                startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 18, 0),
-                endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 20, 0),
-                location: "Zoku Amsterdam",
-                imageUrl: "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1170821445%2F2097159609773%2F1%2Foriginal.20251112-204546?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.479&fp-y=0.496&s=e2a904c3deddbad49b19e0a13f469262",
-                mapsUrl: "https://maps.app.goo.gl/WJnsEvR4es64tocC8",
-                registrationUrl: "https://www.eventbrite.nl/e/book-swap-reading-night-tickets-1968842740637?viewDetails=true",
-            },
-        ],
-    });
+  await prisma.event.createMany({
+    data: [
+      {
+        title: "First Saturdays - Gallery Tour",
+        aboutText:
+          "Do you enjoy visiting galleries but hesitate to step inside on your own?\nOr do you want to catch up on the latest exhibitions while meeting new people?",
+        startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 16, 0),
+        endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 17, 30),
+        location: "Gallery District",
+        imageUrl: "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg",
+        mapsUrl: "https://maps.app.goo.gl/2miN1AEcRY9CFhGKA",
+        registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+      },
+      {
+        title: "Downtown Clothing Swap",
+        aboutText:
+          "Bring your best pieces and discover new favorites. Swap in a relaxed community setting.",
+        startTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 14, 0),
+        endTime: new Date(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate(), 18, 0),
+        location: "Community Center, Downtown",
+        imageUrl: "https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg",
+        mapsUrl: "https://maps.app.goo.gl/2wxuVZPSzTENrB1s6",
+        registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+      },
+      {
+        title: "Sustainable Fashion Meetup",
+        aboutText:
+          "Meet like-minded people and discuss sustainable fashion trends.",
+        startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 19, 0),
+        endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 21, 0),
+        location: "Swap Club HQ",
+        imageUrl: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
+        mapsUrl: "https://maps.app.goo.gl/x4rUX2FuiNQZaz8G9",
+        registrationUrl: "https://www.eventbrite.nl/o/the-swap-club-82398488963",
+      },
+      {
+        title: "Book Swap & Reading Night",
+        aboutText:
+          "Whether you’re a lifelong book lover or just looking for the perfect opportunity to start a new read, this event offers the ideal space!",
+        startTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 18, 0),
+        endTime: new Date(twoWeeks.getFullYear(), twoWeeks.getMonth(), twoWeeks.getDate(), 20, 0),
+        location: "Zoku Amsterdam",
+        imageUrl: "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1170821445%2F2097159609773%2F1%2Foriginal.20251112-204546?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.479&fp-y=0.496&s=e2a904c3deddbad49b19e0a13f469262",
+        mapsUrl: "https://maps.app.goo.gl/WJnsEvR4es64tocC8",
+        registrationUrl: "https://www.eventbrite.nl/e/book-swap-reading-night-tickets-1968842740637?viewDetails=true",
+      },
+    ],
+  });
 
-    log("Events created.");
+  log("Events created.");
 }
 
 async function seedSubCategories(): Promise<void> {
@@ -500,7 +504,7 @@ async function seedSubCategories(): Promise<void> {
 
 async function seedColors(): Promise<void> {
   for (const c of allColors) {
-    const exists = await prisma.color.findUnique({ where: { name: c.name } });
+    const exists = await prisma.color.findFirst({ where: { name: c.name } });
     if (!exists) {
       await prisma.color.create({ data: { name: c.name, colorCode: c.code } });
     }
@@ -647,4 +651,225 @@ async function seedBrands(): Promise<void> {
     }
   }
   log("Brands seeded.");
+}
+
+async function seedFAQ(): Promise<void> {
+  const faqs = [
+    {
+      question: "What is The Swap Club?",
+      answer: "The Swap Club is a community-driven platform where people swap items instead of buying new ones. You bring items, earn points, and use those points to swap for other items at events."
+    },
+    {
+      question: "Is The Swap Club a store?",
+      answer: "No. The Swap Club is not a store. Items are exchanged using points, not money."
+    },
+    {
+      question: "Do I need the app to participate?",
+      answer: "Yes. The app is required to register for events, check in, access your wallet pass, and manage your points and swaps."
+    },
+    {
+      question: "How do I create an account?",
+      answer: "You can create an account in the app using your email and basic details."
+    },
+    {
+      question: "Can I have more than one account?",
+      answer: "No. Each person can only have one account."
+    },
+    {
+      question: "What is the wallet pass?",
+      answer: "The wallet pass is your digital Swap Club pass inside the app. It identifies you at events and links you to your points and swap history."
+    },
+    {
+      question: "How do I use the wallet pass at an event?",
+      answer: "Show your wallet pass at check-in. Staff scan it to access your account, add points, and track your swaps."
+    },
+    {
+      question: "What are points?",
+      answer: "Points are a non-monetary value system used inside The Swap Club to swap items."
+    },
+    {
+      question: "How do I earn points?",
+      answer: "You earn points by bringing items in good condition to a Swap Club event."
+    },
+    {
+      question: "When are points added?",
+      answer: "Points are added on the spot at the event once your items are reviewed and accepted."
+    },
+    {
+      question: "Do points expire?",
+      answer: "No. Your points never expire."
+    },
+    {
+      question: "Can I exchange points for money?",
+      answer: "No. Points are not money and cannot be exchanged for cash."
+    },
+    {
+      question: "Can I give my points to someone else?",
+      answer: "Points are linked to your personal account and cannot be freely transferred. If you want to give points to someone else, you can contact info@theswapclub.nl, and we’ll review the request on a case-by-case basis."
+    },
+    {
+      question: "Can my points be adjusted or removed?",
+      answer: "Yes. Points may be adjusted in case of grading errors, system issues, or misuse."
+    },
+    {
+      question: "How are points calculated?",
+      answer: "Each item starts with a base point value based on its category. Points are then adjusted based on condition, brand tier, material or build quality, and defects."
+    },
+    {
+      question: "What factors affect how many points I get?",
+      answer: "Category, condition, quality, brand tier, material or build quality, and defects."
+    },
+    {
+      question: "What is the most important factor in point calculation?",
+      answer: "Category, condition, and overall quality."
+    },
+    {
+      question: "Do different categories have different base points?",
+      answer: "Yes. Each category and subcategory has its own base point value."
+    },
+    {
+      question: "How does condition affect points?",
+      answer: "New with tags earns the most points, like new earns slightly fewer, gently worn earns standard points, visibly used earns fewer points. Items with major defects are rejected."
+    },
+    {
+      question: "How do brands affect points?",
+      answer: "Brands are grouped into tiers based on quality and durability. Higher-quality brands receive higher multipliers, while ultra-low fast-fashion brands receive lower multipliers."
+    },
+    {
+      question: "Why do some fast-fashion brands get fewer points?",
+      answer: "They generally have lower durability and reuse demand, so they receive reduced multipliers to keep swaps fair."
+    },
+    {
+      question: "Do materials affect points?",
+      answer: "Yes. Natural or high-quality fabrics earn more points than low-end synthetics. Leather materials earn more than synthetic materials."
+    },
+    {
+      question: "Do defects affect points?",
+      answer: "Yes. Minor defects reduce points. Major defects result in rejection."
+    },
+    {
+      question: "Are there items that are automatically rejected?",
+      answer: "Yes. Items are rejected if they have major defects, are hygiene items not new, are worn shoes, worn jewellery, or are visibly used with defects."
+    },
+    {
+      question: "What kind of items are accepted?",
+      answer: "Clean, usable items in good condition such as clothing, accessories, toys, books, games, kids’ items, and small household goods."
+    },
+    {
+      question: "What items are NOT accepted?",
+      answer: "Dirty or damaged items, worn swimwear, worn shoes, underwear, intimate items, unsafe items, and large furniture."
+    },
+    {
+      question: "Will my items always be accepted?",
+      answer: "No. Items are reviewed on-site by trained staff and may be declined if they don’t meet quality standards."
+    },
+    {
+      question: "Who decides how many points an item is worth?",
+      answer: "Items are graded by trained staff using The Swap Club’s standardized system."
+    },
+    {
+      question: "Are kids’ items graded differently?",
+      answer: "Yes. Kids’ items use a dedicated grading system based on category, type, condition, brand tier, and defects."
+    },
+    {
+      question: "How are household items graded?",
+      answer: "Household items are graded based on category and overall quality."
+    },
+    {
+      question: "How are books and games graded?",
+      answer: "Books are graded by condition. Board games are graded by size and condition."
+    },
+    {
+      question: "Is there a maximum number of points an item can get?",
+      answer: "Yes. Items have a point cap to keep the system balanced."
+    },
+    {
+      question: "Is there a minimum number of points an item can get?",
+      answer: "Yes. Accepted items receive at least a minimum number of points unless rejected."
+    },
+    {
+      question: "Can the point system change over time?",
+      answer: "Yes. The system may be updated to improve fairness. Existing points in your wallet are not affected."
+    },
+    {
+      question: "Can I see how many points my item will get before bringing it?",
+      answer: "You can see general guidelines, but exact points are calculated at the event."
+    },
+    {
+      question: "How do swap events work?",
+      answer: "You bring items, earn points, and use those points to swap for other items during the event."
+    },
+    {
+      question: "Do I need to register for an event?",
+      answer: "Yes. Event registration and entry are managed through the app."
+    },
+    {
+      question: "Is there an entry fee?",
+      answer: "Yes. Some events require a paid entry, shown in the app."
+    },
+    {
+      question: "Can I use points to enter an event?",
+      answer: "No. Event entry is paid separately. Points are only used for swapping items."
+    },
+    {
+      question: "Can I cancel my event registration?",
+      answer: "Yes. You can cancel your registration up to 5 business days before the event. After that, cancellations may not be refunded."
+    },
+    {
+      question: "What if I can’t attend anymore?",
+      answer: "If you cancel within the allowed timeframe, your booking will be handled according to the event’s cancellation policy shown in the app."
+    },
+    {
+      question: "Can I get my items back after I bring them?",
+      answer: "If your items have not yet been swapped, you can contact us at info@theswapclub.nl, and we’ll do our best to help. Once an item has been swapped, it cannot be returned."
+    },
+    {
+      question: "Can I decide later to take my items back?",
+      answer: "Items are considered part of the swap inventory once accepted. Requests to retrieve items must be made as soon as possible and are not guaranteed."
+    },
+    {
+      question: "Can I see items before the event?",
+      answer: "Yes. You can browse the online catalogue in the app."
+    },
+    {
+      question: "Are items in the catalogue guaranteed to be there?",
+      answer: "No. Items may already be swapped before or during the event."
+    },
+    {
+      question: "Can I reserve items?",
+      answer: "No. Items cannot be reserved. Swaps are first come, first served."
+    },
+    {
+      question: "Can I like items in the catalogue?",
+      answer: "Yes. You can like items to keep track of what you’re interested in, but this does not reserve them."
+    },
+    {
+      question: "What happens to items that aren’t swapped?",
+      answer: "Items are reused at future events, donated, or recycled responsibly."
+    },
+    {
+      question: "What if there is a mistake with my points?",
+      answer: "Contact us via the app or at info@theswapclub.nl, and we’ll review it."
+    },
+    {
+      question: "What if I lose an item at an event?",
+      answer: "Contact event staff immediately. We’ll do our best to help, but recovery isn’t guaranteed."
+    },
+    {
+      question: "Is my data safe?",
+      answer: "Yes. We process data according to GDPR regulations."
+    },
+    {
+      question: "Who can I contact for help or questions?",
+      answer: "You can reach us at info@theswapclub.nl or through the support section in the app."
+    }
+  ];
+
+  for (const faq of faqs) {
+    const existing = await prisma.fAQ.findFirst({ where: { question: faq.question } });
+    if (!existing) {
+      await prisma.fAQ.create({ data: faq });
+    }
+  }
+  log("FAQs seeded.");
 }

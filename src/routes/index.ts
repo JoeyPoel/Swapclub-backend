@@ -17,6 +17,7 @@ import { ColorController } from "../controllers/color.controller";
 import { ColorRoutes } from "./color.routes";
 import { BrandController } from "../controllers/brand.controller";
 import { BrandRoutes } from "./brand.routes";
+import { ChatRoutes } from "./chat.routes";
 import { WalletController } from "../controllers/wallet.controller";
 import { UserRoutes } from "./user.routes";
 import { UserController } from "../controllers/user.controller";
@@ -57,6 +58,7 @@ export class RouteHandler {
         router.use("/colors", new ColorRoutes(serverDependencies.colorController).router);
         router.use("/brands", new BrandRoutes(serverDependencies.brandController).router);
         router.use("/users", new UserRoutes(serverDependencies.userController).router);
+        router.use("/chat", new ChatRoutes().router);
 
         return router;
     }

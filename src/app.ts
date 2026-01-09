@@ -33,7 +33,7 @@ import { UserRepository } from "./repositories/user.repository";
 import { UserService } from "./services/user.service";
 import { UserController } from "./controllers/user.controller";
 
-console.log("DATABASE_URL:", process.env.DATABASE_URL);
+
 
 const app = express();
 
