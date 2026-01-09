@@ -29,6 +29,9 @@ import { VERBOSE_LOGGING } from "./config/env";
 import { WalletRepository } from "./repositories/wallet.repository";
 import { WalletService } from "./services/wallet.service";
 import { WalletController } from "./controllers/wallet.controller";
+import { UserRepository } from "./repositories/user.repository";
+import { UserService } from "./services/user.service";
+import { UserController } from "./controllers/user.controller";
 
 console.log("DATABASE_URL:", process.env.DATABASE_URL);
 
@@ -37,6 +40,10 @@ const app = express();
 const walletRepository = new WalletRepository();
 const walletService = new WalletService(walletRepository);
 const walletController = new WalletController(walletService);
+
+const userRepository = new UserRepository();
+const userService = new UserService(userRepository);
+const userController = new UserController(userService);
 
 const pointActivityRepo = new PointActivityRepository();
 const pointActivityService = new PointActivityService(pointActivityRepo);
@@ -67,7 +74,7 @@ const colorController = new ColorController(colorRepository);
 const brandRepository = new BrandRepository();
 const brandController = new BrandController(brandRepository);
 
-const serverDependencies = { walletController, pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController };
+const serverDependencies = { walletController, pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController, userController };
 
 app.use(cors());
 app.use(express.json());
