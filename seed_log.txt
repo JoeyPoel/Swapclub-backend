@@ -771,3 +771,626 @@ Swap created
 Grades are now seeded within seedProduct.
 PointActivities created.
 Events already exist, skipping seed
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Swap created
+{"swapId":2,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events already exist, skipping seed
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Swap already exists, skipping seed
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events already exist, skipping seed
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Swap already exists, skipping seed
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events already exist, skipping seed
+Starting seed script...
+Error seeding user: 
+Invalid `prisma.user.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:42:38
+
+  39 const email = "admin@swapclub.local";
+  40 const password = "theSwapClub!@#";
+  41 
+→ 42 const existing = await prisma.user.findUnique(
+The table `public.User` does not exist in the current database.
+Error seeding wallet: 
+Invalid `prisma.wallet.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:75:48
+
+  72 
+  73 for (let i = 0; i < walletNumber.length; i++) {
+  74   const walletNum = walletNumber[i];
+→ 75   const existingWallet = await prisma.wallet.findUnique(
+The table `public.Wallet` does not exist in the current database.
+Error seeding customer: 
+Invalid `prisma.customer.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:103:52
+
+  100 const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
+  101 
+  102 for (let i = 0; i < customerEmail.length; i++) {
+→ 103   const existingCustomer = await prisma.customer.findUnique(
+The table `public.Customer` does not exist in the current database.
+Error seeding brands: 
+Invalid `prisma.brand.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:638:39
+
+  635 ];
+  636 
+  637 for (const b of allBrands) {
+→ 638   const exists = await prisma.brand.findFirst(
+The table `public.Brand` does not exist in the current database.
+Error seeding colors: 
+Invalid `prisma.color.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:507:39
+
+  504 
+  505 async function seedColors(): Promise<void> {
+  506   for (const c of allColors) {
+→ 507     const exists = await prisma.color.findFirst(
+The table `public.Color` does not exist in the current database.
+Error seeding subcategories: 
+Invalid `prisma.subCategory.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:449:45
+
+  446 
+  447 // Seed clothing
+  448 for (const name of clothing) {
+→ 449   const exists = await prisma.subCategory.findFirst(
+The table `public.SubCategory` does not exist in the current database.
+Seeding category: CLOTHING
+Error seeding product: 
+Invalid `prisma.subCategory.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:159:52
+
+  156 
+  157 log(`Seeding category: ${category}`);
+  158 
+→ 159 const subCategories = await prisma.subCategory.findMany(
+The table `public.SubCategory` does not exist in the current database.
+Error seeding swap: 
+Invalid `prisma.swap.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:274:42
+
+  271 async function seedSwap(): Promise<void> {
+  272   const productCode = "clothing-1";
+  273 
+→ 274   const existingSwap = await prisma.swap.findFirst(
+The table `public.Swap` does not exist in the current database.
+Grades are now seeded within seedProduct.
+Error seeding point activities: 
+Invalid `prisma.pointActivity.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:339:32
+
+  336 ];
+  337 
+  338 for (const activity of activities) {
+→ 339   await prisma.pointActivity.create(
+The table `public.PointActivity` does not exist in the current database.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:354:45
+
+  351 }
+  352 
+  353 async function seedEvents(): Promise<void> {
+→ 354   const existingEvents = await prisma.event.findMany(
+The table `public.Event` does not exist in the current database.
+Error seeding FAQ: 
+Invalid `prisma.fAQ.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:869:39
+
+  866 ];
+  867 
+  868 for (const faq of faqs) {
+→ 869   const existing = await prisma.fAQ.findFirst(
+The table `public.FAQ` does not exist in the current database.
+Starting seed script...
+Error seeding user: 
+Invalid `prisma.user.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:42:38
+
+  39 const email = "admin@swapclub.local";
+  40 const password = "theSwapClub!@#";
+  41 
+→ 42 const existing = await prisma.user.findUnique(
+The table `public.User` does not exist in the current database.
+Error seeding wallet: 
+Invalid `prisma.wallet.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:75:48
+
+  72 
+  73 for (let i = 0; i < walletNumber.length; i++) {
+  74   const walletNum = walletNumber[i];
+→ 75   const existingWallet = await prisma.wallet.findUnique(
+The table `public.Wallet` does not exist in the current database.
+Error seeding customer: 
+Invalid `prisma.customer.findUnique()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:103:52
+
+  100 const customerPassword = ["John@Doe1", "Bob@Smith1", "Alice@Jones1", "Simon@Baker1", "Karen@Pots1"];
+  101 
+  102 for (let i = 0; i < customerEmail.length; i++) {
+→ 103   const existingCustomer = await prisma.customer.findUnique(
+The table `public.Customer` does not exist in the current database.
+Error seeding brands: 
+Invalid `prisma.brand.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:638:39
+
+  635 ];
+  636 
+  637 for (const b of allBrands) {
+→ 638   const exists = await prisma.brand.findFirst(
+The table `public.Brand` does not exist in the current database.
+Error seeding colors: 
+Invalid `prisma.color.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:507:39
+
+  504 
+  505 async function seedColors(): Promise<void> {
+  506   for (const c of allColors) {
+→ 507     const exists = await prisma.color.findFirst(
+The table `public.Color` does not exist in the current database.
+Error seeding subcategories: 
+Invalid `prisma.subCategory.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:449:45
+
+  446 
+  447 // Seed clothing
+  448 for (const name of clothing) {
+→ 449   const exists = await prisma.subCategory.findFirst(
+The table `public.SubCategory` does not exist in the current database.
+Seeding category: CLOTHING
+Error seeding product: 
+Invalid `prisma.subCategory.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:159:52
+
+  156 
+  157 log(`Seeding category: ${category}`);
+  158 
+→ 159 const subCategories = await prisma.subCategory.findMany(
+The table `public.SubCategory` does not exist in the current database.
+Error seeding swap: 
+Invalid `prisma.swap.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:274:42
+
+  271 async function seedSwap(): Promise<void> {
+  272   const productCode = "clothing-1";
+  273 
+→ 274   const existingSwap = await prisma.swap.findFirst(
+The table `public.Swap` does not exist in the current database.
+Grades are now seeded within seedProduct.
+Error seeding point activities: 
+Invalid `prisma.pointActivity.create()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:339:32
+
+  336 ];
+  337 
+  338 for (const activity of activities) {
+→ 339   await prisma.pointActivity.create(
+The table `public.PointActivity` does not exist in the current database.
+Error seeding events: 
+Invalid `prisma.event.findMany()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:354:45
+
+  351 }
+  352 
+  353 async function seedEvents(): Promise<void> {
+→ 354   const existingEvents = await prisma.event.findMany(
+The table `public.Event` does not exist in the current database.
+Error seeding FAQ: 
+Invalid `prisma.fAQ.findFirst()` invocation in
+C:\Users\Kerim\IdeaProjects\swapclub\prisma\seed.ts:869:39
+
+  866 ];
+  867 
+  868 for (const faq of faqs) {
+→ 869   const existing = await prisma.fAQ.findFirst(
+The table `public.FAQ` does not exist in the current database.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+FAQs seeded.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Swap already exists, skipping seed
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events already exist, skipping seed
+FAQs seeded.
+Starting seed script...
+Admin user created:
+{"email":"admin@swapclub.local"}
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Created product: clothing-1
+Created product: clothing-2
+Created product: clothing-3
+Created product: clothing-4
+Created product: clothing-5
+Seeding category: SHOES
+Created product: shoes-1
+Created product: shoes-2
+Created product: shoes-3
+Created product: shoes-4
+Created product: shoes-5
+Seeding category: ACCESSORIES
+Created product: accessories-1
+Created product: accessories-2
+Created product: accessories-3
+Created product: accessories-4
+Created product: accessories-5
+Seeding category: BOOKS_AND_GAMES
+Created product: books-and-games-1
+Created product: books-and-games-2
+Created product: books-and-games-3
+Created product: books-and-games-4
+Created product: books-and-games-5
+Seeding category: COSMETICS
+Created product: cosmetics-1
+Created product: cosmetics-2
+Created product: cosmetics-3
+Created product: cosmetics-4
+Created product: cosmetics-5
+Seeding category: HOUSE_ITEMS
+Created product: house-items-1
+Created product: house-items-2
+Created product: house-items-3
+Created product: house-items-4
+Created product: house-items-5
+Seeding category: KIDS
+Created product: kids-1
+Created product: kids-2
+Created product: kids-3
+Created product: kids-4
+Created product: kids-5
+Swap created
+{"swapId":1,"productLicensePlate":"clothing-1"}
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events created.
+FAQs seeded.
+Starting seed script...
+Admin already exists, skipping seed
+Brands seeded.
+Colors seeded.
+SubCategories seeded.
+Seeding category: CLOTHING
+Product clothing-1 already exists, skipping
+Product clothing-2 already exists, skipping
+Product clothing-3 already exists, skipping
+Product clothing-4 already exists, skipping
+Product clothing-5 already exists, skipping
+Seeding category: SHOES
+Product shoes-1 already exists, skipping
+Product shoes-2 already exists, skipping
+Product shoes-3 already exists, skipping
+Product shoes-4 already exists, skipping
+Product shoes-5 already exists, skipping
+Seeding category: ACCESSORIES
+Product accessories-1 already exists, skipping
+Product accessories-2 already exists, skipping
+Product accessories-3 already exists, skipping
+Product accessories-4 already exists, skipping
+Product accessories-5 already exists, skipping
+Seeding category: BOOKS_AND_GAMES
+Product books-and-games-1 already exists, skipping
+Product books-and-games-2 already exists, skipping
+Product books-and-games-3 already exists, skipping
+Product books-and-games-4 already exists, skipping
+Product books-and-games-5 already exists, skipping
+Seeding category: COSMETICS
+Product cosmetics-1 already exists, skipping
+Product cosmetics-2 already exists, skipping
+Product cosmetics-3 already exists, skipping
+Product cosmetics-4 already exists, skipping
+Product cosmetics-5 already exists, skipping
+Seeding category: HOUSE_ITEMS
+Product house-items-1 already exists, skipping
+Product house-items-2 already exists, skipping
+Product house-items-3 already exists, skipping
+Product house-items-4 already exists, skipping
+Product house-items-5 already exists, skipping
+Seeding category: KIDS
+Product kids-1 already exists, skipping
+Product kids-2 already exists, skipping
+Product kids-3 already exists, skipping
+Product kids-4 already exists, skipping
+Product kids-5 already exists, skipping
+Swap already exists, skipping seed
+Grades are now seeded within seedProduct.
+PointActivities created.
+Events already exist, skipping seed
+FAQs seeded.

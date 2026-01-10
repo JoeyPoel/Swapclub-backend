@@ -14,13 +14,13 @@ datasource db {
 }
 
 model User {
-  userId          String    @id @default(uuid())
-  userName        String
-  email           String    @unique
-  passwordHash    String
-  permissionLevel Int
-  products        Product[]
-  grades          Grade[]
+  userId                  String    @id @default(uuid())
+  userName                String
+  email                   String    @unique
+  passwordHash            String
+  permissionLevel         Int
+  products                Product[]
+  grades                  Grade[]
   volunteerExpirationDate DateTime?
 }
 
@@ -44,6 +44,7 @@ model Wallet {
   pointActivities PointActivity[]
   grades          Grade[]
   products        Product[]
+  EventActivity   EventActivity[]
 }
 
 enum PointActivityType {
@@ -60,6 +61,16 @@ model PointActivity {
   title        String
   type         PointActivityType
   timestamp    DateTime          @default(now())
+}
+
+model EventActivity {
+  id                String    @id @default(uuid())
+  wallet            Wallet    @relation(fields: [walletNumber], references: [walletNumber])
+  walletNumber      String
+  event             Event     @relation(fields: [eventId], references: [id])
+  eventId           String
+  itemsContributed Product[] @relation("ContributedProducts")
+  itemsClaimed     Product[] @relation("ClaimedProducts")
 }
 
 model Product {
@@ -87,9 +98,11 @@ model Product {
   gradedBy String?
   grader   User?   @relation(fields: [gradedBy], references: [userId])
 
-  swaps         Swap[]
-  grade         Grade?
-  likedProducts LikedProduct[]
+  swaps                Swap[]
+  grade                Grade?
+  likedProducts        LikedProduct[]
+  eventContributed_in EventActivity[] @relation("ContributedProducts")
+  eventClaimedIn       EventActivity[] @relation("ClaimedProducts")
 }
 
 model Grade {
@@ -210,7 +223,7 @@ model LikedProduct {
 }
 
 model Event {
-  id              String   @id @default(uuid())
+  id              String          @id @default(uuid())
   title           String
   aboutText       String?
   startTime       DateTime
@@ -219,6 +232,7 @@ model Event {
   imageUrl        String
   mapsUrl         String?
   registrationUrl String?
+  EventActivity   EventActivity[]
 }
 
 model SubCategory {
