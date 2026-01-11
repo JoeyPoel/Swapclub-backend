@@ -26,8 +26,8 @@ export async function loginEmployee(input: LoginInput) {
     (error as any).status = 401;
     throw error;
   }
-  //acces level one is admin so anything above that is unauthorized
-  if (employee.permissionLevel > 1) {
+  //acces level three is volunteer so anything above that is unauthorized
+  if (employee.permissionLevel > Permission.VOLUNTEER) {
     const error = new Error("Access denied");
     (error as any).status = 403;
     throw error;
