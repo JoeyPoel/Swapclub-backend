@@ -18,7 +18,14 @@ export class CustomerRepository implements CustomerRepositoryInterface {
             return prisma.customer.findUnique({
                 where: {customerId: id},
                 include: {
-                    wallet: true
+                    wallet: true,
+                    eventActivities: {
+                        include: {
+                            event: true,
+                            itemsContributed: true,
+                            itemsClaimed: true,
+                        }
+                    }
                 },
             })
         } catch (error) {

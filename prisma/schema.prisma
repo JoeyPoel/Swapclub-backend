@@ -25,16 +25,17 @@ model User {
 }
 
 model Customer {
-  customerId   String         @id @default(uuid())
-  customerName String
-  passwordHash String
-  email        String         @unique
-  phoneNumber  String?        @unique
-  dateCreated  DateTime       @default(now())
-  walletNumber String         @unique
-  wallet       Wallet         @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
-  swaps        Swap[]
-  likes        LikedProduct[]
+  customerId      String          @id @default(uuid())
+  customerName    String
+  passwordHash    String
+  email           String          @unique
+  phoneNumber     String?         @unique
+  dateCreated     DateTime        @default(now())
+  walletNumber    String          @unique
+  wallet          Wallet          @relation(fields: [walletNumber], references: [walletNumber], onDelete: Cascade, onUpdate: Cascade)
+  swaps           Swap[]
+  likes           LikedProduct[]
+  eventActivities EventActivity[]
 }
 
 model Wallet {
@@ -44,7 +45,6 @@ model Wallet {
   pointActivities PointActivity[]
   grades          Grade[]
   products        Product[]
-  EventActivity   EventActivity[]
 }
 
 enum PointActivityType {
@@ -64,11 +64,11 @@ model PointActivity {
 }
 
 model EventActivity {
-  id                String    @id @default(uuid())
-  wallet            Wallet    @relation(fields: [walletNumber], references: [walletNumber])
-  walletNumber      String
-  event             Event     @relation(fields: [eventId], references: [id])
-  eventId           String
+  id               String    @id @default(uuid())
+  customer         Customer  @relation(fields: [customerId], references: [customerId])
+  customerId       String
+  event            Event     @relation(fields: [eventId], references: [id])
+  eventId          String
   itemsContributed Product[] @relation("ContributedProducts")
   itemsClaimed     Product[] @relation("ClaimedProducts")
 }
@@ -98,11 +98,11 @@ model Product {
   gradedBy String?
   grader   User?   @relation(fields: [gradedBy], references: [userId])
 
-  swaps                Swap[]
-  grade                Grade?
-  likedProducts        LikedProduct[]
+  swaps               Swap[]
+  grade               Grade?
+  likedProducts       LikedProduct[]
   eventContributed_in EventActivity[] @relation("ContributedProducts")
-  eventClaimedIn       EventActivity[] @relation("ClaimedProducts")
+  eventClaimedIn      EventActivity[] @relation("ClaimedProducts")
 }
 
 model Grade {

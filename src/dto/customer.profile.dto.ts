@@ -1,4 +1,4 @@
-import { Customer, Wallet } from "@prisma/client";
+import {Customer, EventActivity, Wallet} from "@prisma/client";
 
 export interface CustomerProfileDto {
     customerId: string;
@@ -10,9 +10,10 @@ export interface CustomerProfileDto {
         walletNumber: string;
         points: number;
     };
+    eventActivities: EventActivity[];
 }
 
-export type CustomerWithWallet = Customer & { wallet: Wallet };
+export type CustomerWithWallet = Customer & { wallet: Wallet } & { eventActivities: EventActivity[] };
 
 /**
  * Mapper function which creates a DTO for the customer.
@@ -32,4 +33,5 @@ export const toCustomerProfileDto = (
         walletNumber: customer.walletNumber,
         points: customer.wallet.points,
     },
+    eventActivities: customer.eventActivities ?? [],
 });
