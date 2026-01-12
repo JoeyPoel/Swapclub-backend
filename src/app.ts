@@ -29,6 +29,9 @@ import { VERBOSE_LOGGING } from "./config/env";
 import { WalletRepository } from "./repositories/wallet.repository";
 import { WalletService } from "./services/wallet.service";
 import { WalletController } from "./controllers/wallet.controller";
+import { VolunteerController } from "./controllers/volunteer.controller";
+import { VolunteerRepository } from "./repositories/volunteer.repository";
+import { VolunteerService } from "./services/volunteer.service";
 import { UserRepository } from "./repositories/user.repository";
 import { UserService } from "./services/user.service";
 import { UserController } from "./controllers/user.controller";
@@ -74,7 +77,11 @@ const colorController = new ColorController(colorRepository);
 const brandRepository = new BrandRepository();
 const brandController = new BrandController(brandRepository);
 
-const serverDependencies = { walletController, pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController, userController };
+const volunteerRepository = new VolunteerRepository();
+const volunteerService = new VolunteerService(volunteerRepository);
+const volunteerController = new VolunteerController(volunteerService);
+
+const serverDependencies = { walletController, pointActivityController, productController, likeController, eventController, gradeController, subCategoryController, colorController, brandController, volunteerController, userController };
 
 app.use(cors());
 app.use(express.json());
